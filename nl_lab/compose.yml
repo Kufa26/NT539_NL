@@ -117,17 +117,21 @@ services:
 networks:
   monitor: {}
   h1r1:
-    ipam: {config: [{subnet: 10.10.1.0/24}]}
+    # Docker reserves the bridge gateway address. Keep it away from the
+    # statically assigned router address 10.10.1.1.
+    ipam: {config: [{subnet: 10.10.1.0/24, gateway: 10.10.1.254}]}
   r1r2:
-    ipam: {config: [{subnet: 10.0.12.0/30}]}
+    # A /30 has only two usable addresses, both used by the routers. Use a
+    # /29 so Docker can have its own gateway without colliding with them.
+    ipam: {config: [{subnet: 10.0.12.0/29, gateway: 10.0.12.6}]}
   r2r3:
-    ipam: {config: [{subnet: 10.0.23.0/30}]}
+    ipam: {config: [{subnet: 10.0.23.0/29, gateway: 10.0.23.6}]}
   r1r4:
-    ipam: {config: [{subnet: 10.0.14.0/30}]}
+    ipam: {config: [{subnet: 10.0.14.0/29, gateway: 10.0.14.6}]}
   r4r3:
-    ipam: {config: [{subnet: 10.0.34.0/30}]}
+    ipam: {config: [{subnet: 10.0.34.0/29, gateway: 10.0.34.6}]}
   h2r3:
-    ipam: {config: [{subnet: 10.10.2.0/24}]}
+    ipam: {config: [{subnet: 10.10.2.0/24, gateway: 10.10.2.254}]}
 
 volumes:
   prometheus_data:
