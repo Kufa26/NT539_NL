@@ -18,6 +18,8 @@ PROM_URL = os.getenv("PROMETHEUS_URL", "http://127.0.0.1:" + os.getenv("PROMETHE
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "compose.yml")]
 OFFICIAL = {"ifHCInOctets", "ifHCOutOctets", "ifInErrors", "ifOutErrors", "ifInDiscards", "ifOutDiscards",
             "ifOperStatus", "ifAdminStatus", "ifHighSpeed", "hrProcessorLoad", "hrStorageSize", "hrStorageUsed"}
+REQUIRED_INTERFACE_METRICS = ("ifHCInOctets", "ifHCOutOctets", "ifInErrors", "ifOutErrors",
+                              "ifInDiscards", "ifOutDiscards", "ifOperStatus", "ifAdminStatus", "ifHighSpeed")
 
 
 def request_json(base, path, params=None, body=None, method=None):
@@ -141,13 +143,19 @@ def query(expression, timestamp=None):
 def query_checks():
     targets = query('up{job="nl_lab"}')
     interfaces = query('count(ifHCInOctets{job="nl_lab"})')
+    by_metric = query('count by (__name__) ({job="nl_lab"})')
+    metric_counts = {row.get("metric", {}).get("__name__"): int(float(row["value"][1]))
+                     for row in by_metric.get("result", []) if row.get("metric", {}).get("__name__")}
+    required_counts = {name: metric_counts.get(name, 0) for name in REQUIRED_INTERFACE_METRICS}
     return {
         "target_up": targets,
         "interface_series": interfaces,
+        "required_interface_metric_counts": required_counts,
         "passed": targets["resultType"] == "vector" and len(targets["result"]) == 4
         and all(float(row["value"][1]) == 1 for row in targets["result"])
         and interfaces["resultType"] == "vector" and len(interfaces["result"]) == 1
-        and float(interfaces["result"][0]["value"][1]) >= 8,
+        and float(interfaces["result"][0]["value"][1]) >= 8
+        and all(count >= 8 for count in required_counts.values()),
     }
 
 
@@ -206,11 +214,23 @@ def capture(args):
     destination.mkdir()
     (destination / "schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (destination / "prometheus_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    export_raw(Prometheus(PROM_URL), selector, start, end, destination / "series.jsonl")
+    raw_info = export_raw(Prometheus(PROM_URL), selector, start, end, destination / "series.jsonl")
+    # A smoke capture may be marked complete while still containing less than
+    # one hour of history. Keep that quality claim separate from collection
+    # success so the evaluator can reject smoke data safely.
+    latest_first_sample = max((item["first_sample_at"] for item in raw_info["series_coverage"]), default=start)
+    history_coverage_seconds = max(0.0, end - latest_first_sample)
+    one_hour_history_available = history_coverage_seconds >= 3600
     checks = query_checks()
     (destination / "checks.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.require_one_hour and (not checks["passed"] or not one_hour_history_available):
+        shutil.rmtree(destination, ignore_errors=True)
+        raise RuntimeError("Capture quality gate failed: checks_passed=%s, one_hour_history_available=%s"
+                           % (checks["passed"], one_hour_history_available))
     manifest = {"capture_id": name, "status": "complete", "checks_passed": checks["passed"],
                 "created_at": datetime.now(timezone.utc).isoformat(), "start_time": start, "end_time": end,
+                "eval_time": end, "history_coverage_seconds": round(history_coverage_seconds, 3),
+                "one_hour_history_available": one_hour_history_available,
                 "history_seconds": args.history, "schema_source": "Prometheus /api/v1/series + /metadata",
                 "source_sha256": source_hashes(), "official_metric_count": sum(x["observed_in_capture"] for x in schema["metrics"]),
                 "series_count": len(schema["series_inventory"]), "notes": "Inspect schema.json before writing gold queries."}
@@ -239,7 +259,7 @@ def main():
     sub.add_parser("up"); sub.add_parser("down"); sub.add_parser("verify"); sub.add_parser("status")
     sub.add_parser("targets")
     run = sub.add_parser("traffic"); run.add_argument("--duration", type=int, default=60); run.add_argument("--rate", default="2M")
-    cap = sub.add_parser("capture"); cap.add_argument("--history", type=int, default=3600); cap.add_argument("--name"); cap.add_argument("--no-snapshot", action="store_true")
+    cap = sub.add_parser("capture"); cap.add_argument("--history", type=int, default=3600); cap.add_argument("--name"); cap.add_argument("--no-snapshot", action="store_true"); cap.add_argument("--require-one-hour", action="store_true")
     args = parser.parse_args()
     if args.command == "up":
         if sys.platform != "linux":

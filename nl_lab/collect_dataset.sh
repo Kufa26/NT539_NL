@@ -86,5 +86,9 @@ traffic "$RECOVERY" 2M
 traffic "$BACKUP" 2M
 
 "${compose[@]}" exec -T router-r3 ip link set "$R3_PRIMARY_IFACE" up
-./run_lab.sh capture --history 3600 --name "$CAPTURE_NAME"
+capture_args=(--history 3600 --name "$CAPTURE_NAME")
+if [[ "$MODE" != "smoke" ]]; then
+  capture_args+=(--require-one-hour)
+fi
+./run_lab.sh capture "${capture_args[@]}"
 echo "Capture created under runtime/${CAPTURE_NAME}"
