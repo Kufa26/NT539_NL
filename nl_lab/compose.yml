@@ -1,0 +1,43 @@
+name: nl-promql-lab
+services:
+  lab:
+    build: .
+    # Nested network namespaces and veth/tc stay inside this dedicated container.
+    privileged: true
+    cgroup: private
+    cpus: "2.0"
+    mem_limit: 512m
+    init: true
+    ports:
+      - "127.0.0.1:${LAB_PORT:-8000}:8000"
+    volumes:
+      - ./runtime/live:/data
+    environment:
+      LAB_SAMPLE_INTERVAL: "5"
+      LAB_LOG_BYTES: "33554432"
+      LAB_LOG_BACKUPS: "8"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    stop_grace_period: 15s
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-admin-api
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      lab:
+        condition: service_healthy
+volumes:
+  prometheus_data:
+

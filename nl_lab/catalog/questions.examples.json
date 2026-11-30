@@ -1,0 +1,26 @@
+{
+  "status": "development_candidates_not_reviewed_gold",
+  "notes": "20 starter questions for schema validation and NL development. Review independently before treating them as gold; this is not the official 80-question test set. All instant queries must run at manifest.eval_time.",
+  "questions": [
+    {"id": "L1_01", "level": "L1", "question": "Trạng thái vận hành của eth1 trên R3 là gì?", "promql": "ifOperStatus{job=\"nl_lab\",device=\"R3\",ifName=\"eth1\"}", "unit": "enum"},
+    {"id": "L1_02", "level": "L1", "question": "eth2 trên R1 đã nhận tổng cộng bao nhiêu byte?", "promql": "ifHCInOctets{job=\"nl_lab\",device=\"R1\",ifName=\"eth2\"}", "unit": "bytes"},
+    {"id": "L1_03", "level": "L1", "question": "Dung lượng danh định của từng interface trên R4 là bao nhiêu Mbps?", "promql": "ifHighSpeed{job=\"nl_lab\",device=\"R4\"}", "unit": "megabits_per_second"},
+    {"id": "L1_04", "level": "L1", "question": "Container lab hiện dùng bao nhiêu byte bộ nhớ?", "promql": "lab_container_memory_usage_bytes{job=\"nl_lab\",scope=\"lab_container\"}", "unit": "bytes"},
+    {"id": "L2_01", "level": "L2", "question": "Interface nào trên R3 đang bị tắt về mặt quản trị?", "promql": "ifAdminStatus{job=\"nl_lab\",device=\"R3\"} == 2", "unit": "enum"},
+    {"id": "L2_02", "level": "L2", "question": "Những interface nào trong lab không ở trạng thái up?", "promql": "ifOperStatus{job=\"nl_lab\"} != 1", "unit": "enum"},
+    {"id": "L2_03", "level": "L2", "question": "Interface nào trên R1 có dung lượng danh định ít nhất 20 Mbps?", "promql": "ifHighSpeed{job=\"nl_lab\",device=\"R1\"} >= 20", "unit": "megabits_per_second"},
+    {"id": "L2_04", "level": "L2", "question": "Probe H1 đến H2 có tỷ lệ mất gói vượt 5 phần trăm không?", "promql": "lab_probe_packet_loss_ratio{job=\"nl_lab\",source_device=\"H1\",target_device=\"H2\"} > 0.05", "unit": "ratio"},
+    {"id": "L3_01", "level": "L3", "question": "Tốc độ gửi trung bình 5 phút qua của eth3 trên R1 là bao nhiêu bit mỗi giây?", "promql": "8 * rate(ifHCOutOctets{job=\"nl_lab\",device=\"R1\",ifName=\"eth3\"}[5m])", "unit": "bits_per_second"},
+    {"id": "L3_02", "level": "L3", "question": "eth2 trên R2 đã tăng bao nhiêu gói bị qdisc loại trong một giờ qua?", "promql": "increase(lab_qdisc_drops_total{job=\"nl_lab\",device=\"R2\",ifName=\"eth2\"}[1h])", "unit": "packets"},
+    {"id": "L3_03", "level": "L3", "question": "Interface nào trên R3 có lỗi đầu vào tăng trong một giờ qua?", "promql": "increase(ifInErrors{job=\"nl_lab\",device=\"R3\"}[1h]) > 0", "unit": "errors", "note": "Empty is valid on veth; do not relabel this as CRC."},
+    {"id": "L3_04", "level": "L3", "question": "eth2 trên R4 đã gửi thêm bao nhiêu byte trong 10 phút qua?", "promql": "increase(ifHCOutOctets{job=\"nl_lab\",device=\"R4\",ifName=\"eth2\"}[10m])", "unit": "bytes"},
+    {"id": "L4_01", "level": "L4", "question": "Tổng tốc độ gửi của các interface trên từng router trong 5 phút qua là bao nhiêu bit mỗi giây?", "promql": "sum by (device) (8 * rate(ifHCOutOctets{job=\"nl_lab\"}[5m]))", "unit": "bits_per_second", "note": "Sum of interface traffic counts forwarding at multiple hops; not unique end-to-end throughput."},
+    {"id": "L4_02", "level": "L4", "question": "Ba interface có tốc độ gửi cao nhất trong 5 phút qua là những interface nào?", "promql": "topk(3, 8 * rate(ifHCOutOctets{job=\"nl_lab\"}[5m]))", "unit": "bits_per_second"},
+    {"id": "L4_03", "level": "L4", "question": "RTT trung bình từ H1 đến H2 trong 5 phút qua là bao nhiêu mili giây?", "promql": "1000 * avg_over_time(lab_probe_rtt_seconds{job=\"nl_lab\",source_device=\"H1\",target_device=\"H2\"}[5m])", "unit": "milliseconds", "note": "Average over observed replies; failed probes have no RTT sample."},
+    {"id": "L4_04", "level": "L4", "question": "Mỗi router có bao nhiêu interface không ở trạng thái up?", "promql": "sum by (device) (ifOperStatus{job=\"nl_lab\"} != bool 1)", "unit": "interfaces"},
+    {"id": "L5_01", "level": "L5", "question": "Mức sử dụng chiều gửi của từng interface trong 5 phút qua bằng bao nhiêu phần trăm dung lượng danh định?", "promql": "100 * (8 * rate(ifHCOutOctets{job=\"nl_lab\"}[5m])) / (ifHighSpeed{job=\"nl_lab\"} * 1000000)", "unit": "percent"},
+    {"id": "L5_02", "level": "L5", "question": "Interface nào trên R1 có tốc độ gửi trung bình 5 phút lớn hơn tốc độ nhận?", "promql": "rate(ifHCOutOctets{job=\"nl_lab\",device=\"R1\"}[5m]) > rate(ifHCInOctets{job=\"nl_lab\",device=\"R1\"}[5m])", "unit": "bytes_per_second"},
+    {"id": "L5_03", "level": "L5", "question": "Cho biết tốc độ gửi 5 phút của các interface trên R1 kèm tên thiết bị ở đầu bên kia?", "promql": "(8 * rate(ifHCOutOctets{job=\"nl_lab\",device=\"R1\"}[5m])) * on (device, ifName, ifIndex) group_left (peer_device, peer_ifName) ifInfo{job=\"nl_lab\",device=\"R1\"}", "unit": "bits_per_second"},
+    {"id": "L5_04", "level": "L5", "question": "Interface nào có mức sử dụng chiều gửi trung bình 5 phút vượt 50 phần trăm?", "promql": "(100 * (8 * rate(ifHCOutOctets{job=\"nl_lab\"}[5m])) / (ifHighSpeed{job=\"nl_lab\"} * 1000000)) > 50", "unit": "percent"}
+  ]
+}

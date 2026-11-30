@@ -1,0 +1,33 @@
+services:
+  restore:
+    image: prom/prometheus:v3.5.0
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -f /restore/.nl-restored ]; then
+          test -z "$$(ls -A /restore)" || { echo "Replay volume must be empty"; exit 1; }
+          cp -R /snapshot/. /restore/
+          touch /restore/.nl-restored
+          chown -R 65534:65534 /restore
+        fi
+    volumes:
+      - ${SNAPSHOT_DIR:?Set SNAPSHOT_DIR}:/snapshot:ro
+      - replay_data:/restore
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=36500d
+    ports:
+      - "127.0.0.1:${REPLAY_PORT:-9091}:9090"
+    volumes:
+      - ./config/prometheus.replay.yml:/etc/prometheus/prometheus.yml:ro
+      - replay_data:/prometheus
+    depends_on:
+      restore:
+        condition: service_completed_successfully
+volumes:
+  replay_data:
+
