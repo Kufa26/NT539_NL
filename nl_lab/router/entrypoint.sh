@@ -12,7 +12,13 @@ IFS=';'
 for route in ${ROUTES:-}; do
   IFS=','; set -- $route; IFS=';'
   [ "$#" -eq 3 ] || { echo "Invalid route: $route" >&2; exit 2; }
-  ip route replace "$1" via "$2" dev "$3"
+  # Docker normally assigns ethN in network-attachment order. If an older
+  # engine presents a different order, let the kernel choose the interface
+  # from the directly connected next-hop instead of aborting the router.
+  if ! ip route replace "$1" via "$2" dev "$3"; then
+    echo "Route $1 via $2: retrying without fixed interface $3" >&2
+    ip route replace "$1" via "$2"
+  fi
 done
 IFS="$oldifs"
 
