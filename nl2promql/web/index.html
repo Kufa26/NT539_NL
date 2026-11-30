@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hỏi dữ liệu lab — PromQL</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#16202a;background:#f4f7fa}body{margin:0}.wrap{max-width:980px;margin:36px auto;padding:0 18px}h1{font-size:1.6rem}section,.card{background:white;border:1px solid #d8e0e8;border-radius:10px;padding:18px;margin:14px 0}label{display:block;font-weight:600;margin:10px 0 5px}textarea,input,select{box-sizing:border-box;width:100%;padding:10px;border:1px solid #aebbc8;border-radius:6px;font:inherit}textarea{min-height:85px}button{margin-top:14px;background:#155eef;color:white;border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer}button:disabled{opacity:.6}small,.muted{color:#566675}.answer{white-space:pre-wrap;line-height:1.55}.query{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:12px;border-radius:6px}.error{color:#a32222}.attempt{border-left:3px solid #bcc9d5;padding-left:10px;margin:8px 0}.tag{font-size:.86rem;color:#526273}
+  </style>
+</head>
+<body><main class="wrap">
+  <h1>Hỏi dữ liệu giám sát mạng</h1>
+  <p id="source" class="muted">Đang tải trạng thái schema và Prometheus…</p>
+  <section>
+    <form id="ask">
+      <label for="question">Câu hỏi tiếng Việt</label>
+      <textarea id="question" maxlength="4000" required placeholder="Ví dụ: Tốc độ gửi trung bình 5 phút qua của eth3 trên R1 là bao nhiêu bit mỗi giây?"></textarea>
+      <label for="mode">Cấu hình</label>
+      <select id="mode"><option value="B2">B2 — mẫu luật, không cần LLM</option><option value="Full">Full — model + schema + few-shot + sửa tối đa 3 lần</option></select>
+      <label for="time">Thời điểm Unix hoặc ISO-8601 có múi giờ (để trống dùng eval_time của capture)</label>
+      <input id="time" placeholder="1790000000 hoặc 2026-11-30T10:00:00Z">
+      <button id="submit" type="submit">Truy vấn</button><span id="busy" class="muted"></span>
+    </form>
+  </section>
+  <section id="result" hidden>
+    <div id="state" class="tag"></div><h2>Kết quả</h2><div id="answer" class="answer"></div>
+    <h3>PromQL</h3><pre id="query" class="query"></pre><div id="meta" class="tag"></div>
+    <h3>Lịch sử lần thử</h3><div id="attempts"></div>
+  </section>
+  <p class="muted">Giao diện chỉ bind vào localhost. Kết quả rỗng được giữ nguyên và không tự diễn giải thành “không có sự cố”. Schema catalog chưa xác minh không thay thế schema capture.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function safe(value){return typeof value==='string'?value:JSON.stringify(value,null,2)}
+async function initialize(){try{const r=await fetch('/api/status');const s=await r.json();$('source').textContent=`Schema: ${s.schema_status} · ${s.schema_version} · ${s.metric_count} metric · Prometheus: ${s.prometheus_url} · eval_time: ${s.eval_time_utc}`;if(s.eval_time)$('time').value=String(s.eval_time)}catch(e){$('source').textContent='Không kết nối được dịch vụ cục bộ: '+e}}
+$('ask').addEventListener('submit',async e=>{e.preventDefault();$('submit').disabled=true;$('busy').textContent=' Đang chạy…';$('result').hidden=true;try{const body={question:$('question').value,mode:$('mode').value,eval_time:$('time').value.trim()||null};const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();$('result').hidden=false;$('state').textContent=`${data.status} · ${data.eval_time_utc||''}`;$('answer').textContent=data.answer?.message||'';$('query').textContent=data.query||'(chưa tạo query)';$('meta').textContent=`Metric: ${(data.metrics||[]).join(', ')||'—'} · schema: ${data.schema_status} · thời gian: ${Number(data.latency_seconds||0).toFixed(3)}s`;$('attempts').replaceChildren(...(data.attempts||[]).map(a=>{const d=document.createElement('div');d.className='attempt';d.textContent=`Lần ${a.attempt}: ${a.status||'—'}${a.error?' · '+safe(a.error):''}`;return d}));if(data.error){const d=document.createElement('p');d.className='error';d.textContent=safe(data.error);$('attempts').append(d)}}catch(e){$('result').hidden=false;$('answer').textContent='Lỗi gọi ứng dụng: '+e}finally{$('submit').disabled=false;$('busy').textContent=''}});
+initialize();
+</script></body></html>

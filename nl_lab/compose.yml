@@ -1,28 +1,105 @@
-name: nl-promql-lab
+name: nl-promql-snmp-lab
+
+x-router: &router
+  build:
+    context: .
+    dockerfile: router/Dockerfile
+  privileged: true
+  restart: unless-stopped
+  environment:
+    SNMP_COMMUNITY: public
+  healthcheck:
+    test: ["CMD-SHELL", "ip link show eth1 >/dev/null"]
+    interval: 5s
+    timeout: 3s
+    retries: 10
+
 services:
-  lab:
-    build: .
-    # Nested network namespaces and veth/tc stay inside this dedicated container.
-    privileged: true
-    cgroup: private
-    cpus: "2.0"
-    mem_limit: 512m
-    init: true
-    ports:
-      - "127.0.0.1:${LAB_PORT:-8000}:8000"
-    volumes:
-      - ./runtime/live:/data
+  router-r1:
+    <<: *router
+    hostname: R1
     environment:
-      LAB_SAMPLE_INTERVAL: "5"
-      LAB_LOG_BYTES: "33554432"
-      LAB_LOG_BACKUPS: "8"
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
-      interval: 10s
-      timeout: 5s
-      retries: 6
-      start_period: 20s
-    stop_grace_period: 15s
+      DEVICE_NAME: R1
+      ROUTES: "10.10.2.0/24,10.0.12.2,eth1"
+      TC_CONFIG: "eth0,100,1;eth1,10,5;eth2,20,5"
+    networks:
+      h1r1: {ipv4_address: 10.10.1.1}
+      r1r2: {ipv4_address: 10.0.12.1}
+      r1r4: {ipv4_address: 10.0.14.1}
+
+  router-r2:
+    <<: *router
+    hostname: R2
+    environment:
+      DEVICE_NAME: R2
+      ROUTES: "10.10.1.0/24,10.0.12.1,eth0;10.10.2.0/24,10.0.23.2,eth1"
+      TC_CONFIG: "eth0,10,5;eth1,10,5"
+    networks:
+      r1r2: {ipv4_address: 10.0.12.2}
+      r2r3: {ipv4_address: 10.0.23.1}
+
+  router-r3:
+    <<: *router
+    hostname: R3
+    environment:
+      DEVICE_NAME: R3
+      ROUTES: "10.10.1.0/24,10.0.23.1,eth0"
+      TC_CONFIG: "eth0,10,5;eth1,20,5;eth2,100,1"
+    networks:
+      r2r3: {ipv4_address: 10.0.23.2}
+      r4r3: {ipv4_address: 10.0.34.2}
+      h2r3: {ipv4_address: 10.10.2.1}
+
+  router-r4:
+    <<: *router
+    hostname: R4
+    environment:
+      DEVICE_NAME: R4
+      ROUTES: "10.10.1.0/24,10.0.14.1,eth0;10.10.2.0/24,10.0.34.2,eth1"
+      TC_CONFIG: "eth0,20,5;eth1,20,5"
+    networks:
+      r1r4: {ipv4_address: 10.0.14.2}
+      r4r3: {ipv4_address: 10.0.34.1}
+
+  host-h1:
+    build:
+      context: .
+      dockerfile: host/Dockerfile
+    hostname: H1
+    environment: {HOST_ROLE: client, ROUTER_GATEWAY: 10.10.1.1}
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks:
+      h1r1: {ipv4_address: 10.10.1.2}
+
+  host-h2:
+    build:
+      context: .
+      dockerfile: host/Dockerfile
+    hostname: H2
+    environment: {HOST_ROLE: server, ROUTER_GATEWAY: 10.10.2.1}
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks:
+      h2r3: {ipv4_address: 10.10.2.2}
+
+  snmp-exporter:
+    image: prom/snmp-exporter:v0.29.0
+    command: ["--config.file=/etc/snmp_exporter/snmp.yml"]
+    volumes:
+      - ./config/snmp.yml:/etc/snmp_exporter/snmp.yml:ro
+    networks:
+      monitor: {}
+      h1r1: {}
+      r1r2: {}
+      r2r3: {}
+      r1r4: {}
+      r4r3: {}
+      h2r3: {}
+    depends_on:
+      router-r1: {condition: service_healthy}
+      router-r2: {condition: service_healthy}
+      router-r3: {condition: service_healthy}
+      router-r4: {condition: service_healthy}
+
   prometheus:
     image: prom/prometheus:v3.5.0
     command:
@@ -30,14 +107,27 @@ services:
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=15d
       - --web.enable-admin-api
-    ports:
-      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
     volumes:
       - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
-    depends_on:
-      lab:
-        condition: service_healthy
+    networks: [monitor]
+    depends_on: [snmp-exporter]
+
+networks:
+  monitor: {}
+  h1r1:
+    ipam: {config: [{subnet: 10.10.1.0/24}]}
+  r1r2:
+    ipam: {config: [{subnet: 10.0.12.0/30}]}
+  r2r3:
+    ipam: {config: [{subnet: 10.0.23.0/30}]}
+  r1r4:
+    ipam: {config: [{subnet: 10.0.14.0/30}]}
+  r4r3:
+    ipam: {config: [{subnet: 10.0.34.0/30}]}
+  h2r3:
+    ipam: {config: [{subnet: 10.10.2.0/24}]}
+
 volumes:
   prometheus_data:
-

@@ -1,0 +1,1 @@
+Đây là một lần sửa theo lỗi có bằng chứng. Giữ nguyên câu hỏi gốc, thời điểm, bộ lọc, ngưỡng, đơn vị và cửa sổ yêu cầu. Chỉ sửa phần gây lỗi được phản hồi. Không tự thêm câu trả lời; vẫn trả cấu trúc JSON generation. Nếu schema không thể trả lời câu hỏi, yêu cầu làm rõ thay vì thay đổi ý nghĩa. Lỗi kết nối/dịch vụ và kết quả rỗng hợp lệ không phải lý do viết lại query.

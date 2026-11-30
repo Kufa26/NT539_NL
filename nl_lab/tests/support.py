@@ -1,19 +1,18 @@
-"""Workspace-local scratch directories, also usable by restricted Windows runners."""
 from contextlib import contextmanager
 from pathlib import Path
 import shutil
 import uuid
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 @contextmanager
 def test_directory():
-    root = (Path(__file__).resolve().parents[1] / "runtime" / "test-work").resolve()
-    folder = root / uuid.uuid4().hex
-    folder.mkdir(parents=True)
+    base = ROOT / ".test-tmp"
+    base.mkdir(exist_ok=True)
+    directory = base / ("case-" + uuid.uuid4().hex)
+    directory.mkdir()
     try:
-        yield str(folder)
+        yield directory
     finally:
-        if folder.resolve().parent != root:
-            raise RuntimeError("Scratch path escaped the test directory")
-        shutil.rmtree(folder)
-
+        shutil.rmtree(directory, ignore_errors=True)

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nl-promql-lab"
+version = "0.1.0"
+description = "Vietnamese natural-language queries over a reproducible network telemetry lab"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+nl-promql = "nl2promql.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nl2promql*", "evaluation*"]
+exclude = ["evaluation.tests*"]
+
+[tool.setuptools.package-data]
+nl2promql = ["prompts/*.txt", "web/*"]

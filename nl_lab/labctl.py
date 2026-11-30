@@ -1,64 +1,38 @@
 #!/usr/bin/env python3
-"""Host CLI. Python standard library only; run from any directory on Linux."""
-import argparse
+"""Linux control utility for the proposal-faithful SNMP/Prometheus lab."""
 from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 import time
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-import uuid
 
 ROOT = Path(__file__).resolve().parent
 RUNTIME = ROOT / "runtime"
-TERMINAL = {"completed", "completed_with_warnings", "cancelled", "failed"}
-
-
-def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def write_json(path, value):
-    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def safe_id(value):
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", value):
-        raise ValueError("Identifier must contain 1-64 letters, digits, underscores or hyphens")
-    return value
-
-
-def new_id():
-    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:6]
-
-
-def utc(timestamp):
-    return datetime.fromtimestamp(timestamp, timezone.utc).isoformat()
+PROM_URL = os.getenv("PROMETHEUS_URL", "http://127.0.0.1:" + os.getenv("PROMETHEUS_PORT", "9090"))
+COMPOSE = ["docker", "compose", "-f", str(ROOT / "compose.yml")]
+OFFICIAL = {"ifHCInOctets", "ifHCOutOctets", "ifInErrors", "ifOutErrors", "ifInDiscards", "ifOutDiscards",
+            "ifOperStatus", "ifAdminStatus", "ifHighSpeed", "hrProcessorLoad", "hrStorageSize", "hrStorageUsed"}
 
 
 def request_json(base, path, params=None, body=None, method=None):
+    """Small compatibility client used by offline capture tests and scripts."""
     url = base.rstrip("/") + path
     if params:
-        url += "?" + urlencode(params, doseq=True)
-    data = json.dumps(body).encode("utf-8") if body is not None else None
-    request = Request(url, data=data, method=method, headers={"Content-Type": "application/json"})
-    try:
-        with urlopen(request, timeout=120) as response:
-            result = json.load(response)
-    except HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        exc.close()
-        raise RuntimeError("HTTP %s: %s" % (exc.code, detail)) from exc
-    if isinstance(result, dict) and result.get("status") == "error":
-        raise RuntimeError("Prometheus: " + result.get("error", str(result)))
-    return result
+        url += ("&" if "?" in url else "?") + urlencode(params, doseq=True)
+    request = Request(url, data=json.dumps(body).encode() if body is not None else None,
+                      method=method or ("POST" if body is not None else "GET"),
+                      headers={"Content-Type": "application/json"})
+    with urlopen(request, timeout=120) as response:
+        value = json.load(response)
+    if value.get("status") == "error":
+        raise RuntimeError("Prometheus: " + value.get("error", "API error"))
+    return value
 
 
 class Prometheus:
@@ -66,308 +40,228 @@ class Prometheus:
         self.url = url
 
     def api(self, path, params=None, method=None):
-        return request_json(self.url, "/api/v1/" + path, params, method=method)
+        return request_json(self.url, "/api/v1/" + path, params=params, method=method)
 
-    def query(self, query, timestamp):
-        return self.api("query", {"query": query, "time": timestamp, "timeout": "60s"})["data"]
-
-
-def compose(*args, replay=None, env=None):
-    cmd = ["docker", "compose"]
-    if replay:
-        project = "nl-replay-" + safe_id(replay).lower()[:32] + "-" + hashlib.sha256(replay.encode()).hexdigest()[:8]
-        cmd += ["--project-name", project, "-f", "compose.replay.yml"]
-    else:
-        cmd += ["-f", "compose.yml"]
-    return subprocess.run(cmd + list(args), cwd=ROOT, env=env, check=True)
-
-
-def wait_for(predicate, timeout, label):
-    deadline, last = time.monotonic() + timeout, None
-    while time.monotonic() < deadline:
-        try:
-            result = predicate()
-            if result:
-                return result
-        except (RuntimeError, URLError, OSError) as exc:
-            last = exc
-        time.sleep(2)
-    raise RuntimeError("Timed out waiting for " + label + (": " + str(last) if last else ""))
-
-
-def prepare_runtime():
-    for folder in (RUNTIME / "live", RUNTIME / "runs"):
-        folder.mkdir(parents=True, exist_ok=True)
-
-
-def query_checks(prometheus, timestamp):
-    queries = {
-        "target_up": 'up{job="nl_lab"}',
-        "router_collection": 'lab_device_collection_success{job="nl_lab"}',
-        "interface_count": 'count(ifInfo{job="nl_lab"})',
-        "sample_age_seconds": 'time() - lab_sample_timestamp_seconds{job="nl_lab"}',
-    }
-    results = {name: prometheus.query(query, timestamp) for name, query in queries.items()}
-    values = lambda name: [float(row["value"][1]) for row in results[name]["result"]]
-    okay = (values("target_up") == [1.0]
-            and len(values("router_collection")) == 4 and all(v == 1 for v in values("router_collection"))
-            and values("interface_count") == [10.0]
-            and len(values("sample_age_seconds")) == 1 and 0 <= values("sample_age_seconds")[0] < 20)
-    return {"passed": okay, "timestamp": timestamp, "queries": queries, "results": results}
-
-
-def fingerprint_sources():
-    files = [ROOT / "Dockerfile", ROOT / "compose.yml", ROOT / "compose.replay.yml", ROOT / "labctl.py"]
-    for folder in ("lab", "config", "catalog"):
-        files.extend(p for p in (ROOT / folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts)
-    return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
+    def query(self, expression, timestamp):
+        return self.api("query", {"query": expression, "time": timestamp, "timeout": "60s"})["data"]
 
 
 def export_raw(prometheus, selector, start, end, destination, chunk_seconds=1800):
-    """Instant range-vector queries preserve native scrape timestamps (not query_range resampling)."""
-    if not end > start:
-        raise ValueError("Capture end must be after start")
-    cursor, series_count, sample_count = start, 0, 0
-    first, last, coverage = None, None, {}
-    with Path(destination).open("w", encoding="utf-8") as stream:
-        while cursor < end:
-            stop = min(cursor + chunk_seconds, end)
-            # A millisecond range gives deterministic contiguous, left-open chunks.
-            milliseconds = max(1, round((stop - cursor) * 1000))
-            data = prometheus.query(selector + "[" + str(milliseconds) + "ms]", stop)
-            if data["resultType"] != "matrix":
-                raise RuntimeError("Expected a range-vector matrix")
-            for row in data["result"]:
-                points = [[timestamp, value] for timestamp, value in row["values"] if start <= timestamp <= end]
-                if not points:
-                    continue
-                record = {"labels": row["metric"], "values": points}
-                stream.write(json.dumps(record, ensure_ascii=False) + "\n")
-                series_count += 1
-                sample_count += len(points)
-                low, high = points[0][0], points[-1][0]
-                first = low if first is None else min(first, low)
-                last = high if last is None else max(last, high)
-                key = tuple(sorted(row["metric"].items()))
-                detail = coverage.setdefault(key, {"labels": row["metric"], "first_sample_at": low,
-                                                    "last_sample_at": high, "sample_count": 0,
-                                                    "samples_in_last_hour": 0})
-                detail["first_sample_at"] = min(detail["first_sample_at"], low)
-                detail["last_sample_at"] = max(detail["last_sample_at"], high)
-                detail["sample_count"] += len(points)
-                detail["samples_in_last_hour"] += sum(t >= end - 3600 for t, _ in points)
-            cursor = stop
-    return {"series_chunks": series_count, "sample_count": sample_count,
-            "first_sample_at": first, "last_sample_at": last, "series_coverage": list(coverage.values())}
+    """Export native Prometheus samples for compatibility with the NL capture API."""
+    if end <= start:
+        raise ValueError("end must be after start")
+    rows, coverage, sample_count = [], {}, 0
+    cursor = start
+    while cursor < end:
+        stop = min(end, cursor + chunk_seconds)
+        query = selector + "[" + str(max(1, round((stop - cursor) * 1000))) + "ms]"
+        data = prometheus.query(query, stop)
+        for row in data.get("result", []):
+            points = [[t, value] for t, value in row.get("values", []) if start <= t <= end]
+            if not points:
+                continue
+            labels = row["metric"]
+            Path(destination).open("a", encoding="utf-8").close() if not Path(destination).exists() else None
+            with Path(destination).open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps({"labels": labels, "values": points}) + "\n")
+            key = tuple(sorted(labels.items()))
+            item = coverage.setdefault(key, {"labels": labels, "first_sample_at": points[0][0],
+                                             "last_sample_at": points[-1][0], "sample_count": 0,
+                                             "samples_in_last_hour": 0})
+            item["first_sample_at"] = min(item["first_sample_at"], points[0][0])
+            item["last_sample_at"] = max(item["last_sample_at"], points[-1][0])
+            item["sample_count"] += len(points)
+            item["samples_in_last_hour"] += sum(t >= end - 3600 for t, _ in points)
+            sample_count += len(points)
+        cursor = stop
+    return {"sample_count": sample_count, "series_chunks": len(coverage),
+            "series_coverage": list(coverage.values())}
 
 
 def freeze_schema(schema, series):
+    """Freeze observed labels into a schema; retained for offline tooling."""
     values, per_metric = {}, {}
     for labels in series:
-        name = labels["__name__"]
+        name = labels.get("__name__")
+        if not name:
+            continue
         for key, value in labels.items():
             if key != "__name__":
                 values.setdefault(key, set()).add(value)
                 per_metric.setdefault(name, {}).setdefault(key, set()).add(value)
-    schema["label_values"] = {k: sorted(v) for k, v in sorted(values.items())}
-    for item in schema["metrics"]:
-        item["observed_in_capture"] = item["name"] in per_metric
-        item["label_values"] = {k: sorted(v) for k, v in sorted(per_metric.get(item["name"], {}).items())}
+    schema = json.loads(json.dumps(schema))
+    schema["label_values"] = {key: sorted(value) for key, value in sorted(values.items())}
+    for item in schema.get("metrics", []):
+        item["observed_in_capture"] = item.get("name") in per_metric
+        item["label_values"] = {key: sorted(value) for key, value in sorted(per_metric.get(item.get("name"), {}).items())}
     schema["series"] = series
     return schema
 
 
+def http_json(url, params=None, method="GET"):
+    if params:
+        url += ("&" if "?" in url else "?") + urlencode(params, doseq=True)
+    request = Request(url, method=method)
+    with urlopen(request, timeout=30) as response:
+        data = json.load(response)
+    if data.get("status") == "error":
+        raise RuntimeError(data.get("error", "Prometheus API error"))
+    return data
+
+
+def prom(path, params=None, method="GET"):
+    return http_json(PROM_URL.rstrip("/") + "/api/v1/" + path, params, method)
+
+
+def compose(*args):
+    return subprocess.run(COMPOSE + list(args), cwd=ROOT, check=True)
+
+
+def wait_for(fn, seconds, label):
+    end = time.monotonic() + seconds
+    error = None
+    while time.monotonic() < end:
+        try:
+            value = fn()
+            if value:
+                return value
+        except Exception as exc:  # connection may be unavailable while images start
+            error = exc
+        time.sleep(2)
+    raise RuntimeError("Timed out waiting for %s%s" % (label, ": " + str(error) if error else ""))
+
+
+def query(expression, timestamp=None):
+    params = {"query": expression}
+    if timestamp is not None:
+        params["time"] = timestamp
+    return prom("query", params)["data"]
+
+
+def query_checks():
+    targets = query('up{job="nl_lab"}')
+    interfaces = query('count(ifHCInOctets{job="nl_lab"})')
+    return {
+        "target_up": targets,
+        "interface_series": interfaces,
+        "passed": targets["resultType"] == "vector" and len(targets["result"]) == 4
+        and all(float(row["value"][1]) == 1 for row in targets["result"])
+        and interfaces["resultType"] == "vector" and len(interfaces["result"]) == 1
+        and float(interfaces["result"][0]["value"][1]) >= 8,
+    }
+
+
+def source_hashes():
+    paths = [p for p in ROOT.rglob("*") if p.is_file() and not ({"runtime", ".test-tmp", ".git", "__pycache__"} & set(p.parts))]
+    return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+
+
+def catalog():
+    return json.loads((ROOT / "catalog" / "metrics.json").read_text(encoding="utf-8"))
+
+
+def make_schema(series, metadata, start, end):
+    base = catalog()
+    by_name = {item["name"]: item for item in base["metrics"] if item.get("allowed_for_nl")}
+    observed = {}
+    label_values = {}
+    for row in series:
+        name = row.get("__name__")
+        if name not in by_name:
+            continue
+        observed.setdefault(name, {"labels": {}, "series_count": 0})["series_count"] += 1
+        for key, value in row.items():
+            if key == "__name__":
+                continue
+            observed[name]["labels"].setdefault(key, set()).add(value)
+            label_values.setdefault(key, set()).add(value)
+    output = {k: v for k, v in base.items() if k not in {"metrics", "source"}}
+    output.update({"schema_version": "capture-snmp-1.0", "source": "Observed Prometheus SNMP Exporter series",
+                   "observed_start": start, "observed_end": end,
+                   "prometheus_metric_metadata": metadata, "label_values": {k: sorted(v) for k, v in label_values.items()},
+                   "metrics": []})
+    for item in by_name.values():
+        value = dict(item)
+        info = observed.get(item["name"])
+        value["observed_in_capture"] = bool(info)
+        value["series_count"] = info["series_count"] if info else 0
+        value["label_values"] = {k: sorted(v) for k, v in (info["labels"].items() if info else [])}
+        output["metrics"].append(value)
+    output["series_inventory"] = [row for row in series if row.get("__name__") in by_name]
+    return output
+
+
 def capture(args):
-    prepare_runtime()
-    run_id = safe_id(args.run_id)
-    run_file = RUNTIME / "live" / "runs" / run_id / "run.json"
-    if not run_file.exists():
-        raise ValueError("Run manifest not found. Copy/use the complete nl_lab folder on the Linux host.")
-    run = read_json(run_file)
-    if run["status"] not in {"completed", "completed_with_warnings"}:
-        raise ValueError("Capture requires a finished run; status is " + run["status"])
-    output_id = safe_id(args.name or run_id)
-    target, staging = RUNTIME / "runs" / output_id, RUNTIME / "runs" / (output_id + ".partial")
-    if target.exists() or staging.exists():
-        raise ValueError("Capture already exists or is partial; use --name with a new identifier")
-    staging.mkdir()
-    start, end = float(run["started_at"]), float(run["eval_time"])
-    manifest = {"capture_id": output_id, "run_id": run_id, "status": "capturing", "created_at": utc(time.time()),
-                "start_time": start, "eval_time": end, "eval_time_utc": utc(end),
-                "history_seconds": end - start, "run": run, "source_sha256": fingerprint_sources(),
-                "prometheus_url_at_capture": args.prometheus_url}
-    write_json(staging / "manifest.json", manifest)
-    try:
-        prometheus = Prometheus(args.prometheus_url)
-        schema = request_json(args.lab_url, "/schema")
-        names = [item["name"] for item in schema["metrics"]] + ["up"]
-        selector = '{job="nl_lab",__name__=~"' + "|".join(names) + '"}'
-        series = prometheus.api("series", {"match[]": selector, "start": start, "end": end})["data"]
-        if not series:
-            raise RuntimeError("No matching series in the selected time interval")
-        schema = freeze_schema(schema, series)
-        write_json(staging / "schema.json", schema)
-        write_json(staging / "prometheus_metadata.json", prometheus.api("metadata"))
-        write_json(staging / "prometheus_build.json", prometheus.api("status/buildinfo"))
-        write_json(staging / "checks.json", query_checks(prometheus, end))
-        raw = export_raw(prometheus, selector, start, end, staging / "series.jsonl")
-        if not raw["sample_count"]:
-            raise RuntimeError("No native samples were exported")
-        # /series may include series with no samples inside the requested window.
-        # Freeze the final NL context from the samples actually exported.
-        schema = freeze_schema(schema, [row["labels"] for row in raw["series_coverage"]])
-        write_json(staging / "schema.json", schema)
-        manifest["native_samples"] = raw
-        interfaces = [row for row in raw["series_coverage"] if row["labels"].get("__name__") == "ifHCInOctets"]
-        manifest["one_hour_history_available"] = len(interfaces) == 10 and all(
-            row["first_sample_at"] <= end - 3660 and row["last_sample_at"] >= end - 15
-            and row["samples_in_last_hour"] >= 0.9 * 3600 / 5 for row in interfaces
-        )
-        # Rotate-safe copy: the container can continue collecting while this bundle is exported.
-        log_dir = staging / "logs"
-        log_dir.mkdir()
-        for prefix in ("events.jsonl", "samples.jsonl"):
-            for source in (RUNTIME / "live").glob(prefix + "*"):
-                shutil.copy2(source, log_dir / source.name)
-        shutil.copytree(run_file.parent, staging / "scenario")
-        examples = read_json(ROOT / "catalog" / "questions.examples.json")
-        with (staging / "example_results.jsonl").open("w", encoding="utf-8") as stream:
-            for question in examples["questions"]:
-                value = {**question, "eval_time": end}
-                try:
-                    value["execution"] = prometheus.query(question["promql"], end)
-                except RuntimeError as exc:
-                    value["error"] = str(exc)
-                stream.write(json.dumps(value, ensure_ascii=False) + "\n")
-        if not args.no_snapshot:
-            result = prometheus.api("admin/tsdb/snapshot", {"skip_head": "false"}, method="POST")
-            name = result["data"]["name"]
-            if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
-                raise RuntimeError("Unexpected snapshot directory name")
-            (staging / "snapshot").mkdir()
-            compose("cp", "prometheus:/prometheus/snapshots/" + name + "/.", str(staging / "snapshot"))
-            manifest["snapshot"] = {"name": name, "directory": "snapshot", "includes_head": True}
-        manifest["status"] = "complete"
-        manifest["checks_passed"] = read_json(staging / "checks.json")["passed"]
-        manifest["files_sha256"] = {
-            p.relative_to(staging).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(staging.rglob("*")) if p.is_file() and p.name != "manifest.json"
-        }
-        write_json(staging / "manifest.json", manifest)
-        staging.rename(target)
-    except Exception as exc:
-        manifest.update(status="failed", error=str(exc))
-        write_json(staging / "manifest.json", manifest)
-        raise
-    print("Capture:", target)
-    print("t_eval UTC:", manifest["eval_time_utc"])
-    print("Native samples:", raw["sample_count"], "| one-hour history:", manifest["one_hour_history_available"])
-    print("Checks passed:", manifest["checks_passed"], "| run quality:", run["status"])
+    RUNTIME.mkdir(exist_ok=True)
+    name = args.name or datetime.now(timezone.utc).strftime("capture_%Y%m%dT%H%M%SZ")
+    destination = RUNTIME / name
+    if destination.exists():
+        raise RuntimeError("Capture already exists: " + str(destination))
+    end = time.time()
+    start = end - args.history
+    selector = '{job=~"nl_lab|nl_lab_resources"}'
+    series = prom("series", {"match[]": selector, "start": start, "end": end})["data"]
+    metadata = prom("metadata", {"limit": 1000})["data"]
+    schema = make_schema(series, metadata, start, end)
+    destination.mkdir()
+    (destination / "schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (destination / "prometheus_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    export_raw(Prometheus(PROM_URL), selector, start, end, destination / "series.jsonl")
+    checks = query_checks()
+    (destination / "checks.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest = {"capture_id": name, "status": "complete", "checks_passed": checks["passed"],
+                "created_at": datetime.now(timezone.utc).isoformat(), "start_time": start, "end_time": end,
+                "history_seconds": args.history, "schema_source": "Prometheus /api/v1/series + /metadata",
+                "source_sha256": source_hashes(), "official_metric_count": sum(x["observed_in_capture"] for x in schema["metrics"]),
+                "series_count": len(schema["series_inventory"]), "notes": "Inspect schema.json before writing gold queries."}
+    if not args.no_snapshot:
+        snapshot = prom("admin/tsdb/snapshot", {"skip_head": "false"}, method="POST")["data"]["name"]
+        snapshot_dir = destination / "snapshot"
+        snapshot_dir.mkdir()
+        compose("cp", "prometheus:/prometheus/snapshots/" + snapshot + "/.", str(snapshot_dir))
+        manifest["snapshot"] = {"name": snapshot, "includes_head": True}
+    manifest["files_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in destination.iterdir() if p.is_file()}
+    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 
-def replay_env(run_id):
-    run_id = safe_id(run_id)
-    folder = RUNTIME / "runs" / run_id
-    manifest = read_json(folder / "manifest.json")
-    if manifest.get("status") != "complete" or not (folder / "snapshot").is_dir():
-        raise ValueError("This capture has no complete TSDB snapshot")
-    env = os.environ.copy()
-    env["SNAPSHOT_DIR"] = str((folder / "snapshot").resolve())
-    return env, manifest
+def run_traffic(args):
+    duration = str(args.duration)
+    command = ["exec", "-T", "host-h1", "iperf3", "-4", "-c", "10.10.2.2", "-u", "-b", args.rate,
+               "-t", duration, "-J"]
+    subprocess.run(COMPOSE + command, cwd=ROOT, check=True)
 
 
 def main():
+    import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lab-url", default="http://127.0.0.1:" + os.getenv("LAB_PORT", "8000"))
-    parser.add_argument("--prometheus-url", default="http://127.0.0.1:" + os.getenv("PROMETHEUS_PORT", "9090"))
-    commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("up")
-    commands.add_parser("down")
-    commands.add_parser("status")
-    commands.add_parser("verify")
-    commands.add_parser("cancel")
-    commands.add_parser("schema")
-    commands.add_parser("logs")
-    run = commands.add_parser("run")
-    run.add_argument("--profile", choices=("smoke", "dataset"), default="smoke")
-    run.add_argument("--run-id")
-    run.add_argument("--wait", action="store_true")
-    scenario = commands.add_parser("scenario")
-    scenario.add_argument("name", choices=("normal", "high_load", "packet_loss", "delay", "interface_down", "backup", "recovery"))
-    scenario.add_argument("--duration", type=int, default=120)
-    scenario.add_argument("--run-id")
-    scenario.add_argument("--wait", action="store_true")
-    export = commands.add_parser("capture")
-    export.add_argument("--run-id", required=True)
-    export.add_argument("--name")
-    export.add_argument("--no-snapshot", action="store_true")
-    for command in ("replay", "replay-down"):
-        child = commands.add_parser(command)
-        child.add_argument("--run-id", required=True, help="Capture ID (folder under runtime/runs)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("up"); sub.add_parser("down"); sub.add_parser("verify"); sub.add_parser("status")
+    sub.add_parser("targets")
+    run = sub.add_parser("traffic"); run.add_argument("--duration", type=int, default=60); run.add_argument("--rate", default="2M")
+    cap = sub.add_parser("capture"); cap.add_argument("--history", type=int, default=3600); cap.add_argument("--name"); cap.add_argument("--no-snapshot", action="store_true")
     args = parser.parse_args()
     if args.command == "up":
         if sys.platform != "linux":
-            raise RuntimeError("Run this lab on Linux with Docker Engine, not Docker Desktop on Windows")
-        prepare_runtime()
+            raise RuntimeError("Run the SNMP lab on Linux, not Windows Docker Desktop")
         compose("up", "-d", "--build")
-        wait_for(lambda: request_json(args.lab_url, "/health"), 120, "lab readiness")
-        wait_for(lambda: query_checks(Prometheus(args.prometheus_url), time.time())["passed"], 90, "Prometheus scrape")
-        print("Lab ready:", args.lab_url, "| Prometheus:", args.prometheus_url)
+        wait_for(lambda: prom("targets") if False else query_checks()["passed"], 180, "four SNMP targets")
+        print("Lab ready. Prometheus:", PROM_URL)
     elif args.command == "down":
         compose("down")
-        print("Stopped. Telemetry files and Prometheus volume are preserved.")
-    elif args.command == "logs":
-        compose("logs", "--tail", "100")
-    elif args.command in ("status", "schema"):
-        print(json.dumps(request_json(args.lab_url, "/" + args.command), ensure_ascii=False, indent=2))
-    elif args.command == "verify":
-        result = query_checks(Prometheus(args.prometheus_url), time.time())
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0 if result["passed"] else 1
-    elif args.command == "cancel":
-        print(request_json(args.lab_url, "/cancel", body={}))
-    elif args.command in ("run", "scenario"):
-        payload = {"run_id": safe_id(args.run_id or new_id())}
-        if args.command == "run":
-            payload["profile"] = args.profile
-        else:
-            payload.update(scenario=args.name, duration=args.duration)
-        state = request_json(args.lab_url, "/run", body=payload)
-        print("Run ID:", state["run_id"], "| planned seconds:", state["planned_duration_seconds"], flush=True)
-        if args.wait:
-            previous = None
-            while state["status"] not in TERMINAL:
-                phase = state.get("current_phase")
-                if phase != previous:
-                    print("Phase:", phase, flush=True)
-                    previous = phase
-                time.sleep(5)
-                state = request_json(args.lab_url, "/status")
-                if state.get("run_id") != payload["run_id"]:
-                    state = read_json(RUNTIME / "live" / "runs" / payload["run_id"] / "run.json")
-            print(json.dumps(state, ensure_ascii=False, indent=2))
-            return 0 if state["status"] == "completed" else 1
+    elif args.command in {"verify", "status"}:
+        result = query_checks()
+        print(json.dumps(result, ensure_ascii=False, indent=2)); return 0 if result["passed"] else 1
+    elif args.command == "targets":
+        print(json.dumps(prom("targets"), ensure_ascii=False, indent=2))
+    elif args.command == "traffic":
+        run_traffic(args)
     elif args.command == "capture":
         capture(args)
-    elif args.command in ("replay", "replay-down"):
-        env, manifest = replay_env(args.run_id)
-        if args.command == "replay-down":
-            compose("down", replay=args.run_id, env=env)
-        else:
-            compose("up", "-d", replay=args.run_id, env=env)
-            url = "http://127.0.0.1:" + env.get("REPLAY_PORT", "9091")
-            wait_for(lambda: Prometheus(url).api("status/buildinfo"), 60, "replay Prometheus")
-            print("Replay:", url, "| query at t_eval:", manifest["eval_time_utc"])
-            print("Scrape disabled. Query with the time parameter from manifest.json.")
-    return 0
 
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
-    except (RuntimeError, ValueError, OSError, KeyError, subprocess.CalledProcessError) as exc:
-        print("ERROR:", exc, file=sys.stderr)
-        sys.exit(1)
-    except KeyboardInterrupt:
-        print("CLI interrupted. The lab run continues; use: python3 labctl.py cancel", file=sys.stderr)
-        sys.exit(130)
+        raise SystemExit(main())
+    except (RuntimeError, OSError, subprocess.CalledProcessError, KeyError, ValueError) as exc:
+        print("ERROR:", exc, file=sys.stderr); raise SystemExit(1)

@@ -1,6 +1,5 @@
 runtime
 tests
-__pycache__
-**/__pycache__
-.env
-
+docs
+catalog
+.git

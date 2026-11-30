@@ -15,7 +15,7 @@ Sản phẩm bàn giao gồm hai phần có mức ưu tiên ngang nhau:
 
 Phạm vi bản đầu:
 
-- Lab khoảng 4 thiết bị R1–R4; xác minh image thiết bị và cách lấy metric ngay tuần đầu.
+- Lab gồm bốn router container R1–R4, SNMP agent trên từng router, SNMP Exporter và Prometheus; xác minh metric/label thật ngay tuần đầu.
 - Hỏi giá trị hiện tại, lọc nhãn/ngưỡng, `rate`, `increase`, tổng hợp/xếp hạng và một số phép kết hợp metric đúng theo L1–L5.
 - Các metric trong proposal, nhưng chỉ đưa vào schema những metric thực sự thu được. CPU/bộ nhớ phải ghi rõ thuộc router hay máy chủ giám sát.
 - Truy vấn instant tại `t_eval`; các câu hỏi “trong 1 giờ qua” dùng range vector trong PromQL. Biểu đồ lịch sử qua `query_range` là phần mở rộng.
@@ -29,7 +29,7 @@ Chưa ưu tiên huấn luyện model, chatbot nhiều lượt, vector database, 
 | --- | --- | --- |
 | Ví dụ dùng `ifInErrors` để trả lời về CRC | `ifInErrors` là bộ đếm lỗi đầu vào, không xác định riêng lỗi CRC | Đổi diễn giải thành “lỗi đầu vào”; chỉ hỗ trợ CRC khi có metric CRC chuyên biệt và mô tả nguồn rõ ràng |
 | Tạo lỗi bằng `tc netem` | Mất gói, trễ hoặc làm hỏng gói ở tầng phần mềm không bảo đảm làm tăng bộ đếm SNMP lỗi/CRC trên interface | Làm thử từng kịch bản, đo metric trước/sau. Chọn kịch bản theo thay đổi quan sát được; dùng exporter mô phỏng nếu cần dữ liệu kiểm soát và ghi rõ nguồn |
-| Label ví dụ là `device`, tên interface | Exporter có thể chỉ xuất `instance`, `ifIndex` hoặc label khác | Chuẩn hóa label và cấu hình lookup metadata interface; kiểm tra tính duy nhất của khóa ghép trước khi viết gold query |
+| Label ví dụ là `device`, tên interface | Exporter có thể chỉ xuất `instance`, `ifIndex` hoặc label khác | Gắn `device` ở Prometheus target và chỉ dùng `ifName`/`ifIndex` sau khi quan sát schema SNMP; kiểm tra tính duy nhất trước khi viết gold query |
 | Tự sửa khi kết quả rỗng | Rỗng có thể là kết quả đúng của câu hỏi “có lỗi nào không?” | Chỉ sửa khi phát hiện metric/label không tồn tại, thiếu dữ liệu trong cửa sổ hoặc bằng chứng sai khác có thể kiểm tra; không đổi điều kiện chỉ để có kết quả |
 | B4 bỏ “few-shot / chọn lọc schema” | Hai thay đổi cùng lúc không cho biết yếu tố nào đóng góp | Tách thành B4a bỏ few-shot và B4b dùng toàn bộ schema; giữ các yếu tố còn lại giống Full |
 | “Tất cả cấu hình dùng cùng một LLM” | B2 dùng luật/template nên không gọi LLM | Áp dụng cùng model và cấu hình cho các nhánh có LLM; B2 dùng cùng dữ liệu, thời điểm và bộ chấm |
@@ -50,7 +50,7 @@ flowchart TD
     E -->|Hết số lần sửa| I[Trả trạng thái thất bại và lỗi cuối]
 ```
 
-**Công nghệ:** Python cho pipeline và bộ đánh giá; Streamlit cho bản demo; Prometheus HTTP API cho metadata và thực thi; Docker Compose cho các dịch vụ giám sát nếu môi trường hỗ trợ. Với Windows, kiểm tra WSL2/Linux và yêu cầu của image trước khi chọn Containerlab; chọn GNS3 nếu nhóm đã có lab hoạt động. Chỉ duy trì một phương án lab chính.
+**Công nghệ:** Python cho pipeline và bộ đánh giá; giao diện localhost cho bản demo; Prometheus HTTP API cho metadata và thực thi; Docker Compose trên Linux cho bốn router, SNMP agent và SNMP Exporter. Windows chỉ dùng để chỉnh sửa/kiểm thử offline; capture chính thức phải chạy trên Linux. Chỉ duy trì phương án SNMP lab này.
 
 | Thành phần | Trách nhiệm và đầu ra |
 | --- | --- |
@@ -98,7 +98,7 @@ Câu hỏi phù hợp là “Interface nào trên R3 có số lỗi đầu vào 
 
 ### 4.2. Snapshot và kịch bản
 
-- Tạo các tình huống: trạng thái bình thường, lưu lượng tăng, interface down/up và bộ đếm lỗi/discard nếu lab thực sự tạo được.
+- Tạo các tình huống: trạng thái bình thường, lưu lượng tăng, interface down/up và bộ đếm IF-MIB error/discard nếu router agent thực sự thay đổi các counter đó.
 - Thu thập lịch sử ít nhất bằng cửa sổ lớn nhất trong bộ câu hỏi cộng khoảng dự phòng cho scrape; cửa sổ 1 giờ cần dữ liệu dài hơn 1 giờ.
 - Chọn một `t_eval` cố định mà dữ liệu tại đó phục vụ được các câu hỏi; mỗi counter cần đủ mẫu để tính hàm thời gian.
 - Chụp snapshot sau khi thu thập; khôi phục vào Prometheus riêng và tắt scrape khi đánh giá để dữ liệu không tiếp tục thay đổi.
@@ -188,4 +188,19 @@ Kiểm thử tập trung vào các điểm có thể làm sai kết luận: đ�
 
 Ứng dụng đủ điều kiện bàn giao khi một người khác có thể khôi phục dữ liệu và chạy demo theo tài liệu; câu trả lời truy ngược được tới query và kết quả; bộ đánh giá tái tạo được bảng kết quả. EX ≥ 80% và mức cải thiện ≥ 30 điểm phần trăm được đánh giá như kết quả nghiên cứu, không dùng để thay thế việc báo cáo trung thực khi chưa đạt.
 
-Việc nên bắt đầu ngay là **xác nhận schema và một kịch bản có thay đổi metric thật**, sau đó làm bộ chấm EX. Đây là hai phụ thuộc quyết định độ tin cậy của phần sinh truy vấn, sửa lỗi và thực nghiệm.
+### Công việc có thể làm trong lúc chờ capture Linux
+
+Đã chuẩn bị bộ chấm instant PromQL trong `evaluation/`: chạy gold và truy vấn dự đoán tại cùng `eval_time`, đối chiếu kiểu kết quả, nhãn và giá trị có dung sai; tổng hợp EX toàn bộ và theo L1–L5. Phần này có thể kiểm tra bằng dữ liệu giả và không phụ thuộc Docker hay dataset. Hướng dẫn, định dạng JSONL và lệnh chạy nằm trong `evaluation/README.md`.
+
+Tiếp tục độc lập với dataset bằng cách rà soát 20 câu development, chuẩn hóa định dạng dữ liệu cho câu hỏi/gold, và chốt dung sai tuyệt đối theo đơn vị. Chưa khóa gold chính thức hoặc tạo test set 80 câu cho tới khi schema, labels và các kịch bản metric được xác minh trên capture Linux. Sau khi dataset có, ưu tiên xác nhận schema cùng các truy vấn gold trên capture Prometheus cố định trước khi triển khai generator/repair; đây là phụ thuộc quyết định độ tin cậy của đánh giá.
+Đã triển khai thêm các phần có thể hoàn thành trước capture:
+
+- `nl2promql/schema.py`: registry, chọn metric theo từ khóa/từ đồng nghĩa, context có hash và phân biệt catalog chưa xác minh với capture đã đóng băng.
+- `nl2promql/validation.py`: kiểm tra metric/label/giá trị label, kiểu counter/gauge và giới hạn cú pháp của phiên bản đầu.
+- `nl2promql/pipeline.py`: các cấu hình B1/B2/B3/B4a/B4b/Full, thời điểm cố định, lịch sử ứng viên và repair tối đa 3 lần.
+- `nl2promql/rules.py`: baseline B2 sinh các query IF-MIB trạng thái, counter, rate/increase và tốc độ; metric qdisc/probe/cgroup bị loại khỏi schema chính thức.
+- `nl2promql/llm.py` và `nl2promql/prompts/`: adapter Ollama local, prompt JSON có version/hash, không tự tải model và không gửi dữ liệu ra ngoài.
+- `nl2promql/web.py`: UI localhost tối giản; `evaluation/benchmark.py`: chạy nhiều cấu hình trên cùng capture và báo cáo initial/final EX, rescue/corruption, lỗi, độ trễ.
+- `data/questions/development.jsonl`: 20 dòng theo format evaluator, vẫn được đánh dấu `unreviewed`; `tools/validate_questions.py` chỉ kiểm tra hình dạng.
+
+Các test offline hiện bao phủ pipeline và evaluator; cấu hình Compose/SNMP được kiểm tra cú pháp bằng parser YAML. Chúng kiểm tra contract và luồng bằng dữ liệu giả; chưa chứng minh metric, label, gold query hoặc chất lượng model trên Linux thật.

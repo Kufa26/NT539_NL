@@ -1,27 +1,30 @@
 {
-  "version": "1.0",
-  "routers": ["R1", "R2", "R3", "R4"],
-  "hosts": ["H1", "H2"],
-  "links": [
-    {"a": ["H1", "eth1", "10.10.1.2/24"], "b": ["R1", "eth1", "10.10.1.1/24"], "mbps": 100, "delay_ms": 1},
-    {"a": ["R1", "eth2", "10.0.12.1/30"], "b": ["R2", "eth1", "10.0.12.2/30"], "mbps": 10, "delay_ms": 5},
-    {"a": ["R2", "eth2", "10.0.23.1/30"], "b": ["R3", "eth1", "10.0.23.2/30"], "mbps": 10, "delay_ms": 5},
-    {"a": ["R1", "eth3", "10.0.14.1/30"], "b": ["R4", "eth1", "10.0.14.2/30"], "mbps": 20, "delay_ms": 5},
-    {"a": ["R4", "eth2", "10.0.34.1/30"], "b": ["R3", "eth2", "10.0.34.2/30"], "mbps": 20, "delay_ms": 5},
-    {"a": ["R3", "eth3", "10.10.2.1/24"], "b": ["H2", "eth1", "10.10.2.2/24"], "mbps": 100, "delay_ms": 1}
-  ],
-  "routes": {
-    "H1": [["default", "10.10.1.1", "eth1"]],
-    "H2": [["default", "10.10.2.1", "eth1"]],
-    "R1": [["10.10.2.0/24", "10.0.12.2", "eth2"]],
-    "R2": [["10.10.1.0/24", "10.0.12.1", "eth1"], ["10.10.2.0/24", "10.0.23.2", "eth2"]],
-    "R3": [["10.10.1.0/24", "10.0.23.1", "eth1"]],
-    "R4": [["10.10.1.0/24", "10.0.14.1", "eth1"], ["10.10.2.0/24", "10.0.34.2", "eth2"]]
+  "schema_version": "snmp-lab-1.0",
+  "collection": {
+    "primary": "SNMP Exporter using IF-MIB and optional HOST-RESOURCES-MIB",
+    "prometheus_job": "nl_lab",
+    "scrape_interval_seconds": 5,
+    "snmp_version": 2,
+    "community": "public (lab-only; change before sharing a non-isolated lab)"
   },
-  "backup_routes": {
-    "R1": [["10.10.2.0/24", "10.0.14.2", "eth3"]],
-    "R3": [["10.10.1.0/24", "10.0.34.1", "eth2"]]
+  "routers": {
+    "R1": {"interfaces": {"eth0": "H1", "eth1": "R2", "eth2": "R4"}},
+    "R2": {"interfaces": {"eth0": "R1", "eth1": "R3"}},
+    "R3": {"interfaces": {"eth0": "R2", "eth1": "R4", "eth2": "H2"}},
+    "R4": {"interfaces": {"eth0": "R1", "eth1": "R3"}}
   },
-  "probe": {"source": "H1", "target": "H2", "address": "10.10.2.2", "count": 3}
+  "addressing": {
+    "H1-R1": ["10.10.1.2", "10.10.1.1"],
+    "R1-R2": ["10.0.12.1", "10.0.12.2"],
+    "R2-R3": ["10.0.23.1", "10.0.23.2"],
+    "R1-R4": ["10.0.14.1", "10.0.14.2"],
+    "R4-R3": ["10.0.34.1", "10.0.34.2"],
+    "R3-H2": ["10.10.2.1", "10.10.2.2"]
+  },
+  "nl_policy": {
+    "allowed_sources": ["IF-MIB", "HOST-RESOURCES-MIB"],
+    "excluded_sources": ["lab controller", "tc/netem counters", "ping probe", "container cgroup"],
+    "label_preference": ["device", "ifName", "ifIndex"],
+    "loopback_excluded": true
+  }
 }
-
