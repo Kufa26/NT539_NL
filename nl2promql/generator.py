@@ -8,7 +8,7 @@ from .common import fingerprint
 PROMPT_DIR = Path(__file__).parent / "prompts"
 UNITS = {"enum", "bytes", "megabits_per_second", "bits_per_second", "bytes_per_second", "packets", "errors",
          "ratio", "seconds", "milliseconds", "percent", "interfaces", "routers", "boolean", "info", "cpu_seconds",
-         "cpu_cores", "packets_per_second", "errors_per_second", "unix_seconds", "count", "unknown"}
+         "cpu_cores", "packets_per_second", "errors_per_second", "unix_seconds", "count", "admin_status", "unknown"}
 
 
 @dataclass

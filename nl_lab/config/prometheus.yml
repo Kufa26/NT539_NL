@@ -10,13 +10,15 @@ scrape_configs:
       auth: [public_v2]
       module: [if_mib]
     static_configs:
-      - targets: [router-r1:161]
+      # Select an address that stays up during the R3 primary-link scenario.
+      # Docker DNS may return another interface address on multi-network services.
+      - targets: [10.10.1.1:161]
         labels: {device: R1}
-      - targets: [router-r2:161]
+      - targets: [10.0.12.2:161]
         labels: {device: R2}
-      - targets: [router-r3:161]
+      - targets: [10.10.2.1:161]
         labels: {device: R3}
-      - targets: [router-r4:161]
+      - targets: [10.0.14.2:161]
         labels: {device: R4}
     relabel_configs:
       - source_labels: [__address__]
@@ -38,13 +40,13 @@ scrape_configs:
       auth: [public_v2]
       module: [host_resources]
     static_configs:
-      - targets: [router-r1:161]
+      - targets: [10.10.1.1:161]
         labels: {device: R1}
-      - targets: [router-r2:161]
+      - targets: [10.0.12.2:161]
         labels: {device: R2}
-      - targets: [router-r3:161]
+      - targets: [10.10.2.1:161]
         labels: {device: R3}
-      - targets: [router-r4:161]
+      - targets: [10.0.14.2:161]
         labels: {device: R4}
     relabel_configs:
       - source_labels: [__address__]

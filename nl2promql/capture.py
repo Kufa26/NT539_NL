@@ -1,7 +1,7 @@
 """Load and verify a frozen lab capture without copying its potentially large TSDB."""
 from pathlib import Path
 
-from .common import file_hash, read_json
+from .common import file_hash, read_json, timestamp
 from .schema import SchemaRegistry
 
 
@@ -17,6 +17,15 @@ def load_capture(directory):
     if not expected or file_hash(schema_path) != expected:
         raise ValueError("Capture schema hash does not match its manifest")
     registry = SchemaRegistry.load(schema_path)
-    if not registry.frozen:
+    if not registry.frozen or not registry.series or not registry.available():
         raise ValueError("Capture schema has no frozen series inventory")
+    if "eval_time" not in manifest:
+        raise ValueError("Capture is missing its fixed eval_time")
+    evaluation_time = timestamp(manifest["eval_time"])
+    if not manifest.get("start_time", 0) <= evaluation_time <= manifest.get("end_time", evaluation_time):
+        raise ValueError("Capture eval_time is outside its data window")
+    if manifest.get("capture_format", 1) >= 2:
+        for name in ("series.jsonl", "coverage.json", "checks.json", "reference_result.json"):
+            if not (root / name).is_file() or name not in manifest.get("files_sha256", {}):
+                raise ValueError("Capture is missing required data/provenance: " + name)
     return registry, manifest

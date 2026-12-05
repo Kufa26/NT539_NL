@@ -2,23 +2,24 @@
 
 This repository contains a reproducible Linux telemetry lab and the application work that can be completed before a real capture exists.
 
-The lab is in [`nl_lab/`](nl_lab/README.md). It is the only component that requires Docker Engine on Linux. It runs four router containers with SNMP agents, SNMP Exporter and Prometheus. Generated time series and captures are written under `nl_lab/runtime/` and are ignored by Git; raw captures should remain local or in a reviewed artifact store.
+The lab is in [`nl_lab/`](nl_lab/README.md). It requires Docker Engine on Linux. It runs four router containers with SNMP agents, SNMP Exporter and Prometheus. The live TSDB stays in a Docker named volume; exported JSONL, logs, snapshots and replay copies are written under `nl_lab/runtime/` and ignored by Git. Captures should remain local or in a reviewed artifact store.
 
 The NL-to-PromQL pipeline is in [`nl2promql/`](nl2promql/README.md). It has no mandatory third-party Python dependency:
 
 ```bash
 python3 -m nl2promql schema
-python3 -m nl2promql ask --mode B2 \
+python3 -m nl2promql ask --mode B2 --no-execute \
   --question 'Trạng thái vận hành của eth1 trên R3 là gì?'
 ```
 
 `B2` is the deterministic rule/template baseline and can prepare a query before Prometheus is available. `Full`, `B3`, `B4a` and `B4b` use a locally installed Ollama model; they do not download models or send data to an external service automatically. A verified capture is required before evaluation or before treating schema labels and values as real observations.
 
-Run the local UI after a Prometheus capture is available:
+Restore a capture to an isolated Prometheus with no scraping, then run the local UI:
 
 ```bash
+python3 nl_lab/labctl.py replay --capture-dir nl_lab/runtime/<capture_id>
 python3 -m nl2promql.web --capture-dir nl_lab/runtime/<capture_id> \
-  --prometheus-url http://127.0.0.1:9090
+  --prometheus-url http://127.0.0.1:9091
 # open http://127.0.0.1:8765/
 ```
 
@@ -33,6 +34,7 @@ python3 -m pip install -e .
 Run all offline tests from the repository root:
 
 ```bash
+python3 -B -m unittest discover -s nl_lab/tests -v
 python3 -B -m unittest discover -s nl2promql/tests -v
 python3 -B -m unittest discover -s evaluation/tests -v
 ```

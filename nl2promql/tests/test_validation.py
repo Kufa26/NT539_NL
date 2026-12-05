@@ -33,6 +33,19 @@ class ValidationTests(unittest.TestCase):
         result = validate_query('ifOperStatus{device="R1"} offset 5m', self.registry)
         self.assertEqual(result[0].category, "unsupported_query")
 
+    def test_rejects_long_windows_and_subqueries_before_http(self):
+        self.assertEqual(validate_query('rate(ifHCOutOctets[2h])', self.registry)[0].category, "unsupported_query")
+        self.assertEqual(validate_query('rate(ifHCOutOctets[90m])', self.registry)[0].category, "unsupported_query")
+        self.assertEqual(validate_query('max_over_time(ifHCOutOctets[5m:1m])', self.registry)[0].category, "unsupported_query")
+        self.assertEqual(validate_query('rate(ifHCOutOctets[1m500ms])', self.registry), [])
+
+    def test_frozen_schema_rejects_absent_optional_label(self):
+        document = dict(self.registry.document)
+        document["series"] = [{"__name__": "ifHCInOctets", "device": "R1", "job": "nl_lab"}]
+        registry = SchemaRegistry(document)
+        issue = validate_query('ifHCInOctets{ifName="eth1"}', registry)
+        self.assertTrue(any(item.category == "unknown_label" for item in issue))
+
     def test_label_string_escape_is_decoded(self):
         result = selectors('ifOperStatus{ifName="eth\\\"1"}')
         self.assertEqual(result[0][1][0][2], 'eth"1')

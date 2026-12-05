@@ -90,6 +90,22 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Repair limit"):
             ask("question", 1, self.registry, mode="B2", max_repairs=4)
 
+    def test_no_execute_never_calls_prometheus(self):
+        prom = FakePrometheus([])
+        result = ask("Những interface trong lab không ở trạng thái up?", 1234, self.registry,
+                     mode="B2", prometheus=prom, execute=False)
+        self.assertEqual(result["status"], "generated_unexecuted")
+        self.assertEqual(prom.queries, [])
+
+    def test_model_failure_returns_structured_error_before_empty_attempt_indexing(self):
+        class Broken:
+            prometheus = None
+            def identity(self): return {"provider": "test"}
+            def generate(self, messages): raise RuntimeError("connection closed")
+        result = ask("question", 1, self.registry, model=Broken(), max_repairs=0)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["error"]["category"], "generation_error")
+
 
 if __name__ == "__main__":
     unittest.main()

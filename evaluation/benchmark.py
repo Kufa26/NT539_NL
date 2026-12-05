@@ -8,9 +8,9 @@ from pathlib import Path
 import statistics
 import time
 
-from nl2promql.common import file_hash, write_json
+from nl2promql.common import file_hash, fingerprint, timestamp, write_json
 from nl2promql.executor import QueryError
-from nl2promql.pipeline import ask
+from nl2promql.pipeline import MODES, ask
 from .exact_match import compare_results
 
 
@@ -31,10 +31,13 @@ def load_cases(path):
             if row["id"] in seen:
                 raise ValueError("Duplicate dataset ID: " + row["id"])
             seen.add(row["id"])
-            epsilon = row.get("epsilon_abs", 1e-9)
-            if isinstance(epsilon, bool) or not isinstance(epsilon, (int, float)) or not math.isfinite(epsilon) or epsilon < 0:
+            if row["level"] not in {"L1", "L2", "L3", "L4", "L5"}:
+                raise ValueError("Invalid level on line %d" % line_num)
+            epsilon = row.get("epsilon_abs")
+            if epsilon is not None and (isinstance(epsilon, bool) or not isinstance(epsilon, (int, float)) or not math.isfinite(epsilon) or epsilon < 0):
                 raise ValueError("Invalid epsilon_abs on line %d" % line_num)
-            row["epsilon_abs"] = epsilon
+            if epsilon is None:
+                row.pop("epsilon_abs", None)
             cases.append(row)
     if not cases:
         raise ValueError("Evaluation dataset is empty")
@@ -52,17 +55,31 @@ def _quantile(values, proportion):
 def run_benchmark(input_path, output_path, registry, capture_manifest, eval_time, modes,
                   prometheus, model, examples, default_epsilon_abs=1e-9, max_repairs=3):
     cases = load_cases(input_path)
+    if not modes or len(set(modes)) != len(modes) or set(modes) - MODES:
+        raise ValueError("Choose distinct supported benchmark modes")
+    if isinstance(default_epsilon_abs, bool) or not math.isfinite(default_epsilon_abs) or default_epsilon_abs < 0:
+        raise ValueError("Default epsilon_abs must be finite and non-negative")
+    for case in cases:
+        case_time = timestamp(case.get("eval_time") if case.get("eval_time") is not None else eval_time)
+        if not capture_manifest.get("start_time", 0) <= case_time <= capture_manifest.get("end_time", eval_time):
+            raise ValueError("Question eval_time is outside capture: " + case["id"])
+        case["_eval_time"] = case_time
     output_path = Path(output_path)
     output_path.mkdir(parents=True, exist_ok=False)
     gold_cache, all_rows = {}, []
     summary = {"total": len(cases), "modes": {}, "capture_id": capture_manifest.get("capture_id"),
                "eval_time": eval_time, "eval_time_utc": datetime.fromtimestamp(eval_time, timezone.utc).isoformat(),
                "input_sha256": file_hash(input_path), "schema_sha256": registry.digest,
+               "capture_manifest_sha256": fingerprint(capture_manifest), "eval_time_policy": "per_question_or_manifest_default",
                "capture_status": capture_manifest.get("status"), "one_hour_history_available": capture_manifest.get("one_hour_history_available"),
                "examples_review_status": "unreviewed_development_candidates" if examples else "none",
                "epsilon_abs_default": default_epsilon_abs, "max_repairs": max_repairs, "created_at_utc": datetime.now(timezone.utc).isoformat()}
-    if len(cases) < 80:
-        summary["dataset_size_note"] = "Fewer than 80 cases; result is a development run, not the proposal test-set result."
+    test_levels = Counter(c["level"] for c in cases)
+    summary["reviewed_test_set"] = (len(cases) == 80
+                                    and all(c.get("split") == "test" and c.get("review_status") == "reviewed_gold" for c in cases)
+                                    and all(test_levels[level] == 16 for level in ("L1", "L2", "L3", "L4", "L5")))
+    if not summary["reviewed_test_set"]:
+        summary["dataset_size_note"] = "Development/unreviewed run; not the locked, reviewed 80-question proposal test set."
 
     for mode in modes:
         records = []
@@ -71,27 +88,31 @@ def run_benchmark(input_path, output_path, registry, capture_manifest, eval_time
         errors, rescued, corrupted, initial_scored = Counter(), 0, 0, 0
         for case in cases:
             start = time.perf_counter()
-            key = case["gold_query"]
+            case_time = case["_eval_time"]
+            key = (case["gold_query"], case_time)
             gold_error = None
             if key not in gold_cache:
                 try:
-                    gold_cache[key] = prometheus.query(key, eval_time)
+                    gold_cache[key] = prometheus.query(case["gold_query"], case_time)
                 except QueryError as exc:
                     gold_cache[key] = exc
             gold = gold_cache[key]
             if isinstance(gold, QueryError):
                 gold_error = gold.as_json()
             try:
-                prediction = ask(case["question"], eval_time, registry, mode=mode,
+                prediction = ask(case["question"], case_time, registry, mode=mode,
                                  model=model if mode != "B2" else None, prometheus=prometheus,
                                  examples=examples, max_repairs=max_repairs)
             except Exception as exc:
                 prediction = {"status": "pipeline_error", "query": "", "unit": case.get("expected_unit", "unknown"),
                               "attempts": [], "repairs": 0, "error": {"category": "pipeline_error", "message": str(exc)[:1000]},
                               "latency_seconds": time.perf_counter() - start, "model": None}
-            initial = prediction.get("attempts", [{}])[0].get("result")
-            final = prediction.get("attempts", [{}])[-1].get("result") if prediction.get("attempts") else None
+            attempts = prediction.get("attempts") or []
+            initial = attempts[0].get("result") if attempts else None
+            final = attempts[-1].get("result") if attempts else None
             epsilon = case.get("epsilon_abs", default_epsilon_abs)
+            if epsilon is None:
+                epsilon = default_epsilon_abs
             initial_match = final_match = False
             comparison = None
             if gold_error is None and initial is not None:
@@ -126,8 +147,8 @@ def run_benchmark(input_path, output_path, registry, capture_manifest, eval_time
             level["query_errors"] += int(prediction.get("status") == "failed" or prediction.get("status") == "pipeline_error")
             level["needs_clarification"] += int(prediction.get("status") == "needs_clarification")
             record = {"id": case["id"], "level": case["level"], "split": case.get("split", "unspecified"),
-                      "question": case["question"], "mode": mode, "eval_time": eval_time,
-                      "gold_query": key, "predicted_query": prediction.get("query"), "epsilon_abs": epsilon,
+                      "question": case["question"], "mode": mode, "eval_time": case_time,
+                      "gold_query": case["gold_query"], "predicted_query": prediction.get("query"), "epsilon_abs": epsilon,
                       "gold_result": gold if gold_error is None else None, "gold_error": gold_error,
                       "initial_match": initial_match, "matched": final_match, "comparison": comparison,
                       "prediction": prediction}

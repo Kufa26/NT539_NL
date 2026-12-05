@@ -22,6 +22,13 @@ def _window(question):
 
 def generate(question, registry):
     q = normalize(question)
+    mentioned_devices = re.findall(r"\br\d+\b", q)
+    if len(set(mentioned_devices)) > 1 or any(d not in {"r1", "r2", "r3", "r4"} for d in mentioned_devices):
+        return Generation(needs_clarification=True, message="B2 chỉ hỗ trợ một router R1–R4 hoặc toàn lab.")
+    if any(word in q for word in ("crc", "rtt", "do tre", "jitter")):
+        return Generation(needs_clarification=True, message="Schema IF-MIB không có metric chuyên biệt cho CRC, RTT hoặc độ trễ đầu-cuối.")
+    if any(word in q for word in ("muc su dung", "utilization", "tong toc do", "tong loi", "tung router", "moi router", "cao nhat", "top ", "lon hon toc do")):
+        return Generation(needs_clarification=True, message="B2 chưa hỗ trợ tổng hợp, xếp hạng hoặc kết hợp metric; hãy dùng cấu hình có model.")
     device = re.search(r"\b(r[1-4])\b", q)
     interface = re.search(r"\beth\d+\b", q)
     filters = ['job="nl_lab"']
@@ -35,16 +42,22 @@ def generate(question, registry):
         expression = 'ifAdminStatus{%s}' % matcher
         if any(word in q for word in ("tat", "disabled", "shutdown")):
             expression += " == 2"
-        return Generation(expression, "enum", [metric], message="B2 template")
+        return Generation(expression, "admin_status", [metric], message="B2 template")
     if "khong o trang thai up" in q or "khong up" in q:
         selector = ('{%s}' % matcher) if matcher else ''
         return Generation('ifOperStatus%s != 1' % selector, "enum", ["ifOperStatus"], message="B2 template")
-    status = "trang thai" in q or "operstatus" in q
+    status = ("trang thai" in q or "operstatus" in q or "dang down" in q or "dang up" in q
+              or "interface down" in q or ("interface nao tren" in q and ("down" in q or "up" in q)))
     if status:
-        if not device or not interface:
-            return Generation(needs_clarification=True, message="Hãy nêu router và interface cụ thể để truy vấn trạng thái.")
-        return Generation('ifOperStatus{%s}' % matcher, "enum", ["ifOperStatus"], message="B2 template")
-    capacity = any(word in q for word in ("dung luong", "mbps", "danh dinh"))
+        if not interface and not device:
+            return Generation(needs_clarification=True, message="Hãy nêu interface để truy vấn trạng thái.")
+        expression = 'ifOperStatus{%s}' % matcher
+        if any(term in q for term in ("dang down", "interface down")):
+            expression += " == 2"
+        elif "interface nao tren" in q and "down" in q:
+            expression += " == 2"
+        return Generation(expression, "enum", ["ifOperStatus"], message="B2 template")
+    capacity = any(word in q for word in ("dung luong", "danh dinh"))
     if capacity:
         selectors = ['job="nl_lab"']
         selectors += ['device="%s"' % device.group().upper()] if device else []
@@ -79,6 +92,10 @@ def generate(question, registry):
             if any(word in q for word in ("loi", "error")):
                 metric = "ifInErrors" if any(w in q for w in ("loi dau vao", "loi nhan")) else "ifOutErrors"
                 unit = "errors"
+                expr = 'increase(%s{%s}[%s])' % (metric, matcher, prom_window)
+            elif any(word in q for word in ("discard", "bi loai")):
+                metric = "ifInDiscards" if any(w in q for w in ("dau vao", "nhan")) else "ifOutDiscards"
+                unit = "packets"
                 expr = 'increase(%s{%s}[%s])' % (metric, matcher, prom_window)
             if not matcher:
                 return Generation(needs_clarification=True, message="Hãy nêu router/interface để giới hạn truy vấn counter.")

@@ -47,7 +47,7 @@ class PrometheusClient:
 
 def load_cases(path: Path) -> list[dict[str, Any]]:
     cases, seen = [], set()
-    with path.open(encoding="utf-8") as stream:
+    with path.open(encoding="utf-8-sig") as stream:
         for line_number, line in enumerate(stream, 1):
             if not line.strip():
                 continue
@@ -135,6 +135,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not math.isfinite(args.eval_time) or not math.isfinite(args.epsilon_abs) or args.epsilon_abs < 0:
         parser.error("eval-time must be finite and epsilon-abs finite and non-negative")
+    if not 0 < args.timeout <= 120 or not math.isfinite(args.timeout):
+        parser.error("timeout must be finite and between 0 and 120 seconds")
+    if args.output_dir.exists():
+        parser.error("output-dir already exists; choose a new directory before executing queries")
     try:
         cases = load_cases(args.input)
         outcomes = run_cases(PrometheusClient(args.prometheus_url, args.timeout), cases, args.eval_time, args.epsilon_abs)

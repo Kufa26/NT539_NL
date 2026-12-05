@@ -3,8 +3,10 @@
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +22,11 @@ OFFICIAL = {"ifHCInOctets", "ifHCOutOctets", "ifInErrors", "ifOutErrors", "ifInD
             "ifOperStatus", "ifAdminStatus", "ifHighSpeed", "hrProcessorLoad", "hrStorageSize", "hrStorageUsed"}
 REQUIRED_INTERFACE_METRICS = ("ifHCInOctets", "ifHCOutOctets", "ifInErrors", "ifOutErrors",
                               "ifInDiscards", "ifOutDiscards", "ifOperStatus", "ifAdminStatus", "ifHighSpeed")
+HISTORY_METRICS = REQUIRED_INTERFACE_METRICS
+HISTORY_DEVICES = ("R1", "R2", "R3", "R4")
+EXPECTED_INTERFACES = {"R1": 3, "R2": 2, "R3": 3, "R4": 2}
+MIN_HISTORY_SECONDS = 3600
+SCRAPE_SECONDS = 5
 
 
 def request_json(base, path, params=None, body=None, method=None):
@@ -32,8 +39,10 @@ def request_json(base, path, params=None, body=None, method=None):
                       headers={"Content-Type": "application/json"})
     with urlopen(request, timeout=120) as response:
         value = json.load(response)
-    if value.get("status") == "error":
-        raise RuntimeError("Prometheus: " + value.get("error", "API error"))
+    if not isinstance(value, dict) or value.get("status") != "success":
+        raise RuntimeError("Prometheus: " + str(value.get("error", "API error") if isinstance(value, dict) else "invalid response"))
+    if value.get("warnings"):
+        raise RuntimeError("Prometheus returned warnings; refusing an incomplete capture: " + str(value["warnings"]))
     return value
 
 
@@ -49,35 +58,43 @@ class Prometheus:
 
 
 def export_raw(prometheus, selector, start, end, destination, chunk_seconds=1800):
-    """Export native Prometheus samples for compatibility with the NL capture API."""
-    if end <= start:
-        raise ValueError("end must be after start")
-    rows, coverage, sample_count = [], {}, 0
+    """Export native samples, including every phase; never append to an old export."""
+    if not all(math.isfinite(v) for v in (start, end, chunk_seconds)) or end <= start or chunk_seconds <= 0:
+        raise ValueError("end must be after start and chunk_seconds must be positive")
+    coverage, sample_count, chunks = {}, 0, 0
     cursor = start
-    while cursor < end:
-        stop = min(end, cursor + chunk_seconds)
-        query = selector + "[" + str(max(1, round((stop - cursor) * 1000))) + "ms]"
-        data = prometheus.query(query, stop)
-        for row in data.get("result", []):
-            points = [[t, value] for t, value in row.get("values", []) if start <= t <= end]
-            if not points:
-                continue
-            labels = row["metric"]
-            Path(destination).open("a", encoding="utf-8").close() if not Path(destination).exists() else None
-            with Path(destination).open("a", encoding="utf-8") as stream:
-                stream.write(json.dumps({"labels": labels, "values": points}) + "\n")
-            key = tuple(sorted(labels.items()))
-            item = coverage.setdefault(key, {"labels": labels, "first_sample_at": points[0][0],
-                                             "last_sample_at": points[-1][0], "sample_count": 0,
-                                             "samples_in_last_hour": 0})
-            item["first_sample_at"] = min(item["first_sample_at"], points[0][0])
-            item["last_sample_at"] = max(item["last_sample_at"], points[-1][0])
-            item["sample_count"] += len(points)
-            item["samples_in_last_hour"] += sum(t >= end - 3600 for t, _ in points)
-            sample_count += len(points)
-        cursor = stop
-    return {"sample_count": sample_count, "series_chunks": len(coverage),
-            "series_coverage": list(coverage.values())}
+    with Path(destination).open("w", encoding="utf-8", newline="\n") as stream:
+        while cursor < end:
+            stop = min(end, cursor + chunk_seconds)
+            expression = selector + "[" + str(max(1, math.ceil((stop - cursor) * 1000))) + "ms]"
+            data = prometheus.query(expression, stop)
+            if data.get("resultType") != "matrix":
+                raise RuntimeError("Raw sample export requires a Prometheus matrix result")
+            for row in data.get("result", []):
+                # Range vectors are left-open/right-closed; also filter any rounding overlap.
+                points = sorted([[float(t), value] for t, value in row.get("values", []) if cursor < float(t) <= stop])
+                if not points:
+                    continue
+                labels = row["metric"]
+                stream.write(json.dumps({"labels": labels, "values": points}, allow_nan=False) + "\n")
+                key = tuple(sorted(labels.items()))
+                item = coverage.setdefault(key, {"labels": labels, "_times": []})
+                item["_times"].extend(t for t, value in points if math.isfinite(float(value)))
+                sample_count += len(points)
+                chunks += 1
+            cursor = stop
+    rows = []
+    for item in coverage.values():
+        times = sorted(set(item.pop("_times")))
+        if not times:
+            continue
+        hour = [t for t in times if t > end - MIN_HISTORY_SECONDS]
+        boundaries = [end - MIN_HISTORY_SECONDS, *hour, end]
+        item.update(first_sample_at=times[0], last_sample_at=times[-1], sample_count=len(times),
+                    samples_in_last_hour=len(hour),
+                    max_gap_last_hour_seconds=max(b - a for a, b in zip(boundaries, boundaries[1:])))
+        rows.append(item)
+    return {"sample_count": sample_count, "series_chunks": chunks, "series_coverage": rows}
 
 
 def freeze_schema(schema, series):
@@ -106,8 +123,10 @@ def http_json(url, params=None, method="GET"):
     request = Request(url, method=method)
     with urlopen(request, timeout=30) as response:
         data = json.load(response)
-    if data.get("status") == "error":
-        raise RuntimeError(data.get("error", "Prometheus API error"))
+    if not isinstance(data, dict) or data.get("status") != "success":
+        raise RuntimeError("Prometheus API: " + str(data.get("error", "invalid response") if isinstance(data, dict) else "invalid response"))
+    if data.get("warnings"):
+        raise RuntimeError("Prometheus API returned warnings: " + str(data["warnings"]))
     return data
 
 
@@ -140,23 +159,44 @@ def query(expression, timestamp=None):
     return prom("query", params)["data"]
 
 
-def query_checks():
-    targets = query('up{job="nl_lab"}')
-    interfaces = query('count(ifHCInOctets{job="nl_lab"})')
-    by_metric = query('count by (__name__) ({job="nl_lab"})')
-    metric_counts = {row.get("metric", {}).get("__name__"): int(float(row["value"][1]))
-                     for row in by_metric.get("result", []) if row.get("metric", {}).get("__name__")}
-    required_counts = {name: metric_counts.get(name, 0) for name in REQUIRED_INTERFACE_METRICS}
-    return {
-        "target_up": targets,
-        "interface_series": interfaces,
-        "required_interface_metric_counts": required_counts,
-        "passed": targets["resultType"] == "vector" and len(targets["result"]) == 4
-        and all(float(row["value"][1]) == 1 for row in targets["result"])
-        and interfaces["resultType"] == "vector" and len(interfaces["result"]) == 1
-        and float(interfaces["result"][0]["value"][1]) >= 8
-        and all(count >= 8 for count in required_counts.values()),
-    }
+def query_checks(timestamp=None):
+    timestamp = time.time() if timestamp is None else timestamp
+    targets = query('up{job="nl_lab"}', timestamp)
+    rows = query('{job="nl_lab",__name__=~"' + "|".join(REQUIRED_INTERFACE_METRICS) + '"}', timestamp)
+    failures, inventory = [], {metric: {device: set() for device in HISTORY_DEVICES} for metric in REQUIRED_INTERFACE_METRICS}
+    up = targets.get("result", [])
+    ages = query('time() - timestamp(up{job="nl_lab"})', timestamp).get("result", [])
+    if (len(up) != 4 or {r.get("metric", {}).get("device") for r in up} != set(HISTORY_DEVICES)
+            or any(float(r["value"][1]) != 1 or not 0 <= timestamp - float(r["value"][0]) <= 15 for r in up)):
+        failures.append("Expected four fresh, distinct SNMP targets R1-R4 with up=1")
+    if len(ages) != 4 or any(not 0 <= float(row["value"][1]) <= 15 for row in ages):
+        failures.append("SNMP target samples are stale (older than 15 seconds)")
+    seen = set()
+    for row in rows.get("result", []):
+        labels = row.get("metric", {})
+        metric, device = labels.get("__name__"), labels.get("device")
+        identity = (metric, device, labels.get("ifName"))
+        if metric not in inventory or device not in EXPECTED_INTERFACES:
+            failures.append("Unexpected metric/device: " + str(identity)); continue
+        if not labels.get("ifName") or labels["ifName"] == "lo" or not labels.get("ifIndex") or identity in seen:
+            failures.append("Missing or duplicate interface identity: " + str(identity)); continue
+        seen.add(identity)
+        value = float(row["value"][1])
+        sample_age = timestamp - float(row["value"][0])
+        if not math.isfinite(value) or value < 0 or not 0 <= sample_age <= 15:
+            failures.append("Invalid numeric value: " + str(identity))
+        if metric == "ifOperStatus" and (not value.is_integer() or not 1 <= value <= 7):
+            failures.append("Invalid IF-MIB operational status: " + str(identity))
+        if metric == "ifAdminStatus" and (not value.is_integer() or not 1 <= value <= 3):
+            failures.append("Invalid IF-MIB administrative status: " + str(identity))
+        inventory[metric][device].add((labels["ifName"], labels["ifIndex"]))
+    counts = {metric: {device: len(values) for device, values in devices.items()} for metric, devices in inventory.items()}
+    for metric, devices in inventory.items():
+        for device, values in devices.items():
+            if len(values) != EXPECTED_INTERFACES[device] or values != inventory["ifHCInOctets"][device]:
+                failures.append("Incomplete/misaligned interfaces: %s on %s" % (metric, device))
+    return {"target_up": targets, "required_interface_counts_by_device": counts,
+            "expected_interfaces": EXPECTED_INTERFACES, "failures": failures, "passed": not failures}
 
 
 def source_hashes():
@@ -199,57 +239,223 @@ def make_schema(series, metadata, start, end):
     return output
 
 
+def assess_history_coverage(series_coverage, end):
+    """Check distinct interfaces, sample span, freshness, density and gaps for all nine IF-MIB metrics."""
+    result, minimums, passed = {}, [], True
+    for metric in HISTORY_METRICS:
+        devices, seen, rejected = {d: [] for d in HISTORY_DEVICES}, set(), []
+        for item in series_coverage:
+            labels = item.get("labels", {})
+            if labels.get("__name__") != metric or labels.get("job") != "nl_lab":
+                continue
+            device, iface = labels.get("device"), labels.get("ifName")
+            identity = (device, iface)
+            span = float(item.get("last_sample_at", end)) - float(item["first_sample_at"])
+            good = (device in devices and bool(iface) and iface != "lo" and bool(labels.get("ifIndex"))
+                    and identity not in seen and span >= MIN_HISTORY_SECONDS
+                    and 0 <= end - float(item.get("last_sample_at", 0)) <= 3 * SCRAPE_SECONDS
+                    and item.get("samples_in_last_hour", 0) >= math.ceil(0.95 * 3600 / SCRAPE_SECONDS)
+                    and item.get("max_gap_last_hour_seconds", math.inf) <= 6 * SCRAPE_SECONDS)
+            seen.add(identity)
+            minimums.append(max(0, span))
+            if good:
+                devices[device].append(iface)
+            else:
+                rejected.append({"device": device, "ifName": iface, "span_seconds": round(span, 3),
+                                 "last_sample_at": item.get("last_sample_at"),
+                                 "samples_in_last_hour": item.get("samples_in_last_hour", 0),
+                                 "max_gap_last_hour_seconds": item.get("max_gap_last_hour_seconds")})
+        metric_passed = not rejected and all(len(devices[d]) == EXPECTED_INTERFACES[d] for d in devices)
+        result[metric] = {"passed": metric_passed, "interfaces_with_one_hour": devices, "rejected": rejected}
+        passed = passed and metric_passed
+    return passed, round(min(minimums, default=0.0), 3), result
+
+
+def valid_name(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", value):
+        raise ValueError("Capture name must be 1-100 ASCII letters/digits/._-, starting with a letter or digit")
+    return value
+
+
+def write_json(path, value):
+    path = Path(path)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def hash_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def copy_snapshot(destination):
+    snapshot = prom("admin/tsdb/snapshot", {"skip_head": "false"}, method="POST")["data"]["name"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", snapshot):
+        raise RuntimeError("Unexpected snapshot name from Prometheus")
+    destination = Path(destination)
+    destination.mkdir()
+    source = "/prometheus/snapshots/" + snapshot
+    operation_error = None
+    try:
+        compose("cp", "prometheus:" + source + "/.", str(destination))
+        blocks = list(destination.glob("*/meta.json"))
+        if not blocks:
+            raise RuntimeError("Snapshot copy contains no TSDB blocks")
+        size_bytes = sum(path.stat().st_size for path in destination.rglob("*") if path.is_file())
+        return {"name": snapshot, "includes_head": True, "copied_size_bytes": size_bytes}
+    except BaseException as exc:
+        operation_error = exc
+        raise
+    finally:
+        try:
+            # Remove only this validated, generated full TSDB snapshot from the persistent volume.
+            compose("exec", "-T", "prometheus", "rm", "-rf", "--", source)
+        except Exception as exc:
+            if operation_error is None:
+                raise RuntimeError("Capture copied, but temporary TSDB snapshot could not be removed: " + str(exc)) from exc
+            print("WARNING: could not remove temporary TSDB snapshot %s: %s" % (snapshot, exc), file=sys.stderr)
+
+
 def capture(args):
     RUNTIME.mkdir(exist_ok=True)
-    name = args.name or datetime.now(timezone.utc).strftime("capture_%Y%m%dT%H%M%SZ")
+    name = valid_name(args.name or datetime.now(timezone.utc).strftime("capture_%Y%m%dT%H%M%SZ"))
     destination = RUNTIME / name
     if destination.exists():
         raise RuntimeError("Capture already exists: " + str(destination))
-    end = time.time()
-    start = end - args.history
+    run_dir, run = None, None
+    if getattr(args, "from_run", None):
+        run_dir = RUNTIME / (valid_name(args.from_run) + ".run")
+        run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+        if run.get("end_time") is None or run.get("start_time") is None:
+            raise ValueError("Run has no completed collection time window")
+    end = run["end_time"] if run else getattr(args, "end", None)
+    if end is None:
+        end = time.time() - 10
+    start = run["start_time"] if run else getattr(args, "start", None)
+    start = end - args.history if start is None else start
+    if not all(math.isfinite(v) for v in (start, end)) or start < 0 or end <= start or end > time.time():
+        raise ValueError("Capture requires finite 0 <= start < end <= now")
     selector = '{job=~"nl_lab|nl_lab_resources"}'
-    series = prom("series", {"match[]": selector, "start": start, "end": end})["data"]
-    metadata = prom("metadata", {"limit": 1000})["data"]
-    schema = make_schema(series, metadata, start, end)
     destination.mkdir()
-    (destination / "schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (destination / "prometheus_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    raw_info = export_raw(Prometheus(PROM_URL), selector, start, end, destination / "series.jsonl")
-    # A smoke capture may be marked complete while still containing less than
-    # one hour of history. Keep that quality claim separate from collection
-    # success so the evaluator can reject smoke data safely.
-    latest_first_sample = max((item["first_sample_at"] for item in raw_info["series_coverage"]), default=start)
-    history_coverage_seconds = max(0.0, end - latest_first_sample)
-    one_hour_history_available = history_coverage_seconds >= 3600
-    checks = query_checks()
-    (destination / "checks.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if args.require_one_hour and (not checks["passed"] or not one_hour_history_available):
-        shutil.rmtree(destination, ignore_errors=True)
-        raise RuntimeError("Capture quality gate failed: checks_passed=%s, one_hour_history_available=%s"
-                           % (checks["passed"], one_hour_history_available))
-    manifest = {"capture_id": name, "status": "complete", "checks_passed": checks["passed"],
+    manifest = {"capture_id": name, "capture_format": 2, "status": "collecting", "checks_passed": False,
                 "created_at": datetime.now(timezone.utc).isoformat(), "start_time": start, "end_time": end,
-                "eval_time": end, "history_coverage_seconds": round(history_coverage_seconds, 3),
-                "one_hour_history_available": one_hour_history_available,
-                "history_seconds": args.history, "schema_source": "Prometheus /api/v1/series + /metadata",
-                "source_sha256": source_hashes(), "official_metric_count": sum(x["observed_in_capture"] for x in schema["metrics"]),
-                "series_count": len(schema["series_inventory"]), "notes": "Inspect schema.json before writing gold queries."}
-    if not args.no_snapshot:
-        snapshot = prom("admin/tsdb/snapshot", {"skip_head": "false"}, method="POST")["data"]["name"]
-        snapshot_dir = destination / "snapshot"
-        snapshot_dir.mkdir()
-        compose("cp", "prometheus:/prometheus/snapshots/" + snapshot + "/.", str(snapshot_dir))
-        manifest["snapshot"] = {"name": snapshot, "includes_head": True}
-    manifest["files_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in destination.iterdir() if p.is_file()}
-    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                "eval_time": end, "history_seconds": end - start, "one_hour_history_available": False,
+                "source_sha256": source_hashes(), "notes": "Review schema and gold queries against the frozen snapshot."}
+    write_json(destination / "manifest.json", manifest)
+    try:
+        if run_dir:
+            shutil.copytree(run_dir, destination / "collection")
+        shutil.copytree(ROOT / "config", destination / "config")
+        metadata = prom("metadata", {"limit": 1000})["data"]
+        write_json(destination / "prometheus_metadata.json", metadata)
+        raw_info = export_raw(Prometheus(PROM_URL), selector, start, end, destination / "series.jsonl")
+        write_json(destination / "coverage.json", raw_info)
+        # /series can list stale entries; only labels with real finite samples form the frozen inventory.
+        series = [row["labels"] for row in raw_info["series_coverage"]]
+        schema = make_schema(series, metadata, start, end)
+        write_json(destination / "schema.json", schema)
+        hour, seconds, coverage = assess_history_coverage(raw_info["series_coverage"], end)
+        checks = query_checks(end)
+        write_json(destination / "checks.json", checks)
+        reference = query('{job="nl_lab",__name__=~"' + "|".join(REQUIRED_INTERFACE_METRICS) + '"}', end)
+        write_json(destination / "reference_result.json", reference)
+        manifest.update(checks_passed=checks["passed"], one_hour_history_available=hour,
+                        history_coverage_seconds=seconds, history_metric_coverage=coverage,
+                        sample_count=raw_info["sample_count"], series_count=len(schema["series_inventory"]),
+                        official_metric_count=sum(x["observed_in_capture"] for x in schema["metrics"]),
+                        schema_source="Exported native samples + Prometheus /metadata",
+                        prometheus_build=prom("status/buildinfo")["data"])
+        # Even rejected captures retain raw samples, diagnostics and a snapshot for recovery.
+        if not args.no_snapshot:
+            manifest["snapshot"] = copy_snapshot(destination / "snapshot")
+        manifest["status"] = "complete" if checks["passed"] and (not args.require_one_hour or hour) else "quality_failed"
+    except BaseException as exc:
+        manifest.update(status="failed", error=str(exc) or type(exc).__name__)
+        raise
+    finally:
+        manifest["files_sha256"] = {p.relative_to(destination).as_posix(): hash_file(p)
+                                    for p in sorted(destination.rglob("*"))
+                                    if p.is_file() and p.name != "manifest.json"}
+        write_json(destination / "manifest.json", manifest)
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    if manifest["status"] != "complete":
+        raise RuntimeError("Capture quality gate failed. ALL exported files were kept in " + str(destination)
+                           + "; inspect checks.json and coverage.json. Do not delete the Prometheus volume.")
+    return manifest
 
 
 def run_traffic(args):
+    if args.duration <= 0 or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?[KMG]?", args.rate):
+        raise ValueError("Traffic duration must be positive and rate must be e.g. 2M")
     duration = str(args.duration)
     command = ["exec", "-T", "host-h1", "iperf3", "-4", "-c", "10.10.2.2", "-u", "-b", args.rate,
                "-t", duration, "-J"]
     subprocess.run(COMPOSE + command, cwd=ROOT, check=True)
+
+
+def replay(args):
+    """Restore a COPY, disable scraping, then compare frozen samples before declaring readiness."""
+    capture_dir = Path(args.capture_dir).expanduser().resolve()
+    manifest = json.loads((capture_dir / "manifest.json").read_text(encoding="utf-8"))
+    if (manifest.get("capture_format", 1) < 2 or manifest.get("status") != "complete"
+            or not manifest.get("checks_passed")):
+        raise ValueError("Replay requires a complete capture-format-2 snapshot with successful checks")
+    snapshot = capture_dir / "snapshot"
+    if not list(snapshot.glob("*/meta.json")):
+        raise ValueError("Capture has no usable snapshot directory")
+    if not 1 <= args.port <= 65535:
+        raise ValueError("Replay port must be 1-65535")
+    for relative, expected in manifest.get("files_sha256", {}).items():
+        candidate = (capture_dir / relative).resolve()
+        if not candidate.is_relative_to(capture_dir) or not candidate.is_file() or hash_file(candidate) != expected:
+            raise ValueError("Capture file is missing or changed: " + relative)
+    snapshot_bytes = sum(path.stat().st_size for path in snapshot.rglob("*") if path.is_file())
+    if shutil.disk_usage(RUNTIME).free < snapshot_bytes + 512 * 1024 * 1024:
+        raise RuntimeError("Not enough disk for an isolated replay copy; free space or choose another storage volume")
+    root = RUNTIME / "replay"
+    root.mkdir(exist_ok=True, parents=True)
+    destination = root / (valid_name(manifest["capture_id"]) + "_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    shutil.copytree(snapshot, destination)
+    env = dict(os.environ, REPLAY_DATA_DIR=str(destination), REPLAY_PORT=str(args.port))
+    command = ["docker", "compose", "-f", str(ROOT / "compose.replay.yml")]
+    subprocess.run(command + ["up", "-d", "--force-recreate"], cwd=ROOT, env=env, check=True)
+    base = "http://127.0.0.1:" + str(args.port)
+    wait_for(lambda: request_json(base, "/api/v1/status/buildinfo"), 90, "replay Prometheus")
+    # Compare frozen labels AND values, rather than declaring readiness from an HTTP health check.
+    client = Prometheus(base)
+    active_targets = client.api("targets").get("data", {}).get("activeTargets", [])
+    if active_targets:
+        raise RuntimeError("Replay Prometheus unexpectedly has active scrape targets")
+    expected_rows = json.loads((capture_dir / "coverage.json").read_text(encoding="utf-8"))["series_coverage"] if (capture_dir / "coverage.json").exists() else []
+    if len(expected_rows) < 90:
+        raise ValueError("Replay needs capture-format-2 coverage with 90 distinct interface-metric series")
+    verified = 0
+    for metric in REQUIRED_INTERFACE_METRICS:
+        expected = [r for r in expected_rows if r["labels"].get("__name__") == metric]
+        actual = client.query(metric + '{job="nl_lab"}', manifest["eval_time"])
+        found = {tuple(sorted(r["metric"].items())) for r in actual.get("result", [])}
+        fresh = [r for r in expected if manifest["eval_time"] - r["last_sample_at"] <= 15]
+        if fresh and not all(tuple(sorted(r["labels"].items())) in found for r in fresh):
+            raise RuntimeError("Replay is missing frozen samples for " + metric)
+        verified += len(fresh)
+    if verified != 90:
+        raise RuntimeError("Replay verified %s interface series; expected exactly 90" % verified)
+    reference_file = capture_dir / "reference_result.json"
+    if reference_file.exists():
+        expected = json.loads(reference_file.read_text(encoding="utf-8"))
+        actual = client.query('{job="nl_lab",__name__=~"' + "|".join(REQUIRED_INTERFACE_METRICS) + '"}', manifest["eval_time"])
+        def values(data):
+            return {tuple(sorted(row["metric"].items())): row["value"][1] for row in data.get("result", [])}
+        if values(expected) != values(actual):
+            raise RuntimeError("Replay values differ from the frozen capture reference")
+    info = {"capture_id": manifest["capture_id"], "prometheus_url": base, "eval_time": manifest["eval_time"],
+            "data_dir": str(destination), "verified_interface_series": verified, "scraping_disabled": True}
+    write_json(root / "current.json", info)
+    print(json.dumps(info, indent=2))
 
 
 def main():
@@ -258,14 +464,21 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("up"); sub.add_parser("down"); sub.add_parser("verify"); sub.add_parser("status")
     sub.add_parser("targets")
+    sub.add_parser("preflight")
+    collect_parser = sub.add_parser("collect")
+    collect_parser.add_argument("--mode", choices=("smoke", "dataset"), default="dataset")
+    collect_parser.add_argument("--name")
+    rep = sub.add_parser("replay"); rep.add_argument("--capture-dir", required=True); rep.add_argument("--port", type=int, default=9091)
     run = sub.add_parser("traffic"); run.add_argument("--duration", type=int, default=60); run.add_argument("--rate", default="2M")
-    cap = sub.add_parser("capture"); cap.add_argument("--history", type=int, default=3600); cap.add_argument("--name"); cap.add_argument("--no-snapshot", action="store_true"); cap.add_argument("--require-one-hour", action="store_true")
+    cap = sub.add_parser("capture"); cap.add_argument("--history", type=int, default=3660); cap.add_argument("--name"); cap.add_argument("--no-snapshot", action="store_true"); cap.add_argument("--require-one-hour", action="store_true")
+    cap.add_argument("--start", type=float); cap.add_argument("--end", type=float)
+    cap.add_argument("--from-run", help="Reuse timestamps and logs from runtime/NAME.run; do not rerun traffic")
     args = parser.parse_args()
     if args.command == "up":
         if sys.platform != "linux":
             raise RuntimeError("Run the SNMP lab on Linux, not Windows Docker Desktop")
-        compose("up", "-d", "--build")
-        wait_for(lambda: prom("targets") if False else query_checks()["passed"], 180, "four SNMP targets")
+        compose("up", "-d", "--build", "--force-recreate")
+        wait_for(lambda: query_checks()["passed"], 180, "four SNMP targets and all 90 interface series")
         print("Lab ready. Prometheus:", PROM_URL)
     elif args.command == "down":
         compose("down")
@@ -278,10 +491,25 @@ def main():
         run_traffic(args)
     elif args.command == "capture":
         capture(args)
+    elif args.command == "replay":
+        replay(args)
+    elif args.command in {"collect", "preflight"}:
+        if sys.platform != "linux":
+            raise RuntimeError("Run preflight/collection on Linux with Docker Engine")
+        try:
+            from . import collection
+        except ImportError:
+            import collection
+        if args.command == "collect":
+            collection.collect(args, sys.modules[__name__])
+        else:
+            collection.preflight(sys.modules[__name__])
 
 
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (RuntimeError, OSError, subprocess.CalledProcessError, KeyError, ValueError) as exc:
+    except KeyboardInterrupt:
+        print("Interrupted. Inspect runtime logs and verify the lab before continuing.", file=sys.stderr); raise SystemExit(130)
+    except (RuntimeError, OSError, subprocess.SubprocessError, KeyError, ValueError) as exc:
         print("ERROR:", exc, file=sys.stderr); raise SystemExit(1)

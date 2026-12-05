@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import socket
+from urllib.parse import urlsplit
 
 from .capture import load_capture
 from .common import ROOT, timestamp, utc
@@ -32,7 +33,7 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name):
         model.prometheus = prometheus
     frozen_time = timestamp(manifest.get("eval_time") or datetime.now(timezone.utc).timestamp())
     example_path = ROOT / "nl_lab/catalog/questions.examples.json"
-    examples = select_examples(example_path, set(registry.available()))
+    examples = select_examples(example_path, set(registry.available()), registry=registry)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "nl-promql-local/0.1"
@@ -64,8 +65,8 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name):
             if self.path != "/api/ask":
                 return self.reply({"error": "Not found"}, 404)
             origin = self.headers.get("Origin")
-            if origin and not any(origin.startswith(scheme + host) for scheme in ("http://", "https://")
-                                  for host in ("127.0.0.1", "localhost", "[::1]")):
+            parsed_origin = urlsplit(origin) if origin else None
+            if parsed_origin and (parsed_origin.scheme not in {"http", "https"} or parsed_origin.hostname not in {"127.0.0.1", "localhost", "::1"}):
                 return self.reply({"error": "Cross-origin requests are not supported"}, 403)
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -80,6 +81,8 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name):
                 if mode == "Full" and model is None:
                     raise ValueError("Set NL_MODEL to a model already available in local Ollama")
                 eval_time = frozen_time if body.get("eval_time") is None else timestamp(body["eval_time"])
+                if captured and not manifest.get("start_time", 0) <= eval_time <= manifest.get("end_time", frozen_time):
+                    raise ValueError("Evaluation time must fall inside the capture window")
                 result = ask(question, eval_time, registry, mode=mode, model=model, prometheus=prometheus,
                              examples=examples if mode == "Full" else [], max_repairs=3)
                 result["schema_status"] = "capture_verified" if captured else "catalog_unverified"

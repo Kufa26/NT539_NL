@@ -1,6 +1,6 @@
 # Kế hoạch phát triển: Hỏi dữ liệu giám sát bằng ngôn ngữ tự nhiên
 
-Nguồn: `Proposal_Group7.pdf`, 2 trang, Nhóm 7. Thư mục hiện có proposal, chưa có mã nguồn để đánh giá tiến độ triển khai.
+Nguồn: `Proposal_Group7.pdf`, 2 trang, Nhóm 7. Repository có lab SNMP/Prometheus, pipeline NL, UI và evaluator; chưa có kết quả Linux/model được xác nhận để báo cáo thực nghiệm.
 
 Kế hoạch đề xuất kéo dài **6 tuần cho 2 thành viên**. Đây là giả định lập kế hoạch vì proposal chưa nêu hạn nộp, thời gian làm việc mỗi tuần, model và ngân sách API. Các mốc được tính từ ngày nhóm bắt đầu; cần điều chỉnh theo lịch môn học.
 
@@ -28,7 +28,7 @@ Chưa ưu tiên huấn luyện model, chatbot nhiều lượt, vector database, 
 | Điểm trong proposal | Ảnh hưởng | Cách xử lý đề xuất |
 | --- | --- | --- |
 | Ví dụ dùng `ifInErrors` để trả lời về CRC | `ifInErrors` là bộ đếm lỗi đầu vào, không xác định riêng lỗi CRC | Đổi diễn giải thành “lỗi đầu vào”; chỉ hỗ trợ CRC khi có metric CRC chuyên biệt và mô tả nguồn rõ ràng |
-| Tạo lỗi bằng `tc netem` | Mất gói, trễ hoặc làm hỏng gói ở tầng phần mềm không bảo đảm làm tăng bộ đếm SNMP lỗi/CRC trên interface | Làm thử từng kịch bản, đo metric trước/sau. Chọn kịch bản theo thay đổi quan sát được; dùng exporter mô phỏng nếu cần dữ liệu kiểm soát và ghi rõ nguồn |
+| Tạo lỗi bằng `tc netem` | Mất gói, trễ hoặc làm hỏng gói ở tầng phần mềm không bảo đảm làm tăng bộ đếm SNMP lỗi/CRC trên interface | Đo metric trước/sau, chỉ dùng thay đổi quan sát được. Không đưa metric mô phỏng vào schema SNMP chính thức |
 | Label ví dụ là `device`, tên interface | Exporter có thể chỉ xuất `instance`, `ifIndex` hoặc label khác | Gắn `device` ở Prometheus target và chỉ dùng `ifName`/`ifIndex` sau khi quan sát schema SNMP; kiểm tra tính duy nhất trước khi viết gold query |
 | Tự sửa khi kết quả rỗng | Rỗng có thể là kết quả đúng của câu hỏi “có lỗi nào không?” | Chỉ sửa khi phát hiện metric/label không tồn tại, thiếu dữ liệu trong cửa sổ hoặc bằng chứng sai khác có thể kiểm tra; không đổi điều kiện chỉ để có kết quả |
 | B4 bỏ “few-shot / chọn lọc schema” | Hai thay đổi cùng lúc không cho biết yếu tố nào đóng góp | Tách thành B4a bỏ few-shot và B4b dùng toàn bộ schema; giữ các yếu tố còn lại giống Full |
@@ -153,25 +153,23 @@ Phân công dưới đây là điểm khởi đầu theo hai thành viên trong 
 
 Mỗi tuần tích hợp một bản chạy được. Khóa schema trước khi khóa dataset; khóa dataset trước khi tối ưu prompt; khóa prompt và code trước khi chạy test chính thức.
 
-## 7. Cấu trúc thư mục đề xuất
+## 7. Cấu trúc thư mục hiện tại
 
 ```text
-infra/                 # Lab, Prometheus, exporter và Docker Compose
-src/nl2promql/
+nl_lab/                # Lab Linux, SNMP, Prometheus, capture và replay
+nl2promql/
   schema.py            # Đọc, chuẩn hóa và chọn schema
   llm.py               # Adapter gọi model
   generator.py         # Sinh truy vấn
   executor.py          # Gọi Prometheus
-  repair.py            # Sửa truy vấn theo phản hồi
+  pipeline.py          # Điều phối và sửa truy vấn theo phản hồi
   answer.py            # Chuẩn hóa và diễn giải kết quả
-app/                   # Giao diện Streamlit
-prompts/               # Prompt và ví dụ có phiên bản
-data/schema/           # Schema cố định cho thực nghiệm
+  web.py, web/          # UI localhost bằng Python stdlib
+  prompts/              # Prompt có phiên bản
 data/questions/        # Development và test, có phiên bản
 evaluation/            # Baseline, runner, comparator và báo cáo
-tests/                 # Kiểm tra ngữ nghĩa quan trọng
-artifacts/             # Hướng dẫn/vị trí snapshot, kết quả và log
-docs/                  # Kiến trúc, cách chạy lab và kịch bản demo
+nl_lab/runtime/        # Capture, snapshot/replay, log (gitignored)
+tools/                 # Kiểm tra định dạng câu hỏi
 README.md
 .env.example           # Tên biến cấu hình; không chứa API key thật
 ```
@@ -192,7 +190,7 @@ Kiểm thử tập trung vào các điểm có thể làm sai kết luận: đ�
 
 Đã chuẩn bị bộ chấm instant PromQL trong `evaluation/`: chạy gold và truy vấn dự đoán tại cùng `eval_time`, đối chiếu kiểu kết quả, nhãn và giá trị có dung sai; tổng hợp EX toàn bộ và theo L1–L5. Phần này có thể kiểm tra bằng dữ liệu giả và không phụ thuộc Docker hay dataset. Hướng dẫn, định dạng JSONL và lệnh chạy nằm trong `evaluation/README.md`.
 
-Tiếp tục độc lập với dataset bằng cách rà soát 20 câu development, chuẩn hóa định dạng dữ liệu cho câu hỏi/gold, và chốt dung sai tuyệt đối theo đơn vị. Chưa khóa gold chính thức hoặc tạo test set 80 câu cho tới khi schema, labels và các kịch bản metric được xác minh trên capture Linux. Sau khi dataset có, ưu tiên xác nhận schema cùng các truy vấn gold trên capture Prometheus cố định trước khi triển khai generator/repair; đây là phụ thuộc quyết định độ tin cậy của đánh giá.
+Tiếp tục độc lập với dataset bằng cách rà soát 20 câu development, chuẩn hóa định dạng dữ liệu cho câu hỏi/gold, và chốt dung sai tuyệt đối theo đơn vị. Chưa khóa gold chính thức hoặc tạo test set 80 câu cho tới khi schema, labels và các kịch bản metric được xác minh trên capture Linux. Sau khi dataset có, xác nhận schema và gold trên snapshot replay cố định, rồi kiểm chứng pipeline generator/repair đã triển khai bằng dữ liệu thật.
 Đã triển khai thêm các phần có thể hoàn thành trước capture:
 
 - `nl2promql/schema.py`: registry, chọn metric theo từ khóa/từ đồng nghĩa, context có hash và phân biệt catalog chưa xác minh với capture đã đóng băng.
@@ -203,4 +201,4 @@ Tiếp tục độc lập với dataset bằng cách rà soát 20 câu developme
 - `nl2promql/web.py`: UI localhost tối giản; `evaluation/benchmark.py`: chạy nhiều cấu hình trên cùng capture và báo cáo initial/final EX, rescue/corruption, lỗi, độ trễ.
 - `data/questions/development.jsonl`: 20 dòng theo format evaluator, vẫn được đánh dấu `unreviewed`; `tools/validate_questions.py` chỉ kiểm tra hình dạng.
 
-Các test offline hiện bao phủ pipeline và evaluator; cấu hình Compose/SNMP được kiểm tra cú pháp bằng parser YAML. Chúng kiểm tra contract và luồng bằng dữ liệu giả; chưa chứng minh metric, label, gold query hoặc chất lượng model trên Linux thật.
+Kiểm thử offline gồm lab exporter/capture, schema, pipeline và evaluator; Compose config cùng shell syntax được kiểm tra. Chúng kiểm tra contract và luồng bằng dữ liệu giả; chưa chứng minh Docker networking, metric, label, snapshot restore, gold query hoặc chất lượng model trên Linux thật. Trước profile 80 phút, chạy `./run_lab.sh preflight`, smoke capture và replay trên Linux; xem `nl_lab/README.md` để biết cổng kiểm soát và recovery.

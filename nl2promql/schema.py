@@ -22,6 +22,10 @@ class SchemaRegistry:
         self.version = str(document.get("schema_version", "unknown"))
         self.digest = fingerprint(document)
         self.frozen = "series" in document or "series_inventory" in document
+        self.series = document.get("series", document.get("series_inventory", []))
+        if not isinstance(self.series, list) or any(not isinstance(row, dict) for row in self.series):
+            raise ValueError("Frozen series inventory must be a list of label objects")
+        self.observed_names = {row.get("__name__") for row in self.series}
         self.metrics = {}
         for item in document.get("metrics", []):
             name = item.get("name")
@@ -42,10 +46,12 @@ class SchemaRegistry:
     def available(self):
         return {name: item for name, item in self.metrics.items()
                 if item.get("allowed_for_nl", True)
-                and (not self.frozen or item.get("observed_in_capture", item.get("observed", True)))}
+                and (not self.frozen or (name in self.observed_names and item.get("observed_in_capture", item.get("observed", True))))}
 
     def labels(self, name):
         item = self.metrics[name]
+        if self.frozen:
+            return {key for row in self.series if row.get("__name__") == name for key in row if key != "__name__"}
         return set(item.get("labels", [])) | set(self.document.get("scrape_labels", [])) | set(item.get("label_values", {}))
 
     def select(self, question, limit=8):

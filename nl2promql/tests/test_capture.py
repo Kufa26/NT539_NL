@@ -19,7 +19,8 @@ class CaptureTests(unittest.TestCase):
             catalog["series"] = [{"__name__": "ifOperStatus", "device": "R1", "ifName": "eth1"}]
             (root / "schema.json").write_text(json.dumps(catalog), encoding="utf-8")
             manifest = {"status": "complete", "checks_passed": True, "capture_id": "test",
-                        "eval_time": 100, "files_sha256": {"schema.json": file_hash(root / "schema.json")}}
+                        "eval_time": 100, "start_time": 0, "end_time": 100,
+                        "files_sha256": {"schema.json": file_hash(root / "schema.json")}}
             (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
             registry, loaded = load_capture(root)
             self.assertTrue(registry.frozen)
@@ -33,6 +34,22 @@ class CaptureTests(unittest.TestCase):
                                                               "files_sha256": {"schema.json": "bad"}}), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "hash"):
                 load_capture(root)
+
+    def test_frozen_registry_only_exposes_sampled_metrics_and_labels(self):
+        with test_directory() as directory:
+            root = Path(directory)
+            catalog = json.loads((ROOT / "nl_lab/catalog/metrics.json").read_text(encoding="utf-8"))
+            catalog["metrics"][0]["observed_in_capture"] = True
+            catalog["series"] = [{"__name__": "ifHCInOctets", "device": "R1", "job": "nl_lab", "ifName": "eth1"}]
+            (root / "schema.json").write_text(json.dumps(catalog), encoding="utf-8")
+            manifest = {"status": "complete", "checks_passed": True, "eval_time": 100,
+                        "start_time": 0, "end_time": 100,
+                        "files_sha256": {"schema.json": file_hash(root / "schema.json")}}
+            (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            registry, _ = load_capture(root)
+            self.assertEqual(set(registry.available()), {"ifHCInOctets"})
+            self.assertEqual(registry.labels("ifHCInOctets"), {"device", "job", "ifName"})
+            self.assertNotIn("ifIndex", registry.labels("ifHCInOctets"))
 
 
 if __name__ == "__main__":

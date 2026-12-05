@@ -6,13 +6,14 @@ from . import answer
 from .common import utc
 from .executor import QueryError
 from .generator import Generation, build_messages, prompt_version
+from .llm import ModelError
 from .rules import generate as rules_generate
 from .validation import validate_query
 
 MODES = {"B1", "B2", "B3", "B4a", "B4b", "Full"}
 
 
-def ask(question, eval_time, registry, *, mode="Full", model=None, prometheus=None, examples=(), max_repairs=3):
+def ask(question, eval_time, registry, *, mode="Full", model=None, prometheus=None, examples=(), max_repairs=3, execute=True):
     if mode not in MODES:
         raise ValueError("Unknown configuration: " + mode)
     if not isinstance(question, str) or not question.strip() or len(question) > 4000:
@@ -33,7 +34,11 @@ def ask(question, eval_time, registry, *, mode="Full", model=None, prometheus=No
     if mode != "B2":
         if client is None:
             raise ValueError("This configuration requires an Ollama model; configure NL_MODEL or choose B2")
-        model_identity = client.identity()
+        try:
+            model_identity = client.identity()
+        except ModelError as exc:
+            return _result(question, eval_time, registry, mode, attempts, started, None,
+                           error={"category": "model_unavailable", "message": str(exc)}, selected=selected)
 
     for attempt_number in range(repair_budget + 1):
         try:
@@ -52,7 +57,7 @@ def ask(question, eval_time, registry, *, mode="Full", model=None, prometheus=No
             if generation.needs_clarification:
                 attempt["status"] = "needs_clarification"
                 return _result(question, eval_time, registry, mode, attempts, started, model_identity,
-                               answer_text=generation.message, generation=generation, selected=selected)
+                               status="needs_clarification", answer_text=generation.message, generation=generation, selected=selected)
             unknown_claims = sorted(set(generation.metrics) - set(registry.metrics))
             if unknown_claims:
                 issue = {"category": "unknown_metric_claim", "message": "Generated metric names are not in the schema: " + ", ".join(unknown_claims)}
@@ -67,7 +72,7 @@ def ask(question, eval_time, registry, *, mode="Full", model=None, prometheus=No
                 return _result(question, eval_time, registry, mode, attempts, started, model_identity,
                                error=issue, generation=generation, selected=selected)
             attempt["schema_validation"] = "passed"
-            query_client = prometheus or (client.prometheus if client is not None else None)
+            query_client = (prometheus or getattr(client, "prometheus", None)) if execute else None
             if query_client is None:
                 return _result(question, eval_time, registry, mode, attempts, started, model_identity,
                                status="generated_unexecuted", generation=generation, selected=selected,
@@ -89,8 +94,11 @@ def ask(question, eval_time, registry, *, mode="Full", model=None, prometheus=No
             rendered = answer.render(result, generation.unit, utc(eval_time), query_client.last_warnings)
             return _result(question, eval_time, registry, mode, attempts, started, model_identity,
                            status="success", generation=generation, selected=selected, rendered=rendered)
-        except (ValueError, TypeError, KeyError) as exc:
-            attempts.append({"attempt": attempt_number + 1, "status": "generation_error", "error": str(exc)[:1000]})
+        except Exception as exc:
+            if attempts and attempts[-1]["attempt"] == attempt_number + 1:
+                attempts[-1].update(status="generation_error", error=str(exc)[:1000])
+            else:
+                attempts.append({"attempt": attempt_number + 1, "status": "generation_error", "error": str(exc)[:1000]})
             return _result(question, eval_time, registry, mode, attempts, started, model_identity,
                            error={"category": "generation_error", "message": str(exc)[:1000]}, selected=selected)
     return _result(question, eval_time, registry, mode, attempts, started, model_identity,

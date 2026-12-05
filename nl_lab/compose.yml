@@ -6,10 +6,8 @@ x-router: &router
     dockerfile: router/Dockerfile
   privileged: true
   restart: unless-stopped
-  environment:
-    SNMP_COMMUNITY: public
   healthcheck:
-    test: ["CMD-SHELL", "ip link show eth1 >/dev/null"]
+    test: ["CMD-SHELL", "test -f /run/router-ready && snmpget -v2c -c public -t 1 -r 0 -Oqv 127.0.0.1 .1.3.6.1.2.1.1.3.0 >/dev/null 2>&1"]
     interval: 5s
     timeout: 3s
     retries: 10
@@ -20,46 +18,46 @@ services:
     hostname: R1
     environment:
       DEVICE_NAME: R1
-      ROUTES: "10.10.2.0/24,10.0.12.2,eth1"
-      TC_CONFIG: "eth0,100,1;eth1,10,5;eth2,20,5"
+      ROUTES: "10.10.2.0/24,10.0.12.2"
+      TC_CONFIG: "10.10.1.1,100,1;10.0.12.1,10,5;10.0.14.1,20,5"
     networks:
-      h1r1: {ipv4_address: 10.10.1.1, priority: 300}
-      r1r2: {ipv4_address: 10.0.12.1, priority: 200}
-      r1r4: {ipv4_address: 10.0.14.1, priority: 100}
+      h1r1: {ipv4_address: 10.10.1.1}
+      r1r2: {ipv4_address: 10.0.12.1}
+      r1r4: {ipv4_address: 10.0.14.1}
 
   router-r2:
     <<: *router
     hostname: R2
     environment:
       DEVICE_NAME: R2
-      ROUTES: "10.10.1.0/24,10.0.12.1,eth0;10.10.2.0/24,10.0.23.2,eth1"
-      TC_CONFIG: "eth0,10,5;eth1,10,5"
+      ROUTES: "10.10.1.0/24,10.0.12.1;10.10.2.0/24,10.0.23.2"
+      TC_CONFIG: "10.0.12.2,10,5;10.0.23.1,10,5"
     networks:
-      r1r2: {ipv4_address: 10.0.12.2, priority: 200}
-      r2r3: {ipv4_address: 10.0.23.1, priority: 100}
+      r1r2: {ipv4_address: 10.0.12.2}
+      r2r3: {ipv4_address: 10.0.23.1}
 
   router-r3:
     <<: *router
     hostname: R3
     environment:
       DEVICE_NAME: R3
-      ROUTES: "10.10.1.0/24,10.0.23.1,eth0"
-      TC_CONFIG: "eth0,10,5;eth1,20,5;eth2,100,1"
+      ROUTES: "10.10.1.0/24,10.0.23.1"
+      TC_CONFIG: "10.0.23.2,10,5;10.0.34.2,20,5;10.10.2.1,100,1"
     networks:
-      r2r3: {ipv4_address: 10.0.23.2, priority: 300}
-      r4r3: {ipv4_address: 10.0.34.2, priority: 200}
-      h2r3: {ipv4_address: 10.10.2.1, priority: 100}
+      r2r3: {ipv4_address: 10.0.23.2}
+      r4r3: {ipv4_address: 10.0.34.2}
+      h2r3: {ipv4_address: 10.10.2.1}
 
   router-r4:
     <<: *router
     hostname: R4
     environment:
       DEVICE_NAME: R4
-      ROUTES: "10.10.1.0/24,10.0.14.1,eth0;10.10.2.0/24,10.0.34.2,eth1"
-      TC_CONFIG: "eth0,20,5;eth1,20,5"
+      ROUTES: "10.10.1.0/24,10.0.14.1;10.10.2.0/24,10.0.34.2"
+      TC_CONFIG: "10.0.14.2,20,5;10.0.34.1,20,5"
     networks:
-      r1r4: {ipv4_address: 10.0.14.2, priority: 200}
-      r4r3: {ipv4_address: 10.0.34.1, priority: 100}
+      r1r4: {ipv4_address: 10.0.14.2}
+      r4r3: {ipv4_address: 10.0.34.1}
 
   host-h1:
     build:

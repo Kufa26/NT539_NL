@@ -10,7 +10,7 @@ Tạo file JSONL sau khi có câu hỏi gold và đầu ra generator. `epsilon_a
 
 Mỗi dòng là một câu hỏi; `id`, `level`, `gold_query` và `predicted_query` là bắt buộc. `epsilon_abs` trên từng câu là dung sai tuyệt đối của đơn vị đó. CLI có giá trị dự phòng tiện cho development, nhưng không nên dùng một dung sai chung cho báo cáo chính thức nếu các đơn vị khác nhau.
 
-Khôi phục capture bằng `nl_lab/labctl.py replay`, lấy `eval_time` từ `nl_lab/runtime/runs/<capture_id>/manifest.json`, rồi chạy:
+Khôi phục capture bằng `python3 nl_lab/labctl.py replay --capture-dir nl_lab/runtime/<capture_id>`, lấy `eval_time` từ `nl_lab/runtime/<capture_id>/manifest.json`, rồi chạy:
 
 ```bash
 python3 -B -m evaluation.run \
@@ -30,4 +30,4 @@ python3 -B -m unittest discover -s evaluation/tests -v
 
 Đây là bộ chấm cho instant query. Chưa hỗ trợ `query_range`, ma trận lịch sử hoặc histogram native; dataset chính cần chạy trên snapshot replay và ghi `eval_time` cố định.
 
-`nl2promql evaluate` là runner tích hợp cho toàn bộ pipeline: nó chạy các cấu hình B2/B3/B4a/B4b/Full, ghi cả ứng viên đầu và ứng viên cuối sau repair, rồi tổng hợp EX, rescue/corruption, lỗi và độ trễ. Dùng hướng dẫn trong [nl2promql/README.md](../nl2promql/README.md) sau khi capture đã được review.
+`nl2promql evaluate` là runner tích hợp cho toàn bộ pipeline: mặc định chạy đủ B1/B2/B3/B4a/B4b/Full, ghi ứng viên đầu/cuối, EX, rescue/corruption, lỗi và độ trễ. Runner tích hợp dùng `eval_time` của từng câu nếu có, nếu không dùng mặc định của capture; gold và prediction của cùng một câu luôn dùng cùng thời điểm ở mọi cấu hình. Khi chọn thời điểm đầu run, cần tự xác minh đủ lịch sử cho cửa sổ của câu đó. Runner `evaluation.run` bên trên dùng một `--eval-time` chung cho toàn bộ input. Dùng hướng dẫn trong [nl2promql/README.md](../nl2promql/README.md) sau khi capture đã được review.

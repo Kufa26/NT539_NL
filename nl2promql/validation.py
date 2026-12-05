@@ -64,6 +64,17 @@ def selectors(expression):
 
 def validate_query(expression, registry):
     issues = []
+    # The timestamp is fixed by the executor; reject unsupported windows/subqueries before querying.
+    for window in re.findall(r"\[([^\]]+)\]", expression):
+        if ":" in window:
+            issues.append(Issue("unsupported_query", "Subqueries are outside this version's instant-query scope"))
+            continue
+        parts = re.findall(r"(\d+(?:\.\d+)?)(ms|[smhdwy])", window)
+        if parts and "".join(amount + unit for amount, unit in parts) == window:
+            units = {"ms": .001, "s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800, "y": 31536000}
+            seconds = sum(float(amount) * units[unit] for amount, unit in parts)
+            if not 0 < seconds <= 3600:
+                issues.append(Issue("unsupported_query", "Query windows must be positive and no longer than one hour"))
     try:
         extracted = selectors(expression)
     except ValueError as exc:
@@ -86,7 +97,7 @@ def validate_query(expression, registry):
                 if values is not None and value not in values:
                     issues.append(Issue("unknown_label_value", "%s{%s=%r} was not observed" % (name, label, value)))
         equality = {key: value for key, op, value in matchers if op == "=" and key != "__name__"}
-        observed = [s for s in registry.document.get("series", []) if s.get("__name__") == name]
+        observed = [s for s in registry.series if s.get("__name__") == name]
         if equality and observed and not any(all(s.get(k) == v for k, v in equality.items()) for s in observed):
             issues.append(Issue("unknown_label_combination", "No observed series matches labels for " + name))
     for function, name in re.findall(r"\b(rate|irate|increase|resets)\s*\(\s*([a-zA-Z_:][a-zA-Z0-9_:]*)", expression):

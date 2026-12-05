@@ -1,0 +1,14 @@
+name: nl-promql-snmp-replay
+services:
+  prometheus-replay:
+    image: prom/prometheus:v3.5.0
+    # The copied snapshot belongs to the invoking Linux user; the original stays untouched.
+    user: "0:0"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=36500d
+    ports: ["127.0.0.1:${REPLAY_PORT:-9091}:9090"]
+    volumes:
+      - ./config/replay.yml:/etc/prometheus/prometheus.yml:ro
+      - ${REPLAY_DATA_DIR:?Use run_lab.sh replay to prepare a snapshot copy}:/prometheus

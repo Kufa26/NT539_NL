@@ -27,13 +27,16 @@ def _registry(args):
 def _timestamp(args, manifest):
     value = getattr(args, "eval_time", None)
     if value is None:
-        value = manifest.get("eval_time") or datetime.now(timezone.utc).timestamp()
-    return timestamp(value)
+        value = manifest["eval_time"] if manifest else datetime.now(timezone.utc).timestamp()
+    value = timestamp(value)
+    if manifest and not manifest.get("start_time", 0) <= value <= manifest.get("end_time", manifest["eval_time"]):
+        raise ValueError("Evaluation time must fall inside the capture window")
+    return value
 
 
 def _examples(registry, path=None):
     candidate_path = Path(path or ROOT / "nl_lab/catalog/questions.examples.json")
-    return select_examples(candidate_path, set(registry.available()))
+    return select_examples(candidate_path, set(registry.available()), registry=registry)
 
 
 def _clients(args, needs_model):
@@ -56,7 +59,7 @@ def command_ask(args):
         prometheus = None
     examples = _examples(registry, args.examples) if args.mode in {"B3", "B4b", "Full"} else []
     result = ask(args.question, eval_time, registry, mode=args.mode, model=model, prometheus=prometheus,
-                 examples=examples, max_repairs=args.max_repairs)
+                 examples=examples, max_repairs=args.max_repairs, execute=not args.no_execute)
     result["schema_status"] = "capture_verified" if captured else "catalog_unverified"
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] in {"success", "generated_unexecuted", "needs_clarification"} else 2
@@ -77,7 +80,7 @@ def command_evaluate(args):
     if not manifest.get("one_hour_history_available"):
         raise ValueError("Capture does not certify one-hour history; use a capture that passed the lab quality check")
     eval_time = _timestamp(args, manifest)
-    modes = args.modes or ["B2", "B3", "B4a", "B4b", "Full"]
+    modes = args.modes or ["B1", "B2", "B3", "B4a", "B4b", "Full"]
     invalid = sorted(set(modes) - MODES)
     if invalid:
         raise ValueError("Unknown configurations: " + ", ".join(invalid))

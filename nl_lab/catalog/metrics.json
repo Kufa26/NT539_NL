@@ -1,28 +1,286 @@
 {
   "schema_version": "proposal-snmp-1.0",
   "source": "Observed Prometheus series produced by SNMP Exporter; static catalog is unverified until a Linux capture is frozen.",
-  "scrape_labels": ["job", "instance", "device"],
-  "status_codes": {"1": "up", "2": "down", "3": "testing", "4": "unknown", "5": "dormant", "6": "notPresent", "7": "lowerLayerDown"},
+  "scrape_labels": [
+    "job",
+    "instance",
+    "device"
+  ],
+  "status_codes": {
+    "1": "up",
+    "2": "down",
+    "3": "testing",
+    "4": "unknown",
+    "5": "dormant",
+    "6": "notPresent",
+    "7": "lowerLayerDown"
+  },
   "limitations": [
     "ifInErrors and ifOutErrors are generic IF-MIB error counters; they are not CRC-specific.",
     "ifInDiscards and ifOutDiscards are interface counters and do not equal end-to-end packet loss.",
     "CPU and memory are included only when observed from HOST-RESOURCES-MIB; do not label host-level values as per-router values without source evidence.",
-    "ifIndex can change after a router is recreated; prefer device and ifName in questions."
+    "ifIndex can change after a router is recreated; prefer device and ifName in questions.",
+    "tc/netem shapes software queues; ifHighSpeed remains the veth nominal speed and is not the configured 10/20 Mbps shaping rate.",
+    "HOST-RESOURCES-MIB from Linux containers can expose the shared Linux host CPU/storage. The device label identifies the queried SNMP agent, not independent router hardware."
   ],
   "metrics": [
-    {"name": "ifHCInOctets", "type": "counter", "unit": "bytes", "labels": ["device", "ifIndex", "ifName"], "description": "Total octets received on an interface from IF-MIB.", "description_vi": "Tổng byte nhận vào interface; dùng rate hoặc increase.", "aliases_vi": ["byte nhận", "lưu lượng vào", "băng thông vào"], "source": "IF-MIB::ifHCInOctets", "allowed_for_nl": true},
-    {"name": "ifHCOutOctets", "type": "counter", "unit": "bytes", "labels": ["device", "ifIndex", "ifName"], "description": "Total octets sent on an interface from IF-MIB.", "description_vi": "Tổng byte gửi ra interface; dùng rate hoặc increase.", "aliases_vi": ["byte gửi", "lưu lượng ra", "băng thông ra"], "source": "IF-MIB::ifHCOutOctets", "allowed_for_nl": true},
-    {"name": "ifInErrors", "type": "counter", "unit": "errors", "labels": ["device", "ifIndex", "ifName"], "description": "Inbound interface errors from IF-MIB.", "description_vi": "Lỗi đầu vào tổng quát; không khẳng định là lỗi CRC.", "aliases_vi": ["lỗi đầu vào", "lỗi nhận"], "source": "IF-MIB::ifInErrors", "allowed_for_nl": true},
-    {"name": "ifOutErrors", "type": "counter", "unit": "errors", "labels": ["device", "ifIndex", "ifName"], "description": "Outbound interface errors from IF-MIB.", "description_vi": "Lỗi đầu ra tổng quát.", "aliases_vi": ["lỗi đầu ra", "lỗi gửi"], "source": "IF-MIB::ifOutErrors", "allowed_for_nl": true},
-    {"name": "ifInDiscards", "type": "counter", "unit": "packets", "labels": ["device", "ifIndex", "ifName"], "description": "Inbound interface discards from IF-MIB.", "description_vi": "Số gói đầu vào bị loại ở interface.", "aliases_vi": ["discard đầu vào", "gói nhận bị loại"], "source": "IF-MIB::ifInDiscards", "allowed_for_nl": true},
-    {"name": "ifOutDiscards", "type": "counter", "unit": "packets", "labels": ["device", "ifIndex", "ifName"], "description": "Outbound interface discards from IF-MIB.", "description_vi": "Số gói đầu ra bị loại ở interface.", "aliases_vi": ["discard đầu ra", "gói gửi bị loại"], "source": "IF-MIB::ifOutDiscards", "allowed_for_nl": true},
-    {"name": "ifOperStatus", "type": "gauge", "unit": "enum", "labels": ["device", "ifIndex", "ifName"], "description": "Operational state of an interface; 1 is up and 2 is down.", "description_vi": "Trạng thái vận hành của interface.", "aliases_vi": ["trạng thái cổng", "interface down", "đang hoạt động"], "source": "IF-MIB::ifOperStatus", "allowed_for_nl": true},
-    {"name": "ifAdminStatus", "type": "gauge", "unit": "enum", "labels": ["device", "ifIndex", "ifName"], "description": "Administrative state of an interface; 1 is enabled and 2 is disabled.", "description_vi": "Trạng thái quản trị của interface.", "aliases_vi": ["shutdown", "bị tắt", "trạng thái quản trị"], "source": "IF-MIB::ifAdminStatus", "allowed_for_nl": true},
-    {"name": "ifHighSpeed", "type": "gauge", "unit": "megabits_per_second", "labels": ["device", "ifIndex", "ifName"], "description": "Interface speed in Mbps from IF-MIB.", "description_vi": "Tốc độ danh định của interface tính bằng Mbps.", "aliases_vi": ["dung lượng", "tốc độ danh định", "Mbps"], "source": "IF-MIB::ifHighSpeed", "allowed_for_nl": true},
-    {"name": "hrProcessorLoad", "type": "gauge", "unit": "percent", "labels": ["device", "hrDeviceIndex"], "description": "Processor load from HOST-RESOURCES-MIB, when exposed by the router agent.", "description_vi": "Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được.", "aliases_vi": ["CPU", "tải bộ xử lý"], "source": "HOST-RESOURCES-MIB::hrProcessorLoad", "allowed_for_nl": true, "scope": "router agent"},
-    {"name": "hrStorageSize", "type": "gauge", "unit": "unknown", "labels": ["device", "hrStorageIndex", "hrStorageDescr"], "description": "Storage allocation units from HOST-RESOURCES-MIB; unit multiplier is agent-specific.", "description_vi": "Dung lượng vùng lưu trữ theo đơn vị cấp phát của agent; cần multiplier trước khi đổi sang byte.", "aliases_vi": ["bộ nhớ", "storage"], "source": "HOST-RESOURCES-MIB::hrStorageSize", "allowed_for_nl": true, "scope": "router agent"},
-    {"name": "hrStorageUsed", "type": "gauge", "unit": "unknown", "labels": ["device", "hrStorageIndex", "hrStorageDescr"], "description": "Used storage allocation units from HOST-RESOURCES-MIB.", "description_vi": "Dung lượng lưu trữ đã dùng theo đơn vị cấp phát; cần multiplier trước khi đổi sang byte.", "aliases_vi": ["bộ nhớ đã dùng", "storage used"], "source": "HOST-RESOURCES-MIB::hrStorageUsed", "allowed_for_nl": true, "scope": "router agent"},
-    {"name": "ifIndex", "type": "gauge", "unit": "count", "labels": ["device", "ifIndex", "ifName"], "description": "Interface index inventory from IF-MIB.", "description_vi": "Chỉ số inventory của interface.", "aliases_vi": ["ifIndex"], "source": "IF-MIB::ifIndex", "allowed_for_nl": false},
-    {"name": "ifDescr", "type": "gauge", "unit": "info", "labels": ["device", "ifIndex", "ifName", "ifDescr"], "description": "Interface description inventory from IF-MIB.", "description_vi": "Mô tả interface.", "aliases_vi": ["mô tả interface"], "source": "IF-MIB::ifDescr", "allowed_for_nl": false}
+    {
+      "name": "ifHCInOctets",
+      "type": "counter",
+      "unit": "bytes",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Total octets received on an interface from IF-MIB.",
+      "description_vi": "Tổng byte nhận vào interface; dùng rate hoặc increase.",
+      "aliases_vi": [
+        "byte nhận",
+        "lưu lượng vào",
+        "băng thông vào"
+      ],
+      "source": "IF-MIB::ifHCInOctets",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifHCOutOctets",
+      "type": "counter",
+      "unit": "bytes",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Total octets sent on an interface from IF-MIB.",
+      "description_vi": "Tổng byte gửi ra interface; dùng rate hoặc increase.",
+      "aliases_vi": [
+        "byte gửi",
+        "lưu lượng ra",
+        "băng thông ra"
+      ],
+      "source": "IF-MIB::ifHCOutOctets",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifInErrors",
+      "type": "counter",
+      "unit": "errors",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Inbound interface errors from IF-MIB.",
+      "description_vi": "Lỗi đầu vào tổng quát; không khẳng định là lỗi CRC.",
+      "aliases_vi": [
+        "lỗi đầu vào",
+        "lỗi nhận"
+      ],
+      "source": "IF-MIB::ifInErrors",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifOutErrors",
+      "type": "counter",
+      "unit": "errors",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Outbound interface errors from IF-MIB.",
+      "description_vi": "Lỗi đầu ra tổng quát.",
+      "aliases_vi": [
+        "lỗi đầu ra",
+        "lỗi gửi"
+      ],
+      "source": "IF-MIB::ifOutErrors",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifInDiscards",
+      "type": "counter",
+      "unit": "packets",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Inbound interface discards from IF-MIB.",
+      "description_vi": "Số gói đầu vào bị loại ở interface.",
+      "aliases_vi": [
+        "discard đầu vào",
+        "gói nhận bị loại"
+      ],
+      "source": "IF-MIB::ifInDiscards",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifOutDiscards",
+      "type": "counter",
+      "unit": "packets",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Outbound interface discards from IF-MIB.",
+      "description_vi": "Số gói đầu ra bị loại ở interface.",
+      "aliases_vi": [
+        "discard đầu ra",
+        "gói gửi bị loại"
+      ],
+      "source": "IF-MIB::ifOutDiscards",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifOperStatus",
+      "type": "gauge",
+      "unit": "enum",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Operational state of an interface; 1 is up and 2 is down.",
+      "description_vi": "Trạng thái vận hành của interface.",
+      "aliases_vi": [
+        "trạng thái cổng",
+        "interface down",
+        "đang hoạt động"
+      ],
+      "source": "IF-MIB::ifOperStatus",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifAdminStatus",
+      "type": "gauge",
+      "unit": "enum",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Administrative state of an interface; 1 is enabled and 2 is disabled.",
+      "description_vi": "Trạng thái quản trị của interface.",
+      "aliases_vi": [
+        "shutdown",
+        "bị tắt",
+        "trạng thái quản trị"
+      ],
+      "source": "IF-MIB::ifAdminStatus",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "ifHighSpeed",
+      "type": "gauge",
+      "unit": "megabits_per_second",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Interface speed in Mbps from IF-MIB.",
+      "description_vi": "Tốc độ danh định của interface tính bằng Mbps.",
+      "aliases_vi": [
+        "dung lượng",
+        "tốc độ danh định",
+        "Mbps"
+      ],
+      "source": "IF-MIB::ifHighSpeed",
+      "allowed_for_nl": true
+    },
+    {
+      "name": "hrProcessorLoad",
+      "type": "gauge",
+      "unit": "percent",
+      "labels": [
+        "device",
+        "hrDeviceIndex"
+      ],
+      "description": "Processor load from HOST-RESOURCES-MIB, when exposed by the router agent.",
+      "description_vi": "Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được.",
+      "aliases_vi": [
+        "CPU",
+        "tải bộ xử lý"
+      ],
+      "source": "HOST-RESOURCES-MIB::hrProcessorLoad",
+      "allowed_for_nl": true,
+      "scope": "SNMP agent view of Linux resources; may be shared host resources, not independent per-router hardware"
+    },
+    {
+      "name": "hrStorageSize",
+      "type": "gauge",
+      "unit": "unknown",
+      "labels": [
+        "device",
+        "hrStorageIndex",
+        "hrStorageDescr"
+      ],
+      "description": "Storage allocation units from HOST-RESOURCES-MIB; unit multiplier is agent-specific.",
+      "description_vi": "Dung lượng vùng lưu trữ theo đơn vị cấp phát của agent; cần multiplier trước khi đổi sang byte.",
+      "aliases_vi": [
+        "bộ nhớ",
+        "storage"
+      ],
+      "source": "HOST-RESOURCES-MIB::hrStorageSize",
+      "allowed_for_nl": true,
+      "scope": "SNMP agent view of Linux resources; may be shared host resources, not independent per-router hardware"
+    },
+    {
+      "name": "hrStorageUsed",
+      "type": "gauge",
+      "unit": "unknown",
+      "labels": [
+        "device",
+        "hrStorageIndex",
+        "hrStorageDescr"
+      ],
+      "description": "Used storage allocation units from HOST-RESOURCES-MIB.",
+      "description_vi": "Dung lượng lưu trữ đã dùng theo đơn vị cấp phát; cần multiplier trước khi đổi sang byte.",
+      "aliases_vi": [
+        "bộ nhớ đã dùng",
+        "storage used"
+      ],
+      "source": "HOST-RESOURCES-MIB::hrStorageUsed",
+      "allowed_for_nl": true,
+      "scope": "SNMP agent view of Linux resources; may be shared host resources, not independent per-router hardware"
+    },
+    {
+      "name": "ifIndex",
+      "type": "gauge",
+      "unit": "count",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Interface index inventory from IF-MIB.",
+      "description_vi": "Chỉ số inventory của interface.",
+      "aliases_vi": [
+        "ifIndex"
+      ],
+      "source": "IF-MIB::ifIndex",
+      "allowed_for_nl": false
+    },
+    {
+      "name": "ifDescr",
+      "type": "gauge",
+      "unit": "info",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName",
+        "ifDescr"
+      ],
+      "description": "Interface description inventory from IF-MIB.",
+      "description_vi": "Mô tả interface.",
+      "aliases_vi": [
+        "mô tả interface"
+      ],
+      "source": "IF-MIB::ifDescr",
+      "allowed_for_nl": false
+    }
   ]
 }

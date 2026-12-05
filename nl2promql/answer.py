@@ -8,6 +8,7 @@ UNIT_NAMES = {
     "errors_per_second": "lỗi/giây", "unix_seconds": "Unix timestamp", "count": "mẫu", "boolean": "giá trị 0/1", "info": "metadata"
 }
 STATUS = {"1": "up", "2": "down", "3": "testing", "4": "unknown", "5": "dormant", "6": "notPresent", "7": "lowerLayerDown"}
+ADMIN_STATUS = {"1": "enabled", "2": "disabled", "3": "testing"}
 
 
 def render(data, unit, eval_time, warnings=()):
@@ -22,6 +23,8 @@ def render(data, unit, eval_time, warnings=()):
                 value = row.get("value", [None, ""])[1]
                 if unit == "enum":
                     value = STATUS.get(str(value), str(value))
+                elif unit == "admin_status":
+                    value = ADMIN_STATUS.get(str(value), str(value))
                 tags = ", ".join("%s=%s" % (key, val) for key, val in sorted(labels.items())) or "không có nhãn"
                 suffix = UNIT_NAMES.get(unit, unit)
                 items.append("• %s: %s %s" % (tags, value, suffix))
@@ -30,7 +33,8 @@ def render(data, unit, eval_time, warnings=()):
                 message += "\nChỉ hiển thị 100 trong %d chuỗi." % len(rows)
     elif result_type in {"scalar", "string"}:
         value = rows[1] if isinstance(rows, list) and len(rows) > 1 else ""
-        message = "%s %s" % (STATUS.get(str(value), value) if unit == "enum" else value,
+        message = "%s %s" % (STATUS.get(str(value), value) if unit == "enum"
+                               else ADMIN_STATUS.get(str(value), str(value)) if unit == "admin_status" else value,
                                UNIT_NAMES.get(unit, unit))
     else:
         message = "Prometheus trả kiểu dữ liệu chưa được hỗ trợ để trình bày."

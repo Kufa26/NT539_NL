@@ -17,7 +17,7 @@ Use the catalog only to develop the pipeline:
 
 ```bash
 python3 -m nl2promql schema
-python3 -m nl2promql ask --mode B2 \
+python3 -m nl2promql ask --mode B2 --no-execute \
   --question 'Tốc độ gửi trung bình 5 phút qua của eth2 trên R1 là bao nhiêu bit mỗi giây?'
 ```
 
@@ -37,13 +37,14 @@ The output is explicitly marked `catalog_unverified`. B2 prepares a query and re
 ```bash
 python3 -m nl2promql schema \
   --capture-dir nl_lab/runtime/<capture_id>
+python3 nl_lab/labctl.py replay --capture-dir nl_lab/runtime/<capture_id>
 python3 -m nl2promql ask --mode B2 \
   --capture-dir nl_lab/runtime/<capture_id> \
-  --prometheus-url http://127.0.0.1:9090 \
+  --prometheus-url http://127.0.0.1:9091 \
   --question 'Những interface nào trong lab không ở trạng thái up?'
 ```
 
-Keep the Linux Prometheus capture available while evaluating. Every query should use the capture's fixed evaluation time; pass `--eval-time` only when deliberately evaluating another fixed time in the same dataset.
+The lab scrapes on port 9090; snapshot replay serves on port 9091 with scraping disabled. The application defaults to 9091. Every query uses the capture's fixed evaluation time unless another time within the capture is deliberately supplied. A one-hour query at an earlier time still needs a full preceding hour of samples.
 
 ## Local model
 
@@ -67,7 +68,7 @@ python3 -m nl2promql evaluate \
   --capture-dir nl_lab/runtime/<capture_id> \
   --input data/questions/test.jsonl \
   --output-dir nl_lab/runtime/evaluation/main_01 \
-  --modes B2 B3 B4a B4b Full \
+  --modes B1 B2 B3 B4a B4b Full \
   --model your-installed-model
 ```
 
