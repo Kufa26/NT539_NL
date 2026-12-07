@@ -41,6 +41,7 @@ class PrometheusClient:
             raise ValueError("Query timeout must be between 0 and 120 seconds")
         self.base_url, self.timeout, self.max_bytes = base_url.rstrip("/"), timeout, max_bytes
         self.last_warnings = []
+        self.last_api_warnings, self.last_infos = [], []
 
     def _request(self, path, params=None):
         body = urlencode(params).encode() if params is not None else None
@@ -72,7 +73,8 @@ class PrometheusClient:
             raise QueryError("invalid_response", "Expected Prometheus response object")
         if payload.get("status") != "success":
             raise classify_error(payload)
-        self.last_warnings = payload.get("warnings", []) + payload.get("infos", [])
+        self.last_api_warnings, self.last_infos = payload.get("warnings", []), payload.get("infos", [])
+        self.last_warnings = self.last_api_warnings + self.last_infos
         return payload.get("data")
 
     def query(self, expression, eval_time):

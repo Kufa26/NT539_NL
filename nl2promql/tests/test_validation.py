@@ -50,6 +50,12 @@ class ValidationTests(unittest.TestCase):
         result = selectors('ifOperStatus{ifName="eth\\\"1"}')
         self.assertEqual(result[0][1][0][2], 'eth"1')
 
+    def test_valid_promql_single_quotes_and_raw_strings_are_not_schema_errors(self):
+        for expr in ("ifOperStatus{device='R1'}", 'ifOperStatus{device=`R1`}'):
+            self.assertEqual(validate_query(expr, self.registry), [])
+        result = selectors("ifOperStatus{ifName='eth\\x31'}")
+        self.assertEqual(result[0][1][0][2], "eth1")
+
 
 if __name__ == "__main__":
     unittest.main()

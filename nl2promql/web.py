@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from .capture import load_capture
 from .common import ROOT, timestamp, utc
 from .executor import PrometheusClient
-from .examples import select_examples
+from .examples import load_examples
 from .llm import OllamaClient
 from .pipeline import ask
 from .schema import SchemaRegistry
@@ -32,8 +32,8 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name):
                              float(os.environ.get("OLLAMA_TIMEOUT", "120")))
         model.prometheus = prometheus
     frozen_time = timestamp(manifest.get("eval_time") or datetime.now(timezone.utc).timestamp())
-    example_path = ROOT / "nl_lab/catalog/questions.examples.json"
-    examples = select_examples(example_path, set(registry.available()), registry=registry)
+    example_path = ROOT / "data/questions/development.jsonl"
+    examples = load_examples(example_path, registry=registry)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "nl-promql-local/0.1"

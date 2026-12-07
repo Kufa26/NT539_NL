@@ -1,0 +1,24 @@
+{
+  "capture_id": "datasetfnl",
+  "eval_time": 1796617999.0658598,
+  "start_time": 1796613173.6974425,
+  "end_time": 1796617999.0658598,
+  "official_metric_count": 12,
+  "series_count": 194,
+  "sample_count": 347400,
+  "history_coverage_seconds": 4819.999,
+  "prometheus_build": {
+    "version": "3.5.0",
+    "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+    "branch": "HEAD",
+    "buildUser": "root@4451b64cb451",
+    "buildDate": "20250714-16:15:23",
+    "goVersion": "go1.24.5"
+  },
+  "manifest_file_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+  "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+  "schema_semantic_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+  "schema_version": "capture-snmp-1.0",
+  "raw_data_policy": "local; runtime gitignored",
+  "human_dual_review": "pending"
+}

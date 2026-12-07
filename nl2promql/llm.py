@@ -5,6 +5,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from .generator import OUTPUT_SCHEMA
 
 
 class ModelError(RuntimeError):
@@ -23,6 +24,7 @@ class OllamaClient:
         self.model, self.base_url, self.timeout = model, base_url.rstrip("/"), timeout
         self.options = {"temperature": temperature, "seed": seed, "num_predict": num_predict, "num_ctx": 16384}
         self.digest = None
+        self.server_version = None
 
     def _request(self, path, value=None):
         body = json.dumps(value, ensure_ascii=False).encode() if value is not None else None
@@ -31,8 +33,12 @@ class OllamaClient:
             with urlopen(request, timeout=self.timeout) as response:
                 raw = response.read(2_000_001)
         except HTTPError as exc:
+            try:
+                detail = json.loads(exc.read(8192)).get("error", "")
+            except (ValueError, OSError, AttributeError):
+                detail = ""
             exc.close()
-            raise ModelError("Ollama returned HTTP %s" % exc.code) from exc
+            raise ModelError("Ollama returned HTTP %s: %s" % (exc.code, str(detail)[:2000])) from exc
         except (URLError, OSError, TimeoutError) as exc:
             raise ModelError("Cannot reach Ollama: %s" % exc) from exc
         if len(raw) > 2_000_000:
@@ -47,17 +53,23 @@ class OllamaClient:
 
     def identity(self):
         if self.digest is not None:
-            return {"provider": "ollama", "model": self.model, "digest": self.digest, "options": self.options}
+            return {"provider": "ollama", "model": self.model, "digest": self.digest, "options": self.options,
+                    "server_version": self.server_version, "output_contract": "json_schema"}
         data = self._request("/api/tags")
         candidates = {self.model, self.model + ":latest"}
         matches = [item for item in data.get("models", []) if item.get("name") in candidates or item.get("model") in candidates]
+        if not matches:
+            raise ModelError("Configured model is not installed in Ollama: " + self.model)
         self.digest = matches[0].get("digest") if matches else None
-        return {"provider": "ollama", "model": self.model, "digest": self.digest, "options": self.options}
+        self.server_version = self._request("/api/version").get("version")
+        return {"provider": "ollama", "model": self.model, "digest": self.digest, "options": self.options,
+                "server_version": self.server_version, "output_contract": "json_schema"}
 
     def generate(self, messages):
         started = time.perf_counter()
         payload = self._request("/api/chat", {"model": self.model, "messages": messages, "stream": False,
-                                               "format": "json", "options": self.options})
+                                               "format": OUTPUT_SCHEMA, "options": self.options,
+                                               "keep_alive": "30m"})
         content = payload.get("message", {}).get("content")
         if not isinstance(content, str):
             raise ModelError("Ollama response has no message.content")

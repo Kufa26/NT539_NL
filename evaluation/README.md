@@ -30,4 +30,12 @@ python3 -B -m unittest discover -s evaluation/tests -v
 
 Đây là bộ chấm cho instant query. Chưa hỗ trợ `query_range`, ma trận lịch sử hoặc histogram native; dataset chính cần chạy trên snapshot replay và ghi `eval_time` cố định.
 
-`nl2promql evaluate` là runner tích hợp cho toàn bộ pipeline: mặc định chạy đủ B1/B2/B3/B4a/B4b/Full, ghi ứng viên đầu/cuối, EX, rescue/corruption, lỗi và độ trễ. Runner tích hợp dùng `eval_time` của từng câu nếu có, nếu không dùng mặc định của capture; gold và prediction của cùng một câu luôn dùng cùng thời điểm ở mọi cấu hình. Khi chọn thời điểm đầu run, cần tự xác minh đủ lịch sử cho cửa sổ của câu đó. Runner `evaluation.run` bên trên dùng một `--eval-time` chung cho toàn bộ input. Dùng hướng dẫn trong [nl2promql/README.md](../nl2promql/README.md) sau khi capture đã được review.
+`nl2promql evaluate` chạy đủ B1/B2/B3/B4a/B4b/Full và bắt buộc mọi câu dùng cùng `eval_time` của lần chạy. CLI kiểm tra hash toàn bộ capture, inventory và dữ liệu tham chiếu trên replay không scraping trước khi chạy model. Hướng dẫn thực tế: [docs/NEXT_STAGE.md](../docs/NEXT_STAGE.md).
+
+Mỗi câu được ghi ngay vào `<mode>.jsonl` và flush xuống đĩa. Dùng `--resume` với output cũ để tiếp tục; code/prompt/input/examples/model/options/schema/capture/time phải giữ nguyên, từng record có checksum. Runner không ghi lại dự đoán đã hoàn thành.
+
+B3 và Full dùng chung ứng viên đầu. Full chỉ sửa theo lỗi validator/API hoặc JSON contract, tối đa ba lần. Một query thực thi được nhưng sai ngữ nghĩa vẫn có thể được trả về; không dùng gold để hướng dẫn sửa. Mỗi lần sửa ghi phản hồi, query, lỗi, prompt hash, token và thời gian. Latency logic của ứng viên dùng lại vẫn tính thời gian sinh gốc; số lần gọi vật lý được báo riêng.
+
+Summary có EX đầu/cuối, EX theo L1–L5 và empty/nonempty, unit agreement, rescue/corruption, parse error đầu/cuối, số ứng viên chưa được API kiểm tra cú pháp, lỗi theo loại, mean/p95 latency và token. Schema rejection không tự được tính là parse error; thông báo heuristic về tên counter SNMP không có hậu tố `_total` được giữ trong log và không kích hoạt repair.
+
+`--official` yêu cầu 80 test, 16 câu mỗi mức, `review_status=reviewed_gold`, hai tên trong `human_reviewers`, hash khớp bộ test khóa và replay preflight. Hiện chưa có đối chiếu người thật nên kết quả được ghi là tạm thời. Manifest lưu model/digest/options/server version, code commit/hash, prompt/schema/input/examples/capture hash và môi trường. EX có gold lỗi không được báo như một lần hợp lệ.

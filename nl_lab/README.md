@@ -2,6 +2,8 @@
 
 Lab Linux theo proposal gồm bốn router R1–R4 chạy SNMP, hai host tạo traffic, SNMP Exporter và Prometheus. Schema NL chỉ lấy từ các mẫu SNMP thực sự thu được. Python yêu cầu **3.10 trở lên**, Docker Engine rootful trên Linux và Docker Compose plugin v2.
 
+Capture `datasetfnl` hiện đã thu và kiểm tra xong. Để phát triển NL/query/evaluation từ dữ liệu này, đi thẳng tới [hướng dẫn giai đoạn tiếp theo](../docs/NEXT_STAGE.md) và [schema thực tế](../data/SCHEMA.md). Các bước đó chỉ dùng replay, không chạy lại traffic 80 phút. Capture/log/snapshot tiếp tục nằm local trong `runtime/`, được Git bỏ qua; bộ câu hỏi và báo cáo nhỏ nằm ngoài runtime để quản lý phiên bản.
+
 ## Cập nhật và khởi động
 
 Chạy từ thư mục repository đã clone trên Linux:

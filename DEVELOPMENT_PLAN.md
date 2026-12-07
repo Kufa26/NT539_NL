@@ -1,6 +1,6 @@
 # Kế hoạch phát triển: Hỏi dữ liệu giám sát bằng ngôn ngữ tự nhiên
 
-Nguồn: `Proposal_Group7.pdf`, 2 trang, Nhóm 7. Repository có lab SNMP/Prometheus, pipeline NL, UI và evaluator; chưa có kết quả Linux/model được xác nhận để báo cáo thực nghiệm.
+Nguồn: `Proposal_Group7.pdf`, 2 trang, Nhóm 7. Cập nhật ngày **07/12/2026**: capture `datasetfnl` đã qua kiểm tra hash, schema, raw và coverage; 100 gold đã chạy hai lần trên replay thật, pipeline/model và sáu cấu hình đã được kiểm chứng trên development. **Mục 9** giữ kế hoạch đã duyệt; **mục 10** ghi tiến độ thực hiện và các giới hạn còn lại. Kết quả trước đối chiếu độc lập của hai thành viên là kết quả tạm thời.
 
 Kế hoạch đề xuất kéo dài **6 tuần cho 2 thành viên**. Đây là giả định lập kế hoạch vì proposal chưa nêu hạn nộp, thời gian làm việc mỗi tuần, model và ngân sách API. Các mốc được tính từ ngày nhóm bắt đầu; cần điều chỉnh theo lịch môn học.
 
@@ -50,7 +50,7 @@ flowchart TD
     E -->|Hết số lần sửa| I[Trả trạng thái thất bại và lỗi cuối]
 ```
 
-**Công nghệ:** Python cho pipeline và bộ đánh giá; giao diện localhost cho bản demo; Prometheus HTTP API cho metadata và thực thi; Docker Compose trên Linux cho bốn router, SNMP agent và SNMP Exporter. Windows chỉ dùng để chỉnh sửa/kiểm thử offline; capture chính thức phải chạy trên Linux. Chỉ duy trì phương án SNMP lab này.
+**Công nghệ:** Python cho pipeline và bộ đánh giá; giao diện localhost cho bản demo; Prometheus HTTP API cho metadata và thực thi; Docker Compose trên Linux cho bốn router, SNMP agent và SNMP Exporter. Thu metric/lab chạy trên Linux. Replay và inference cũng có thể chạy bằng Prometheus native trên Windows từ bản sao snapshot; lần kiểm chứng local dùng Prometheus 3.5.0 có checksum chính thức và đối chiếu dữ liệu tham chiếu. Chỉ duy trì phương án SNMP lab này.
 
 | Thành phần | Trách nhiệm và đầu ra |
 | --- | --- |
@@ -186,7 +186,7 @@ Kiểm thử tập trung vào các điểm có thể làm sai kết luận: đ�
 
 Ứng dụng đủ điều kiện bàn giao khi một người khác có thể khôi phục dữ liệu và chạy demo theo tài liệu; câu trả lời truy ngược được tới query và kết quả; bộ đánh giá tái tạo được bảng kết quả. EX ≥ 80% và mức cải thiện ≥ 30 điểm phần trăm được đánh giá như kết quả nghiên cứu, không dùng để thay thế việc báo cáo trung thực khi chưa đạt.
 
-### Công việc có thể làm trong lúc chờ capture Linux
+### Các thành phần đã chuẩn bị trước capture Linux
 
 Đã chuẩn bị bộ chấm instant PromQL trong `evaluation/`: chạy gold và truy vấn dự đoán tại cùng `eval_time`, đối chiếu kiểu kết quả, nhãn và giá trị có dung sai; tổng hợp EX toàn bộ và theo L1–L5. Phần này có thể kiểm tra bằng dữ liệu giả và không phụ thuộc Docker hay dataset. Hướng dẫn, định dạng JSONL và lệnh chạy nằm trong `evaluation/README.md`.
 
@@ -201,4 +201,224 @@ Tiếp tục độc lập với dataset bằng cách rà soát 20 câu developme
 - `nl2promql/web.py`: UI localhost tối giản; `evaluation/benchmark.py`: chạy nhiều cấu hình trên cùng capture và báo cáo initial/final EX, rescue/corruption, lỗi, độ trễ.
 - `data/questions/development.jsonl`: 20 dòng theo format evaluator, vẫn được đánh dấu `unreviewed`; `tools/validate_questions.py` chỉ kiểm tra hình dạng.
 
-Kiểm thử offline gồm lab exporter/capture, schema, pipeline và evaluator; Compose config cùng shell syntax được kiểm tra. Chúng kiểm tra contract và luồng bằng dữ liệu giả; chưa chứng minh Docker networking, metric, label, snapshot restore, gold query hoặc chất lượng model trên Linux thật. Trước profile 80 phút, chạy `./run_lab.sh preflight`, smoke capture và replay trên Linux; xem `nl_lab/README.md` để biết cổng kiểm soát và recovery.
+Kiểm thử offline gồm lab exporter/capture, schema, pipeline và evaluator; Compose config cùng shell syntax được kiểm tra. Các test đó kiểm tra contract và luồng bằng dữ liệu giả. Hiện log Linux đã xác nhận collection/replay của `datasetfnl`; audit local đã kiểm tra dữ liệu thật. Gold query và chất lượng model vẫn cần được kiểm chứng ở các bước tiếp theo.
+
+## 9. Kế hoạch sau datasetfnl — đã được cho phép triển khai
+
+Mục này mô tả kế hoạch đã được cho phép triển khai. Trạng thái thực hiện mới được ghi ở mục 10; bảng xuất phát ở 9.1 giữ làm mốc lịch sử. Thứ tự phụ thuộc là: dữ liệu/schema → gold và môi trường thực thi → pipeline/model trên development → khóa cấu hình → thực nghiệm test → báo cáo và bàn giao. Phần lộ trình sáu tuần bên trên là giả định ban đầu.
+
+### 9.1. Điểm xuất phát đã được xác nhận
+
+| Hạng mục | Trạng thái |
+| --- | --- |
+| Capture | `nl_lab/runtime/datasetfnl/`, `status=complete`, checks và lịch sử một giờ đạt |
+| Log collection | `nl_lab/runtime/datasetfnl.run/`, đủ tám pha, trạng thái `complete` |
+| Tính toàn vẹn local | 41/41 hash file khớp; không mất file |
+| Dữ liệu | 347.400 mẫu raw; 90 series IF-MIB bắt buộc; 12 metric/194 series trong schema chính thức |
+| Replay Linux | Log xác nhận 90 series, scraping tắt |
+| Schema/pipeline local | Nạp capture được; B2 đã sinh và kiểm tra schema một query bằng `--no-execute` |
+| Bộ câu hỏi | Có 20 development candidate chưa review; 19/20 tương thích schema; chưa có 80 test chính thức |
+| Model | Adapter Ollama đã có; chưa chốt model/hardware hoặc có kết quả chạy model thật |
+
+Báo cáo dữ liệu: `nl_lab/runtime/audits/datasetfnl/REVIEW.md`, số liệu máy đọc được trong `audit.json` cùng thư mục. Audit local không chạy lại Prometheus trên Windows; Docker Linux engine hiện không hoạt động ở máy này.
+
+### 9.2. Mốc A — Chốt schema và quy tắc diễn giải
+
+Công việc:
+
+- Chọn `datasetfnl` làm capture chính; lưu capture ID, manifest/schema hash và cấu hình đi kèm làm tham chiếu cho các lần chạy.
+- Dùng schema đã đóng băng từ capture, chốt tên metric, loại counter/gauge, đơn vị, nhãn, giá trị nhãn và ánh xạ interface. Bản chú giải phục vụ ứng dụng được đặt ngoài capture và quản lý phiên bản.
+- Ghi rõ R3–R2 là `eth2` trên R3; R4 chỉ có `eth0`, `eth1`.
+- Chốt error/discard bằng 0 là kết quả hợp lệ; không diễn giải thành CRC hoặc bằng chứng tạo được lỗi SNMP dương.
+- Phân biệt `ifHighSpeed=10000` Mbps danh định với shaping 10/20 Mbps. Phép tính utilization phải nói rõ mẫu số.
+- Chốt ý nghĩa CPU theo từng processor hoặc trung bình theo agent; CPU/storage từ container có thể là tài nguyên Linux dùng chung.
+- Với memory/storage, ưu tiên tỷ lệ used/size trên cùng định danh, lọc `Physical memory` khi câu hỏi hỏi RAM. Chưa chuyển allocation unit sang byte/GiB vì capture thiếu multiplier.
+
+Đầu ra: tài liệu schema thực tế và quy tắc ngữ nghĩa, tham chiếu hash capture. Hoàn thành khi mọi nhóm câu hỏi dự kiến có metric/đơn vị được giải thích rõ. Capture này không cần thu lại để bắt đầu bước tiếp theo.
+
+### 9.3. Mốc B — Chuẩn bị replay và chạy hết gold development
+
+Công việc:
+
+- Chuẩn bị lệnh/script khởi động replay từ capture có sẵn, kiểm tra API, scraping tắt, hash và đúng `eval_time`; không chạy lại các pha traffic.
+- Chọn môi trường pipeline/model theo phần cứng. Prometheus replay tiếp tục chạy trên Linux; pipeline/model có thể ở cùng máy hoặc máy khác có kết nối tới replay.
+- Tạo bước kiểm tra đầu vào trước một lần chạy dài: capture và schema hợp lệ, API replay hoạt động, đủ lịch sử cho cửa sổ query, model hoạt động nếu cấu hình cần LLM.
+- Mọi truy vấn của thực nghiệm chính dùng chung `t_eval=1796617999.0658598`, đúng một thời điểm cố định theo proposal. Truy vấn bổ sung ở thời điểm khác, nếu có, được ghi thành phân tích riêng.
+- Sửa 20 development candidate theo schema; đặc biệt câu `L3_04` đang dùng interface không có trên R4. Ghi `schema_version`, `eval_time`, scenario, đơn vị, dung sai và kết quả mong đợi.
+- Chạy từng gold trên replay; lưu kết quả chuẩn để đối chiếu cú pháp, nhãn, giá trị, đơn vị và lý do nếu rỗng. Lỗi gold phải được xử lý trước khi đo chất lượng hệ thống.
+
+Đầu ra: công cụ kiểm tra gold, báo cáo thực thi 20 câu và bản development đã rà soát kỹ thuật. Hoàn thành khi 20/20 gold chạy được, đáp án có thể truy ngược tới dữ liệu và các điểm cần đối chiếu ngữ nghĩa được ghi rõ.
+
+### 9.4. Mốc C — Hoàn thiện bộ 100 câu hỏi và few-shot
+
+Phân bố dự kiến giữ đúng đề xuất hiện có:
+
+| Mức | Phạm vi | Development | Test |
+| --- | --- | ---: | ---: |
+| L1 | Tra cứu giá trị hiện tại | 4 | 16 |
+| L2 | Lọc nhãn hoặc ngưỡng | 4 | 16 |
+| L3 | `rate`, `increase`, cửa sổ thời gian | 4 | 16 |
+| L4 | Tổng hợp và xếp hạng | 4 | 16 |
+| L5 | Kết hợp, so sánh nhiều metric | 4 | 16 |
+| Tổng | | 20 | 80 |
+
+Công việc:
+
+- Xây thêm 80 câu test; bảo đảm mọi gold thực thi được trên capture và có ngữ nghĩa rõ ràng.
+- Dùng các kết quả quan sát được về traffic, trạng thái interface, CPU và tỷ lệ memory để có câu hỏi phân biệt được đúng/sai. Giữ một số câu zero/empty hợp lệ nhưng thống kê tỷ lệ và tránh để chúng chi phối kết quả.
+- Tách development/test theo họ câu hỏi và cách diễn đạt; không tạo test chỉ bằng đổi router/interface từ câu development.
+- Chốt dung sai tuyệt đối theo đơn vị bên cạnh dung sai tương đối 1%; lưu unit, expected behavior, capture/schema version và thời điểm.
+- Theo proposal, hai thành viên cần độc lập viết/đối chiếu gold. Công cụ và trợ lý hỗ trợ chuẩn bị, kiểm tra; không tự coi việc máy kiểm tra là đã hoàn thành đối chiếu độc lập của hai người.
+- Khóa 80 test trước tối ưu prompt; chỉ dùng 20 development để chọn ví dụ, luật và cấu hình. Model, generator và repair không nhận gold/đáp án test.
+- Thống nhất một nguồn development đã review cho few-shot. Điều chỉnh `examples.py` và các chỗ đọc ví dụ ở CLI/UI/benchmark: hiện loader chỉ chấp nhận catalog có trạng thái chưa review và chưa đọc trực tiếp bộ development JSONL chính thức.
+- Khi đo trên development, loại chính câu đang đo khỏi tập few-shot để tránh đưa sẵn gold của câu đó vào prompt. Khi chạy test, ví dụ chỉ lấy từ development.
+
+Đầu ra: `data/questions/development.jsonl`, `data/questions/test.jsonl`, bản ghi đối chiếu gold và tập few-shot xuất từ development. Hoàn thành khi đủ 100 câu, đúng split 20/80 và mọi gold được kiểm tra thực thi/ngữ nghĩa.
+
+### 9.5. Mốc D — Kiểm chứng pipeline trên dữ liệu thật
+
+Công việc:
+
+- Chạy B2 trước để kiểm tra đường đi câu hỏi → query → schema validation → Prometheus → câu trả lời mà chưa phụ thuộc LLM.
+- Kiểm tra unit, counter/gauge, hệ số byte/bit, cửa sổ query, trạng thái admin/oper, phép chia, tập nhãn và mẫu số.
+- Giữ đúng ngưỡng, hướng vào/ra và phạm vi thiết bị khi query được sửa. Chỉ lấy giá trị đã thực thi để trình bày câu trả lời.
+- Phân biệt empty hợp lệ, thiếu dữ liệu, metric/label sai, lỗi cú pháp, lỗi thực thi và lỗi kết nối/dịch vụ. Empty hợp lệ không tự kích hoạt sửa điều kiện.
+- Bổ sung kiểm thử tập trung cho lỗi ảnh hưởng kết luận: tên interface thật, đơn vị, nhãn, zero/empty, join và giới hạn sửa. Kiểm tra renderer/UI phân biệt `ifAdminStatus` và `ifOperStatus`.
+
+Đầu ra: kiểm tra tích hợp với replay và báo cáo B2 trên development. Hoàn thành khi từng câu có trạng thái rõ ràng, kết quả hoặc lỗi có bằng chứng, không tạo số liệu khi API/model không hoạt động. B2 không bắt buộc hỗ trợ mọi dạng câu hỏi.
+
+### 9.6. Mốc E — Chọn model và hoàn thiện generator/repair
+
+Công việc:
+
+- Kiểm tra RAM/VRAM và nơi chạy inference; chọn một model cụ thể qua adapter hiện có, thử vài câu development trước. Chốt tên/version/digest, temperature, seed, giới hạn context/output và timeout trước thực nghiệm.
+- Kiểm chứng prompt chọn schema, ví dụ development và đầu ra JSON; ghi prompt/version/hash cho mỗi cấu hình.
+- Kiểm tra mức độ liên quan của schema/few-shot được đưa vào prompt. Cải tiến dựa trên development khi có bằng chứng thiếu metric hoặc ví dụ không phù hợp.
+- Kiểm tra repair với metric/label sai, PromQL parse error, execution error và đầu ra JSON sai; ghi chính sách trường hợp được sửa và trường hợp dừng.
+- Áp dụng tối đa ba lần sửa sau lần sinh đầu, tức tối đa bốn ứng viên. Lỗi kết nối/model unavailable cần báo đúng, không được quy thành câu hỏi ngữ nghĩa sai.
+- Có kiểm tra riêng bằng lỗi được chủ động đưa vào để chứng minh repair hoạt động; ghi tách khỏi kết quả benchmark tự nhiên.
+- Rà soát tính công bằng của B1: không đưa schema hoặc ví dụ metric cụ thể vào prompt dưới dạng khác. Các quy tắc kiểm tra chung và trường hợp bị từ chối trước API phải được công bố.
+
+Đầu ra: model/config cố định, prompt đã kiểm trên development, lịch sử repair và kết quả trước/sau sửa. Hoàn thành khi chạy được Full trên development, mọi lần thử được ghi lại và giới hạn sửa được kiểm chứng.
+
+### 9.7. Mốc F — Hoàn thiện bộ chấm và khóa thực nghiệm
+
+Các cấu hình giữ như mục 4.3: B1, B2, B3, B4a, B4b, Full. B4a/B4b tách hai yếu tố của B4 trong proposal. B2 là template; năm cấu hình có LLM dùng chung một model và thiết lập sinh.
+
+Công việc:
+
+- So sánh B3 và Full từ cùng ứng viên sinh đầu để đo riêng tác dụng repair; công bố cách chia sẻ ứng viên và cách ghi độ trễ/số lần gọi, tránh làm latency B3 thấp giả tạo do cache.
+- Giữ nguyên snapshot, `t_eval`, test set, schema và quy tắc chấm; chỉ thay đổi yếu tố được định nghĩa cho từng cấu hình.
+- Kiểm tra comparator với nhãn, số 0, empty, scalar, NaN/vô cực và dung sai. Gold lỗi làm lần chạy chưa đủ điều kiện báo cáo chính thức; không loại âm thầm khỏi mẫu số.
+- Bổ sung báo cáo **tỷ lệ parse error ở ứng viên đầu và cuối** trên toàn bộ số câu. Runner hiện có EX trước/sau và lỗi tổng hợp nhưng chưa tổng hợp riêng đầy đủ hai tỷ lệ cú pháp này.
+- Ghi riêng lỗi schema, parse, execution, dịch vụ/model, sai metric/label/hàm/cửa sổ/tổng hợp. Không gộp mọi HTTP 400 hoặc schema rejection thành syntax error.
+- Hoàn thiện trạng thái few-shot đã review và thông tin tái lập trong manifest: code commit, prompt/schema/capture/input/examples hash, model/version/options, phiên bản Prometheus, dung sai, seed và môi trường chạy.
+- Chuẩn bị output theo từng câu/cấu hình và quy trình giữ kết quả đã có nếu dừng giữa chừng. Nếu cần resume, kiểm tra cùng hash/config và không thay mẫu đầu ra đã có bằng kết quả mới tùy chọn.
+- Chạy thử runner trên một tập development nhỏ, xác nhận đầy đủ file kết quả trước khi chạy toàn bộ test. Khóa code/prompt/model config sau vòng development cuối.
+
+Đầu ra: evaluator đủ chỉ số bắt buộc và manifest cấu hình đã khóa. Hoàn thành khi một lần chạy thử có thể đối chiếu từng số trong summary về log gốc, không rò rỉ gold vào sinh query và không dùng test để chỉnh prompt.
+
+### 9.8. Mốc G — Chạy thực nghiệm chính thức
+
+Công việc:
+
+- Kiểm tra đầu vào, rồi đánh giá đủ 80 câu × 6 cấu hình = 480 bản ghi câu hỏi–cấu hình, chưa tính repair hoặc lần lặp. Số lần gọi LLM có thể khác vì B2 không gọi model và B3/Full chia sẻ ứng viên đầu.
+- Ghi kết quả mỗi câu, initial/final EX, câu được cứu/bị sửa sai, số vòng sửa, parse error, độ trễ, số lần gọi và token nếu model cung cấp.
+- Báo cáo EX toàn bộ và theo L1–L5, chênh lệch giữa Full và baseline; tách kết quả rỗng và không rỗng để xem mức độ phân biệt của dataset.
+- Dùng cùng chính sách warmup/model load cho các cấu hình khi đo latency. Nếu chạy lặp để quan sát biến động, chốt trước số lần/seed và báo cáo các lần đã chạy, không chọn riêng lần tốt nhất.
+- Không tối ưu sau khi xem 80 test rồi gộp thành cùng một lần đánh giá độc lập. Nếu có thay đổi sau test, ghi phiên bản/lần chạy mới và giới hạn của kết luận.
+
+Đầu ra: JSONL từng cấu hình, summary, run manifest, bảng số liệu/biểu đồ. Hoàn thành khi đủ các bản ghi theo thiết kế, không có gold error và có bằng chứng cho các chỉ số trong báo cáo. EX ≥80% và hơn B1/B2 ≥30 điểm phần trăm là mục tiêu nghiên cứu, không phải kết quả được mặc định sẽ đạt.
+
+### 9.9. Mốc H — Hoàn thiện demo và bàn giao
+
+Công việc:
+
+- Kiểm chứng UI hiện có với câu hỏi tiếng Việt, query, thời điểm cố định, bảng nhãn/giá trị/đơn vị, trạng thái lỗi và lịch sử sửa.
+- Chuẩn bị bộ câu demo về trạng thái cổng, traffic, rate/increase, tổng hợp, kết hợp metric và một trường hợp empty hợp lệ. Ví dụ repair có kiểm soát phải được ghi rõ là tình huống demo.
+- Hoàn thiện báo cáo: bài toán/proposal, kiến trúc, lab và schema, cách xây gold, baseline, phương pháp chấm, kết quả, phân tích lỗi, hạn chế và hướng mở rộng.
+- Chuẩn bị slide, video/kịch bản demo và hướng dẫn cài mới, khôi phục snapshot, chọn model, chạy ứng dụng và tái tạo bảng kết quả.
+- Kiểm tra trên môi trường sạch phù hợp. Code, schema/tài liệu và bộ câu hỏi đã review lưu Git; capture/log/output lớn giữ local hoặc kho artifact riêng, có hash và vị trí tải nếu chia sẻ.
+
+Đầu ra: ứng dụng demo, báo cáo, slide/video, hướng dẫn chạy lại và danh mục artifact. Hoàn thành khi người khác có thể khôi phục capture và tái tạo demo/kết quả theo tài liệu.
+
+### 9.10. Phần việc và các lựa chọn cần chốt
+
+| Phần việc | Cách thực hiện |
+| --- | --- |
+| Code, công cụ kiểm tra, chuẩn bị câu hỏi, pipeline, evaluator và tài liệu | Có thể triển khai trong workspace; kiểm tra offline kết hợp replay thật |
+| Chạy replay/model khi môi trường chưa sẵn ở workspace | Chuẩn bị script/lệnh để chạy trên máy Linux hoặc máy inference đã chọn; thu log về local |
+| Đối chiếu gold độc lập | Hai thành viên thực hiện theo proposal; ghi nhận review thật |
+| Chọn model/hardware | Chốt sau kiểm tra RAM/VRAM, thời gian inference và khả năng truy cập replay |
+| Thời hạn từng mốc | Chốt theo lịch nộp và tốc độ model sau thử nghiệm ngắn; chưa gán thời lượng chắc chắn khi chưa đo inference |
+
+Mốc A và chuẩn bị công cụ ở B có thể tiến hành trước khi chốt model. Sau khi khóa bộ câu hỏi và môi trường, kiểm chứng B2, phát triển LLM/repair và demo có thể chia việc; thực nghiệm chính chỉ bắt đầu sau khi mốc F hoàn thành.
+
+Phạm vi ưu tiên vẫn là đúng proposal: câu hỏi tiếng Việt → PromQL → kết quả Prometheus → câu trả lời, có schema/few-shot/repair và thực nghiệm so sánh. Fine-tuning, chatbot nhiều lượt, thêm database, nhiều model hoặc dashboard lịch sử chỉ được xét sau các đầu ra bắt buộc.
+
+## 10. Tiến độ thực hiện trên datasetfnl ngày 07/12/2026
+
+Phần này ghi kết quả thực hiện kế hoạch ở mục 9; các mục trước giữ lại thiết kế
+và những mốc kiểm tra đã thống nhất. Không cần chạy collector hoặc thu dataset mới.
+
+| Mốc | Trạng thái thực tế | Bằng chứng/đầu ra |
+| --- | --- | --- |
+| A — Tiếp nhận và đóng băng capture | Đã kiểm tra 41/41 hash, raw, schema và coverage; bản gốc giữ nguyên | `data/capture_reference.json`, `reports/datasetfnl/gold/summary.json` |
+| B — Replay/schema thật | Prometheus 3.5.0 native chạy trên bản sao snapshot; scraping tắt; 90 series tham chiếu khớp; 194 series chính đủ 720 mẫu trong giờ cuối | `data/SCHEMA.md`, schema versioned, `reports/datasetfnl/environment.json` |
+| C — 100 câu và gold | Đủ 20 development/80 test, 4/16 mỗi L1–L5; 100 gold chạy hai lần giống nhau; **chưa có đối chiếu hai người** | `data/questions/`, `reports/datasetfnl/gold/`, hai phiếu `review_templates/` |
+| D — Pipeline dữ liệu thật | B2 được kiểm tra trên development; 5 ca HTTP UI gồm câu đúng, empty và câu chưa hỗ trợ đã đạt | `reports/datasetfnl/ui_smoke.json`, `tools/check_ui.py` |
+| E — Generator/repair/model | JSON contract, schema selection, few-shot development, giới hạn ba lần sửa và trace đầy đủ; chốt Qwen 3B Q4_K_M; exercise riêng sửa đúng 1/4 lỗi chủ động | `data/experiment.lock.json`, `nl2promql/`, `reports/datasetfnl/repair_exercise.json` |
+| F — Evaluator/khóa thí nghiệm | Initial/final EX, parse, unit, L1–L5, empty, rescue/corruption, call/token/latency; resume và audit; 120 development hoàn tất, rescore 120/120 không lệch | `reports/datasetfnl/development/`, `development_rescore.json` |
+| G — 80 test × 6 | Đủ 480/480, audit đạt, rescore toàn bộ không sai lệch và không gọi LLM; giữ nguyên code/prompt/câu hỏi sau khóa | `reports/datasetfnl/test/`, `test_rescore.json` |
+| H — Demo/báo cáo/bàn giao | UI B2/Full chạy với capture thật; có báo cáo kỹ thuật, hướng dẫn Linux, kịch bản demo, Markdown và PowerPoint 11 slide | `reports/datasetfnl/FINAL_REPORT.md`, `docs/NEXT_STAGE.md`, `docs/DEMO.md`, `reports/datasetfnl/SLIDES.pptx` |
+
+Kiểm thử phần mềm đã đạt **84 tests**: lab 34, NL pipeline 37, evaluator 13.
+GitHub Actions được cấu hình Python 3.10/3.12/3.14, kiểm tra câu hỏi và cú pháp
+shell; workflow từ xa chưa chạy trong phiên làm việc local này.
+
+### 10.1. Kết quả và giới hạn chất lượng
+
+Development cuối: B1 0%, B2 50%, B3 25%, B4a 15%, B4b 35%, Full 25%. B4b cứu
+được một câu; Full chưa cứu được câu nào. Full có 5/20 EX đúng nhưng chỉ 4/20
+đúng cả unit. Qwen 3B còn nhầm metric, bỏ lọc, tự thêm tổng hợp và sửa cú pháp mà
+trôi ý định; **chưa đạt mục tiêu EX của proposal**. Phân tích có dẫn chứng ở
+`reports/datasetfnl/DEVELOPMENT_ERRORS.md`.
+
+Test đã khóa cho kết quả sau; **đây là kết quả tạm thời, chưa đối chiếu gold độc lập**:
+
+| Mode | EX đầu | EX cuối | Đúng/tổng | Đúng cả unit | Cứu được |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B1 | 0% | 0% | 0/80 | 0 | 0 |
+| B2 | 16,25% | 16,25% | 13/80 | 12 | 0 |
+| B3 | 20% | 20% | 16/80 | 15 | 0 |
+| B4a | 6,25% | 6,25% | 5/80 | 2 | 0 |
+| B4b | 20% | 23,75% | 19/80 | 18 | 3 |
+| Full | 20% | 20% | 16/80 | 15 | 0 |
+
+Full không cải thiện EX so với B3; parse error giảm 12 xuống 11 câu nhưng 42
+query thực thi thành công vẫn sai EX. B4b có một request model timeout, giữ trong
+mẫu số và latency; các mode khác không có lỗi model. Không kết luận model/schema
+selection tốt hơn chỉ từ việc pipeline chạy được. Bundle, biểu đồ và dấu hiệu
+lỗi được giữ lại để phân tích; không chọn lại kết quả có lợi.
+
+Không tối ưu prompt sau khi xem test trong cùng lượt thí nghiệm. Không thu lại
+capture chỉ để sửa những lỗi sinh query đã có thể quan sát trên dữ liệu hiện tại.
+Model/gold/query lỗi đều được giữ trong mẫu số và bằng chứng.
+
+### 10.2. Công việc còn cần thành viên thực hiện
+
+- Hai người độc lập viết/đối chiếu gold theo `data/questions/REVIEW.md`; hai phiếu
+  trống không chứa gold/model đã được xuất sẵn. Không coi kiểm tra máy là review người.
+- Diễn tập khôi phục và demo trên Linux đích. Workspace đã kiểm chứng replay native
+  thật trên Windows, chưa xác nhận cài mới toàn bộ trên máy Linux sạch trong lượt này.
+- Chép `error_review.csv` sang thư mục review riêng rồi điền phân loại ngữ nghĩa;
+  giữ nguyên CSV/bằng chứng đã có checksum. Hoàn thiện thông tin nhóm, định
+  dạng slide và quay video theo kịch bản. Nội dung slide có sẵn, video chưa được ghi.
+- Nếu tiếp tục cải thiện, tạo experiment phiên bản mới từ development, giữ khóa/kết
+  quả cũ. Model mạnh hơn hoặc kiểm tra ngữ nghĩa là hướng nghiên cứu tiếp, không
+  có bảo đảm đạt 80% chỉ bằng tăng model hoặc thu thêm dữ liệu.
+
+Code/schema/câu hỏi và các bằng chứng nhỏ trong `reports/` phù hợp đưa lên Git.
+Capture, snapshot, replay copy, model/binary, log đầy đủ và pilot trong runtime
+vẫn được `.gitignore` loại trừ. Khi đổi máy chỉ chép capture cần dùng, không phải
+mang toàn bộ runtime.

@@ -1,0 +1,5 @@
+Diễn giải schema SNMP khi có các metric tương ứng:
+ifHighSpeed là Mbps danh định, không phải shaping; utilization %=100*8*rate(octets[window])/(ifHighSpeed*1000000).
+ifOperStatus dùng unit enum: 1 up, 2 down, 7 lowerLayerDown. ifAdminStatus dùng unit admin_status: 1 enabled, 2 disabled, 3 testing.
+Không gọi ifInErrors/ifOutErrors là CRC; discard IF-MIB không phải mất gói đầu-cuối. CPU/storage do agent báo cáo có thể là host Linux dùng chung, không phải phần cứng riêng từng router. hrProcessorLoad là phần trăm theo processor. hrStorageUsed/hrStorageSize cùng định danh cho tỷ lệ; Physical memory là RAM. Thiếu allocation multiplier thì không đổi storage sang byte.
+Lấy job và interface từ schema, không áp job của IF-MIB cho HOST-RESOURCES-MIB. Chỉ dùng metric allowed_for_nl đã quan sát; không dùng metric phụ trợ ping/netem/qdisc/cgroup. Danh sách observed_identities cho biết các tổ hợp nhãn thực sự tồn tại.

@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "rows": 480,
+  "modes": {
+    "B1": {
+      "rows": 80,
+      "matched": 0,
+      "initial_matched": 0
+    },
+    "B2": {
+      "rows": 80,
+      "matched": 13,
+      "initial_matched": 13
+    },
+    "B3": {
+      "rows": 80,
+      "matched": 16,
+      "initial_matched": 16
+    },
+    "B4a": {
+      "rows": 80,
+      "matched": 5,
+      "initial_matched": 5
+    },
+    "B4b": {
+      "rows": 80,
+      "matched": 19,
+      "initial_matched": 16
+    },
+    "Full": {
+      "rows": 80,
+      "matched": 16,
+      "initial_matched": 16
+    }
+  },
+  "shared_b3_full_initial": 80,
+  "single_model_identity": true,
+  "human_dual_review": "pending",
+  "config_sha256": "0ceb952f4a3e2c101ce8ab345c31443df2671b5996639ce7a115ba677c208030"
+}

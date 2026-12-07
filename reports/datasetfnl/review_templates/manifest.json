@@ -1,0 +1,16 @@
+{
+  "kind": "blank_independent_gold_review_worksheets",
+  "questions_per_sheet": 100,
+  "question_hash_policy": "nl2promql.common.fingerprint(question string)",
+  "inputs_sha256": {
+    "development.jsonl": "274ec1705529ba32a16d2473024de8e4d5047aa26fe7e3b18d539f156e51436e",
+    "test.jsonl": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f"
+  },
+  "files_sha256": {
+    "reviewer_a.csv": "b08f145a35a4b7e2ae9855408938cf219007b6e8cf56ed44a70851d686374d34",
+    "reviewer_b.csv": "b08f145a35a4b7e2ae9855408938cf219007b6e8cf56ed44a70851d686374d34"
+  },
+  "gold_queries_included": false,
+  "model_predictions_included": false,
+  "review_status": "not_started; blank worksheets are not approvals"
+}

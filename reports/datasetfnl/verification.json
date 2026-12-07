@@ -1,0 +1,83 @@
+{
+  "at_utc": "2026-12-07T09:03:12.042685+00:00",
+  "passed": true,
+  "original_capture": {
+    "verified_files": 41,
+    "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+    "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a"
+  },
+  "question_contract": {
+    "offline_contract_passed": true,
+    "questions": 100,
+    "counts": {
+      "development": {
+        "L1": 4,
+        "L2": 4,
+        "L3": 4,
+        "L4": 4,
+        "L5": 4
+      },
+      "test": {
+        "L1": 16,
+        "L2": 16,
+        "L3": 16,
+        "L4": 16,
+        "L5": 16
+      }
+    },
+    "observed_metrics": 12,
+    "observed_series": 194,
+    "scope": "schema, labels, types and metadata; Prometheus execution and human review are separate checks"
+  },
+  "experiment_lock": {
+    "passed": true,
+    "model": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_k_m",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "json_schema"
+    },
+    "eval_time": 1796617999.0658598,
+    "test_sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+    "status": "provisional_pending_human_dual_review"
+  },
+  "bundles": {
+    "development": {
+      "passed": true,
+      "records": 120,
+      "indexed_files": 8
+    },
+    "test": {
+      "passed": true,
+      "records": 480,
+      "indexed_files": 8
+    }
+  },
+  "runtime_ignored": true,
+  "tracked_runtime_files": 0,
+  "missing_documentation_links": [],
+  "shell_scripts_checked": 5,
+  "helper_scripts_parsed": 15,
+  "offline_tests_previously_passed_on_frozen_source": {
+    "total": 84,
+    "lab": 34,
+    "pipeline": 37,
+    "evaluation": 13
+  },
+  "ui_http_b2_cases": 5,
+  "ui_http_full_development_reference_matched": true,
+  "post_benchmark_synthetic_repair_correct": 1,
+  "post_benchmark_synthetic_repair_total": 4,
+  "human_gold_dual_review": "pending",
+  "powerpoint_slides": 11,
+  "text_line_endings": "LF including indexed SVG charts; bundle hashes verified after conversion",
+  "test_status": "provisional",
+  "remote_CI": "configured_not_run_in_this_local_session"
+}

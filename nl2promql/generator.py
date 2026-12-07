@@ -2,13 +2,22 @@
 from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
+import re
 
 from .common import fingerprint
+from .validation import selectors
 
 PROMPT_DIR = Path(__file__).parent / "prompts"
 UNITS = {"enum", "bytes", "megabits_per_second", "bits_per_second", "bytes_per_second", "packets", "errors",
          "ratio", "seconds", "milliseconds", "percent", "interfaces", "routers", "boolean", "info", "cpu_seconds",
          "cpu_cores", "packets_per_second", "errors_per_second", "unix_seconds", "count", "admin_status", "unknown"}
+
+OUTPUT_SCHEMA = {"type": "object", "additionalProperties": False,
+                 "required": ["query", "unit", "metrics", "window_seconds", "needs_clarification", "message"],
+                 "properties": {"query": {"type": "string"}, "unit": {"type": "string", "enum": sorted(UNITS)},
+                                "metrics": {"type": "array", "items": {"type": "string"}},
+                                "window_seconds": {"type": "integer", "minimum": 0, "maximum": 3600},
+                                "needs_clarification": {"type": "boolean"}, "message": {"type": "string"}}}
 
 
 @dataclass
@@ -54,16 +63,26 @@ class Generation:
 
 def build_messages(question, eval_time, context=None, examples=(), feedback=None):
     system = (PROMPT_DIR / "generate.txt").read_text(encoding="utf-8")
-    user = {"question": question, "eval_time_unix_utc": eval_time}
+    if context is not None:
+        system += "\n" + (PROMPT_DIR / "schema.txt").read_text(encoding="utf-8")
+    user = {"eval_time_unix_utc": eval_time}
     if context is not None:
         user["schema"] = context
-    if examples:
-        user["development_examples"] = [{**item, "review_status": item.get("review_status", "unreviewed_development_candidate")}
-                                         for item in examples]
+    example_messages = []
+    for item in examples:
+        windows = re.findall(r"\[(\d+)([smh])\]", item["query"])
+        seconds = max((int(n) * {"s": 1, "m": 60, "h": 3600}[u] for n, u in windows), default=0)
+        demonstrated = Generation(query=item["query"], unit=item["unit"],
+                                  metrics=sorted({name for name, _ in selectors(item["query"])}), window_seconds=seconds)
+        example_messages.extend([
+            {"role": "user", "content": json.dumps({"question": item["question"], "example_source": "development",
+                "review_status": item.get("review_status", "unknown")}, ensure_ascii=False)},
+            {"role": "assistant", "content": json.dumps(demonstrated.as_json(), ensure_ascii=False)}])
     if feedback is not None:
         user["repair_feedback"] = feedback
         system += "\n" + (PROMPT_DIR / "repair.txt").read_text(encoding="utf-8")
-    return [{"role": "system", "content": system},
+    user["question"] = question
+    return [{"role": "system", "content": system}, *example_messages,
             {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
 
 

@@ -1,0 +1,7101 @@
+{
+  "kind": "posthoc_structural_review_signals_not_human_error_labels",
+  "modes": {
+    "B1": {
+      "total": 20,
+      "failed_ex": 20,
+      "successful_execution_wrong_ex": 0,
+      "matched_ex_wrong_unit": 0,
+      "failed_status": {
+        "failed": 20
+      },
+      "pipeline_error_categories": {
+        "unknown_metric_claim": 19,
+        "generation_output_error": 1
+      },
+      "structural_signals": {
+        "different_metrics": 19,
+        "different_selectors": 19,
+        "different_windows": 9,
+        "different_unit": 14,
+        "different_calls": 16,
+        "different_aggregations": 5,
+        "different_groups": 8,
+        "no_final_query": 1
+      }
+    },
+    "B2": {
+      "total": 20,
+      "failed_ex": 10,
+      "successful_execution_wrong_ex": 0,
+      "matched_ex_wrong_unit": 0,
+      "failed_status": {
+        "needs_clarification": 10
+      },
+      "pipeline_error_categories": {},
+      "structural_signals": {
+        "no_final_query": 10,
+        "different_unit": 10
+      }
+    },
+    "B3": {
+      "total": 20,
+      "failed_ex": 15,
+      "successful_execution_wrong_ex": 7,
+      "matched_ex_wrong_unit": 1,
+      "failed_status": {
+        "success": 7,
+        "failed": 8
+      },
+      "pipeline_error_categories": {
+        "unknown_label_value": 1,
+        "parse_error": 6,
+        "unknown_metric": 1
+      },
+      "structural_signals": {
+        "different_selectors": 5,
+        "different_aggregations": 7,
+        "different_groups": 10,
+        "different_windows": 3,
+        "different_calls": 5,
+        "different_unit": 6,
+        "different_metrics": 1,
+        "other_difference_requires_review": 1
+      }
+    },
+    "B4a": {
+      "total": 20,
+      "failed_ex": 17,
+      "successful_execution_wrong_ex": 10,
+      "matched_ex_wrong_unit": 0,
+      "failed_status": {
+        "success": 10,
+        "failed": 7
+      },
+      "pipeline_error_categories": {
+        "counter_required": 1,
+        "unknown_label": 1,
+        "unknown_metric": 2,
+        "parse_error": 3
+      },
+      "structural_signals": {
+        "different_selectors": 17,
+        "different_windows": 6,
+        "different_calls": 9,
+        "different_unit": 9,
+        "different_aggregations": 10,
+        "different_groups": 12,
+        "different_metrics": 2
+      }
+    },
+    "B4b": {
+      "total": 20,
+      "failed_ex": 13,
+      "successful_execution_wrong_ex": 7,
+      "matched_ex_wrong_unit": 3,
+      "failed_status": {
+        "failed": 6,
+        "success": 7
+      },
+      "pipeline_error_categories": {
+        "unknown_label_value": 3,
+        "parse_error": 3
+      },
+      "structural_signals": {
+        "different_selectors": 8,
+        "different_aggregations": 7,
+        "different_groups": 6,
+        "different_metrics": 4,
+        "different_windows": 5,
+        "different_calls": 8,
+        "different_unit": 4
+      }
+    },
+    "Full": {
+      "total": 20,
+      "failed_ex": 15,
+      "successful_execution_wrong_ex": 8,
+      "matched_ex_wrong_unit": 1,
+      "failed_status": {
+        "success": 8,
+        "failed": 6,
+        "needs_clarification": 1
+      },
+      "pipeline_error_categories": {
+        "parse_error": 6
+      },
+      "structural_signals": {
+        "different_selectors": 4,
+        "different_aggregations": 7,
+        "different_groups": 9,
+        "different_metrics": 1,
+        "different_windows": 3,
+        "different_calls": 6,
+        "different_unit": 7,
+        "other_difference_requires_review": 1
+      }
+    }
+  },
+  "evidence_results_sha256": "4263105dcadd03fb344bc1bd920f20dd81d430d165e5210a097e66e3a38bf7c4",
+  "records": [
+    {
+      "id": "L1_01",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "eth1"
+        ],
+        "selectors": [
+          [
+            "eth1",
+            [
+              [
+                "instance",
+                "=",
+                "R3"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_02",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "R1",
+          "bytes_in"
+        ],
+        "selectors": [
+          [
+            "R1",
+            []
+          ],
+          [
+            "bytes_in",
+            []
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase",
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "interface"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_03",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHighSpeed",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "interface_stats"
+        ],
+        "selectors": [
+          [
+            "interface_stats",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "interface",
+                "=",
+                ".*"
+              ],
+              [
+                "stat",
+                "=",
+                "in_bytes"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_04",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab_resources"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "snmp_exporter_cpu_seconds_total"
+        ],
+        "selectors": [
+          [
+            "snmp_exporter_cpu_seconds_total",
+            []
+          ]
+        ],
+        "windows": [
+          " 3600s ",
+          " 60s "
+        ],
+        "calls": [
+          "count_over_time",
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "instance"
+            ]
+          ],
+          [
+            "by",
+            [
+              "instance"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_01",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "as",
+          "up",
+          "where"
+        ],
+        "selectors": [
+          [
+            "as",
+            []
+          ],
+          [
+            "up",
+            []
+          ],
+          [
+            "where",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [
+          "count"
+        ],
+        "aggregations": [
+          "count"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "interface"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_02",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "true",
+          "up"
+        ],
+        "selectors": [
+          [
+            "true",
+            []
+          ],
+          [
+            "up",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_03",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "generation_output_error",
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHighSpeed",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_04",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "out_discard"
+        ],
+        "selectors": [
+          [
+            "out_discard",
+            []
+          ]
+        ],
+        "windows": [
+          " 1m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "interface"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_01",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "eth2"
+        ],
+        "selectors": [
+          [
+            "eth2",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "interface",
+                "=",
+                "eth2"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_02",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "discard"
+        ],
+        "selectors": [
+          [
+            "discard",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 3600 "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_03",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifInErrors"
+        ],
+        "selectors": [
+          [
+            "ifInErrors",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "input_interface_errors"
+        ],
+        "selectors": [
+          [
+            "input_interface_errors",
+            []
+          ]
+        ],
+        "windows": [
+          " R1h "
+        ],
+        "calls": [
+          "increase",
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_04",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 10m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "eth1",
+          "eth1_packets"
+        ],
+        "selectors": [
+          [
+            "eth1",
+            []
+          ],
+          [
+            "eth1_packets",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "interface",
+                "=",
+                "eth1"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 10m "
+        ],
+        "calls": [
+          "increase",
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_01",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "interface_tx_bytes_total"
+        ],
+        "selectors": [
+          [
+            "interface_tx_bytes_total",
+            []
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "router"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_02",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_aggregations",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "gateway_interface_tx_bytes"
+        ],
+        "selectors": [
+          [
+            "gateway_interface_tx_bytes",
+            [
+              [
+                "instance",
+                "=",
+                "your_instance"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_03",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "errors"
+        ],
+        "selectors": [
+          [
+            "errors",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "router"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_04",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "infoblox_discovery"
+        ],
+        "selectors": [
+          [
+            "infoblox_discovery",
+            [
+              [
+                "device",
+                "=",
+                "router"
+              ]
+            ]
+          ],
+          [
+            "infoblox_discovery",
+            [
+              [
+                "device",
+                "=",
+                "router"
+              ],
+              [
+                "status",
+                "=",
+                "up"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_01",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "interface_bytes_sent",
+          "interface_capacity_bytes"
+        ],
+        "selectors": [
+          [
+            "interface_bytes_sent",
+            [
+              [
+                "device",
+                "=",
+                "eth0"
+              ]
+            ]
+          ],
+          [
+            "interface_capacity_bytes",
+            [
+              [
+                "device",
+                "=",
+                "eth0"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_02",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "r1_eth0_bytes",
+          "r1_eth0_packets"
+        ],
+        "selectors": [
+          [
+            "r1_eth0_bytes",
+            [
+              [
+                "device",
+                "=",
+                "r1_eth0"
+              ]
+            ]
+          ],
+          [
+            "r1_eth0_packets",
+            [
+              [
+                "device",
+                "=",
+                "r1_eth0"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_03",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "tcp_in_bytes_total",
+          "tcp_out_bytes_total"
+        ],
+        "selectors": [
+          [
+            "tcp_in_bytes_total",
+            []
+          ],
+          [
+            "tcp_out_bytes_total",
+            []
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_04",
+      "mode": "B1",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric_claim",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "eth0_bytes_sent"
+        ],
+        "selectors": [
+          [
+            "eth0_bytes_sent",
+            [
+              [
+                "interface",
+                "=",
+                "eth0"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_04",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab_resources"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_04",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_01",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_02",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_03",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_04",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_01",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_02",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_03",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_04",
+      "mode": "B2",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "no_final_query",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [],
+        "selectors": [],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_02",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_04",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "unknown_label_value",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab_resources"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1m "
+        ],
+        "calls": [
+          "avg",
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_01",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth0"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth1"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth2"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_02",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_04",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_01",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_02",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards",
+          "window:1h"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "window:1h",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "ifIndex"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_01",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_02",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_03",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "on",
+            [
+              "5m"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_04",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_01",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "other_difference_requires_review"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_02",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_03",
+      "mode": "B3",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_04",
+      "mode": "B3",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_02",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_04",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "counter_required",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab_resources"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            []
+          ]
+        ],
+        "windows": [
+          " 1m "
+        ],
+        "calls": [
+          "avg",
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifIndex",
+              "ifName",
+              "instance",
+              "job"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_01",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth0"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth1"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth2"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_02",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "unknown_label",
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "ifOperStatus",
+                "=",
+                "1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifOperStatus",
+            [
+              [
+                "ifOperStatus",
+                "=",
+                "2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_03",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHighSpeed",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHighSpeed",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_04",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "device",
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "device",
+            []
+          ],
+          [
+            "ifOutDiscards",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [
+          "where"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "ifIndex",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_02",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "ifIndex",
+                "=",
+                "3"
+              ],
+              [
+                "ifName",
+                "!=",
+                "/eth1"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 60s "
+        ],
+        "calls": [
+          "irate",
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "ifIndex",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_03",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "unknown_metric",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifInErrors"
+        ],
+        "selectors": [
+          [
+            "ifInErrors",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "R3",
+          "ifInErrors"
+        ],
+        "selectors": [
+          [
+            "R3",
+            []
+          ],
+          [
+            "ifInErrors",
+            []
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "rate",
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifIndex",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_04",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 10m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth1"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 10m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_01",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            []
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_02",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            []
+          ]
+        ],
+        "windows": [
+          " 1m ",
+          " 5m "
+        ],
+        "calls": [
+          "irate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_03",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "on",
+            [
+              "5m"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_04",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "device",
+                "!=",
+                ""
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_01",
+      "mode": "B4a",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            []
+          ],
+          [
+            "ifHighSpeed",
+            []
+          ]
+        ],
+        "windows": [
+          " $ __range "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_02",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            []
+          ],
+          [
+            "ifHCOutOctets",
+            []
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_03",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            []
+          ],
+          [
+            "ifHCOutOctets",
+            []
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_04",
+      "mode": "B4a",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_calls",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            []
+          ],
+          [
+            "ifHighSpeed",
+            []
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "sum"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_02",
+      "mode": "B4b",
+      "status": "failed",
+      "pipeline_error_category": "unknown_label_value",
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "$device"
+              ],
+              [
+                "ifName",
+                "=",
+                "$ifName"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_04",
+      "mode": "B4b",
+      "status": "failed",
+      "pipeline_error_category": "unknown_label_value",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations"
+      ],
+      "gold_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab_resources"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "ifName",
+                "=",
+                "$ifName"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "ifName",
+                "=",
+                "$ifName"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1m "
+        ],
+        "calls": [
+          "avg",
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_04",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_windows",
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_01",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_02",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_windows",
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_04",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 10m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_01",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "ifName",
+                "!=",
+                "eth0"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_02",
+      "mode": "B4b",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "sum",
+          "topk"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_03",
+      "mode": "B4b",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "on",
+            [
+              "5m"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_04",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_01",
+      "mode": "B4b",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHighSpeed",
+            [
+              [
+                "device",
+                "=",
+                "R4"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_02",
+      "mode": "B4b",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_calls",
+        "different_aggregations",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_04",
+      "mode": "B4b",
+      "status": "failed",
+      "pipeline_error_category": "unknown_label_value",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHighSpeed",
+            [
+              [
+                "ifIndex",
+                "=",
+                "2"
+              ],
+              [
+                "ifName",
+                "=",
+                "/eth0"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_02",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L1_04",
+      "mode": "Full",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_metrics",
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "selectors": [
+          [
+            "hrProcessorLoad",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab_resources"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1m "
+        ],
+        "calls": [
+          "avg",
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_01",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_selectors",
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifAdminStatus"
+        ],
+        "selectors": [
+          [
+            "ifAdminStatus",
+            [
+              [
+                "device",
+                "=",
+                "R3"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth0"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth1"
+              ],
+              [
+                "ifName",
+                "!=",
+                "eth2"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_02",
+      "mode": "Full",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L2_04",
+      "mode": "Full",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_calls"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_01",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "ifName",
+                "=",
+                "eth2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "avg"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L3_02",
+      "mode": "Full",
+      "status": "needs_clarification",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_windows",
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 1h "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutDiscards"
+        ],
+        "selectors": [
+          [
+            "ifOutDiscards",
+            [
+              [
+                "device",
+                "=",
+                "R2"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_01",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_02",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_calls",
+        "different_aggregations",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate",
+          "topk"
+        ],
+        "aggregations": [
+          "topk"
+        ],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "max",
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_03",
+      "mode": "Full",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_selectors",
+        "different_windows",
+        "different_calls",
+        "different_groups"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "increase"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOutErrors"
+        ],
+        "selectors": [
+          [
+            "ifOutErrors",
+            []
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device",
+              "ifName"
+            ]
+          ],
+          [
+            "on",
+            [
+              "5m"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L4_04",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_aggregations",
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "selectors": [
+          [
+            "ifOperStatus",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_01",
+      "mode": "Full",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "other_difference_requires_review"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_02",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "device",
+                "=",
+                "R1"
+              ],
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_03",
+      "mode": "Full",
+      "status": "success",
+      "pipeline_error_category": null,
+      "signals": [
+        "different_groups",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ],
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCInOctets",
+          "ifHCOutOctets"
+        ],
+        "selectors": [
+          [
+            "ifHCInOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [
+          "sum"
+        ],
+        "groups": [
+          [
+            "by",
+            [
+              "device"
+            ]
+          ]
+        ],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    },
+    {
+      "id": "L5_04",
+      "mode": "Full",
+      "status": "failed",
+      "pipeline_error_category": "parse_error",
+      "signals": [
+        "different_calls",
+        "different_unit"
+      ],
+      "gold_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [
+          "rate"
+        ],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "prediction_features": {
+        "metrics": [
+          "ifHCOutOctets",
+          "ifHighSpeed"
+        ],
+        "selectors": [
+          [
+            "ifHCOutOctets",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ],
+          [
+            "ifHighSpeed",
+            [
+              [
+                "job",
+                "=",
+                "nl_lab"
+              ]
+            ]
+          ]
+        ],
+        "windows": [
+          " 5m "
+        ],
+        "calls": [],
+        "aggregations": [],
+        "groups": [],
+        "selector_extraction_error": null
+      },
+      "interpretation": "candidate structural differences; manual semantic diagnosis pending"
+    }
+  ],
+  "limits": "Different structure is not proof of semantic error; equivalent PromQL can differ. Counts overlap, cover failed EX cases, and are not causal attributions. No generator, prompts or benchmark scores are changed."
+}

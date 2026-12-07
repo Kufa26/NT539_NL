@@ -5,7 +5,8 @@ UNIT_NAMES = {
     "errors": "lỗi", "ratio": "tỷ lệ (0–1)", "seconds": "giây", "milliseconds": "mili giây",
     "percent": "%", "interfaces": "interface", "routers": "router", "enum": "mã trạng thái",
     "cpu_seconds": "giây CPU", "cpu_cores": "lõi CPU", "packets_per_second": "gói/giây",
-    "errors_per_second": "lỗi/giây", "unix_seconds": "Unix timestamp", "count": "mẫu", "boolean": "giá trị 0/1", "info": "metadata"
+    "errors_per_second": "lỗi/giây", "unix_seconds": "Unix timestamp", "count": "đơn vị đếm", "boolean": "giá trị 0/1", "info": "metadata",
+    "admin_status": "(quản trị)", "unknown": "(đơn vị gốc chưa quy đổi)"
 }
 STATUS = {"1": "up", "2": "down", "3": "testing", "4": "unknown", "5": "dormant", "6": "notPresent", "7": "lowerLayerDown"}
 ADMIN_STATUS = {"1": "enabled", "2": "disabled", "3": "testing"}

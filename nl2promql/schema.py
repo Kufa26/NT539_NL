@@ -13,6 +13,10 @@ SYNONYMS = {
     "hrProcessorLoad": ["cpu", "tai bo xu ly", "tai processor"],
     "hrStorageSize": ["storage", "dung luong luu tru"],
     "hrStorageUsed": ["storage da dung", "luu tru da dung"],
+    "ifInErrors": ["loi dau vao", "loi nhan"],
+    "ifOutErrors": ["loi dau ra", "loi truyen", "loi gui"],
+    "ifInDiscards": ["discard dau vao", "goi bi loai dau vao"],
+    "ifOutDiscards": ["discard dau ra", "goi bi loai dau ra"],
 }
 
 
@@ -67,10 +71,14 @@ class SchemaRegistry:
             score += len(words & set(re.findall(r"\w+", description))) * 0.1
             scored.append((score, name))
         scored.sort(key=lambda pair: (-pair[0], pair[1]))
-        chosen = [name for _, name in scored[:limit]]
+        chosen = [name for score, name in scored if score >= 1][:limit]
+        if not chosen:
+            chosen = [name for _, name in scored[:limit]]
         # Utilization must receive both the numerator and the IF-MIB speed.
         required = []
-        if any(term in query for term in ("su dung", "utilization", "dung luong")):
+        if any(term in query for term in ("bo nho", "ram", "physical memory", "storage", "luu tru", "swap")):
+            required = ["hrStorageUsed", "hrStorageSize"]
+        elif any(term in query for term in ("su dung", "utilization", "dung luong")):
             required = ["ifHighSpeed", "ifHCOutOctets", "ifHCInOctets"]
         for name in reversed(required):
             if name in self.available():
@@ -88,5 +96,21 @@ class SchemaRegistry:
             "status_codes": self.document.get("status_codes", {}),
             "scrape_labels": self.document.get("scrape_labels", []),
             "label_values": self.document.get("label_values", {}),
-            "metrics": [available[name] for name in chosen if name in available],
+            "metrics": [{k: value for k, value in available[name].items()
+                         if k in {"name", "type", "unit", "description_vi", "scope", "label_values", "allowed_for_nl"}}
+                        for name in chosen if name in available],
+            "observed_identities": self._identities(chosen),
         }
+
+    def _identities(self, chosen):
+        # Compact compound identities prevent inventing R4 eth2 from independent label sets.
+        groups = {}
+        for row in self.series:
+            name = row.get("__name__")
+            if name not in chosen:
+                continue
+            keys = ("device", "ifName", "ifIndex") if "ifName" in row else (("device", "hrDeviceIndex")
+                    if "hrDeviceIndex" in row else ("device", "hrStorageIndex", "hrStorageDescr"))
+            kind = "interfaces" if "ifName" in row else "processors" if "hrDeviceIndex" in row else "storage"
+            groups.setdefault(kind, set()).add(tuple((k, row[k]) for k in keys if k in row))
+        return {kind: [dict(v) for v in sorted(values)] for kind, values in sorted(groups.items())}

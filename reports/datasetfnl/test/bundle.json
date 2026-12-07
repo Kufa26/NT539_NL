@@ -1,0 +1,16 @@
+{
+  "kind": "compact_benchmark_evidence",
+  "rows": 480,
+  "files_sha256": {
+    "audit.json": "434cba9d7513ca6802e36007a8dce01389968aec97c6ec9ca72b993a6e16a231",
+    "error_review.csv": "c3cabc29ef604a80c10b1d00c195e7e8db1d02ffa41b1ed05d2dbfb0bf4d0499",
+    "REPORT.md": "de7ba917eebabf8261c91138b8dbf539d9079c130e3f44b90fd804ac1b2b6507",
+    "results.jsonl": "1d9e596511b2a6fac2872028fbc6835c872df94ac629c9b3b12dde6be4ef5873",
+    "run_manifest.json": "bfa2b309e7ba5a8e5c99d697e9c9c0580f8e1584117371b414d59465af530647",
+    "summary.json": "38db4bc960b91446e5d38964c8ef6a451063f62fbbd5d00222a48a49f8ad5c8d",
+    "execution_accuracy.png": "3d219c7f6f6cc22897fb573162df266a83f5c65784cfdebdd5b1ff78ffb02c7e",
+    "execution_accuracy.svg": "573af46cbbdd0e85474ee812580438b588cbac874210da3cd34ce75650ec8a86"
+  },
+  "raw_trace_policy": "Full model responses, token timings, attempts and query results remain in original runtime run",
+  "capture_policy": "Original capture unchanged; not bundled"
+}

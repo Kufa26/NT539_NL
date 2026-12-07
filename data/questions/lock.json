@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "test_sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+  "development_sha256": "274ec1705529ba32a16d2473024de8e4d5047aa26fe7e3b18d539f156e51436e",
+  "capture_reference_sha256": "2f4216f281619e9beb077c5b191c49197a554bb2670221d03985d3ab3e62118f",
+  "human_dual_review": "pending",
+  "status": "technical_freeze; provisional evaluation only",
+  "few_shot_source": "development.jsonl only",
+  "locked_before_test_model_execution": true,
+  "note": "UTF-8 question export corrected before any test inference; initial adapter debugging used development only."
+}

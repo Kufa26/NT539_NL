@@ -1,0 +1,37 @@
+name: Offline checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Python suites without Docker, model or capture
+        run: |
+          python -B -m unittest discover -s nl_lab/tests -v
+          python -B -m unittest discover -s nl2promql/tests -v
+          python -B -m unittest discover -s evaluation/tests -v
+      - name: Question contracts
+        run: |
+          python tools/validate_questions.py data/questions/development.jsonl
+          python tools/validate_questions.py data/questions/test.jsonl
+          python tools/check_question_set.py
+      - name: Linux shell syntax
+        run: |
+          for script in tools/run_pipeline.sh nl_lab/run_lab.sh nl_lab/collect_dataset.sh nl_lab/router/entrypoint.sh nl_lab/host/entrypoint.sh; do
+            bash -n "$script"
+          done

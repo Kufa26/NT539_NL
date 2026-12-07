@@ -1,0 +1,52 @@
+{
+  "created_at_utc": "2026-12-07T07:36:32.947829+00:00",
+  "status": "provisional_pending_human_dual_review",
+  "development_manifest_sha256": "4f3e4fa7019a145c75ad3838f6db6c15322be3af45bfaca1618cdd2de0e85dfb",
+  "development_config_sha256": "b9dba184382f5258a652b7e163fa20f9eee901defd783fa5243c28f3734b25e7",
+  "config": {
+    "input_sha256": "274ec1705529ba32a16d2473024de8e4d5047aa26fe7e3b18d539f156e51436e",
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "capture_manifest_sha256": "9448c7779144beff9ac967eb8bb65a3d4862ca120d9e4ed917d2e5925cad23c3",
+    "eval_time": 1796617999.0658598,
+    "modes": [
+      "B1",
+      "B2",
+      "B3",
+      "B4a",
+      "B4b",
+      "Full"
+    ],
+    "model": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_k_m",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "json_schema"
+    },
+    "examples_sha256": "173aca287df310bdb84b473efe795fd05b17d831a4ad1c6920c532669f314bb6",
+    "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+    "code_sha256": "d13f8cb605054550d3176d7ae24d875fa86b1675eee1b9e2f958e448934d8452",
+    "epsilon_abs_default": 1e-09,
+    "max_repairs": 3,
+    "official": false,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "policy": "fixed-time; shared-B3-Full-initial; leave-one-question-out; checkpoint-v2"
+  },
+  "test_sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+  "development_sha256": "274ec1705529ba32a16d2473024de8e4d5047aa26fe7e3b18d539f156e51436e",
+  "few_shot_source": "data/questions/development.jsonl only",
+  "no_test_tuning": true
+}

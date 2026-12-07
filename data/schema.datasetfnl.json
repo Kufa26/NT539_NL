@@ -1,0 +1,2386 @@
+{
+  "schema_version": "capture-snmp-1.0",
+  "scrape_labels": [
+    "job",
+    "instance",
+    "device"
+  ],
+  "status_codes": {
+    "1": "up",
+    "2": "down",
+    "3": "testing",
+    "4": "unknown",
+    "5": "dormant",
+    "6": "notPresent",
+    "7": "lowerLayerDown"
+  },
+  "limitations": [
+    "ifInErrors and ifOutErrors are generic IF-MIB error counters; they are not CRC-specific.",
+    "ifInDiscards and ifOutDiscards are interface counters and do not equal end-to-end packet loss.",
+    "CPU and memory are included only when observed from HOST-RESOURCES-MIB; do not label host-level values as per-router values without source evidence.",
+    "ifIndex can change after a router is recreated; prefer device and ifName in questions.",
+    "tc/netem shapes software queues; ifHighSpeed remains the veth nominal speed and is not the configured 10/20 Mbps shaping rate.",
+    "HOST-RESOURCES-MIB from Linux containers can expose the shared Linux host CPU/storage. The device label identifies the queried SNMP agent, not independent router hardware."
+  ],
+  "source": "Observed Prometheus SNMP Exporter series",
+  "observed_start": 1796613173.6974425,
+  "observed_end": 1796617999.0658598,
+  "prometheus_metric_metadata": {
+    "hrProcessorLoad": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Average load of a processor over the last minute, in percent."
+      }
+    ],
+    "hrStorageDescr": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Description of a host storage area."
+      }
+    ],
+    "hrStorageSize": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Size of a host storage area in allocation units."
+      }
+    ],
+    "hrStorageUsed": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Used host storage in allocation units; interpret with hrStorageSize."
+      }
+    ],
+    "ifAdminStatus": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Desired administrative state of the interface."
+      }
+    ],
+    "ifDescr": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Interface description from IF-MIB."
+      }
+    ],
+    "ifHCInOctets": [
+      {
+        "type": "counter",
+        "unit": "",
+        "help": "Total number of octets received on the interface."
+      }
+    ],
+    "ifHCOutOctets": [
+      {
+        "type": "counter",
+        "unit": "",
+        "help": "Total number of octets sent on the interface."
+      }
+    ],
+    "ifHighSpeed": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Interface speed in millions of bits per second."
+      }
+    ],
+    "ifInDiscards": [
+      {
+        "type": "counter",
+        "unit": "",
+        "help": "Number of inbound packets discarded for reasons other than errors."
+      }
+    ],
+    "ifInErrors": [
+      {
+        "type": "counter",
+        "unit": "",
+        "help": "Number of inbound packets discarded because of errors."
+      }
+    ],
+    "ifIndex": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Interface index from IF-MIB."
+      }
+    ],
+    "ifName": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Interface name from IF-MIB."
+      }
+    ],
+    "ifOperStatus": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Current operational state of the interface."
+      }
+    ],
+    "ifOutDiscards": [
+      {
+        "type": "counter",
+        "unit": "",
+        "help": "Number of outbound packets discarded for reasons other than errors."
+      }
+    ],
+    "ifOutErrors": [
+      {
+        "type": "counter",
+        "unit": "",
+        "help": "Number of outbound packets discarded because of errors."
+      }
+    ],
+    "snmp_scrape_duration_seconds": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Total SNMP time scrape took (walk and processing)."
+      }
+    ],
+    "snmp_scrape_packets_retried": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Packets retried for get, bulkget, and walk."
+      }
+    ],
+    "snmp_scrape_packets_sent": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Packets sent for get, bulkget, and walk; including retries."
+      }
+    ],
+    "snmp_scrape_pdus_returned": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "PDUs returned from get, bulkget, and walk."
+      }
+    ],
+    "snmp_scrape_walk_duration_seconds": [
+      {
+        "type": "gauge",
+        "unit": "",
+        "help": "Time SNMP walk/bulkwalk took."
+      }
+    ]
+  },
+  "label_values": {
+    "device": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "hrDeviceIndex": [
+      "196608",
+      "196609"
+    ],
+    "instance": [
+      "10.0.12.2:161",
+      "10.0.14.2:161",
+      "10.10.1.1:161",
+      "10.10.2.1:161"
+    ],
+    "job": [
+      "nl_lab",
+      "nl_lab_resources"
+    ],
+    "hrStorageDescr": [
+      "/dev",
+      "/dev/shm",
+      "/etc/hostname",
+      "/etc/hosts",
+      "/etc/resolv.conf",
+      "Available memory",
+      "Cached memory",
+      "Memory buffers",
+      "Physical memory",
+      "Shared memory",
+      "Swap space",
+      "Virtual memory"
+    ],
+    "hrStorageIndex": [
+      "1",
+      "10",
+      "11",
+      "3",
+      "33",
+      "38",
+      "39",
+      "40",
+      "41",
+      "6",
+      "7",
+      "8"
+    ],
+    "ifIndex": [
+      "2",
+      "3",
+      "4"
+    ],
+    "ifName": [
+      "eth0",
+      "eth1",
+      "eth2"
+    ]
+  },
+  "metrics": [
+    {
+      "name": "ifHCInOctets",
+      "type": "counter",
+      "unit": "bytes",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Total octets received on an interface from IF-MIB.",
+      "description_vi": "Tổng byte nhận vào interface; dùng rate hoặc increase.",
+      "aliases_vi": [
+        "byte nhận",
+        "lưu lượng vào",
+        "băng thông vào"
+      ],
+      "source": "IF-MIB::ifHCInOctets",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifHCOutOctets",
+      "type": "counter",
+      "unit": "bytes",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Total octets sent on an interface from IF-MIB.",
+      "description_vi": "Tổng byte gửi ra interface; dùng rate hoặc increase.",
+      "aliases_vi": [
+        "byte gửi",
+        "lưu lượng ra",
+        "băng thông ra"
+      ],
+      "source": "IF-MIB::ifHCOutOctets",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifInErrors",
+      "type": "counter",
+      "unit": "errors",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Inbound interface errors from IF-MIB.",
+      "description_vi": "Lỗi đầu vào tổng quát; không khẳng định là lỗi CRC.",
+      "aliases_vi": [
+        "lỗi đầu vào",
+        "lỗi nhận"
+      ],
+      "source": "IF-MIB::ifInErrors",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifOutErrors",
+      "type": "counter",
+      "unit": "errors",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Outbound interface errors from IF-MIB.",
+      "description_vi": "Lỗi đầu ra tổng quát.",
+      "aliases_vi": [
+        "lỗi đầu ra",
+        "lỗi gửi"
+      ],
+      "source": "IF-MIB::ifOutErrors",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifInDiscards",
+      "type": "counter",
+      "unit": "packets",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Inbound interface discards from IF-MIB.",
+      "description_vi": "Số gói đầu vào bị loại ở interface.",
+      "aliases_vi": [
+        "discard đầu vào",
+        "gói nhận bị loại"
+      ],
+      "source": "IF-MIB::ifInDiscards",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifOutDiscards",
+      "type": "counter",
+      "unit": "packets",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Outbound interface discards from IF-MIB.",
+      "description_vi": "Số gói đầu ra bị loại ở interface.",
+      "aliases_vi": [
+        "discard đầu ra",
+        "gói gửi bị loại"
+      ],
+      "source": "IF-MIB::ifOutDiscards",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifOperStatus",
+      "type": "gauge",
+      "unit": "enum",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Operational state of an interface; 1 is up and 2 is down.",
+      "description_vi": "Trạng thái vận hành của interface.",
+      "aliases_vi": [
+        "trạng thái cổng",
+        "interface down",
+        "đang hoạt động"
+      ],
+      "source": "IF-MIB::ifOperStatus",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifAdminStatus",
+      "type": "gauge",
+      "unit": "enum",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Administrative state of an interface; 1 is enabled and 2 is disabled.",
+      "description_vi": "Trạng thái quản trị của interface.",
+      "aliases_vi": [
+        "shutdown",
+        "bị tắt",
+        "trạng thái quản trị"
+      ],
+      "source": "IF-MIB::ifAdminStatus",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "ifHighSpeed",
+      "type": "gauge",
+      "unit": "megabits_per_second",
+      "labels": [
+        "device",
+        "ifIndex",
+        "ifName"
+      ],
+      "description": "Interface speed in Mbps from IF-MIB.",
+      "description_vi": "Tốc độ danh định của interface tính bằng Mbps.",
+      "aliases_vi": [
+        "dung lượng",
+        "tốc độ danh định",
+        "Mbps"
+      ],
+      "source": "IF-MIB::ifHighSpeed",
+      "allowed_for_nl": true,
+      "observed_in_capture": true,
+      "series_count": 10,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "ifIndex": [
+          "2",
+          "3",
+          "4"
+        ],
+        "ifName": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab"
+        ]
+      }
+    },
+    {
+      "name": "hrProcessorLoad",
+      "type": "gauge",
+      "unit": "percent",
+      "labels": [
+        "device",
+        "hrDeviceIndex"
+      ],
+      "description": "Processor load from HOST-RESOURCES-MIB, when exposed by the router agent.",
+      "description_vi": "Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được.",
+      "aliases_vi": [
+        "CPU",
+        "tải bộ xử lý"
+      ],
+      "source": "HOST-RESOURCES-MIB::hrProcessorLoad",
+      "allowed_for_nl": true,
+      "scope": "SNMP agent view of Linux resources; may be shared host resources, not independent per-router hardware",
+      "observed_in_capture": true,
+      "series_count": 8,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "hrDeviceIndex": [
+          "196608",
+          "196609"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab_resources"
+        ]
+      }
+    },
+    {
+      "name": "hrStorageSize",
+      "type": "gauge",
+      "unit": "unknown",
+      "labels": [
+        "device",
+        "hrStorageIndex",
+        "hrStorageDescr"
+      ],
+      "description": "Storage allocation units from HOST-RESOURCES-MIB; unit multiplier is agent-specific.",
+      "description_vi": "Dung lượng vùng lưu trữ theo đơn vị cấp phát của agent; cần multiplier trước khi đổi sang byte.",
+      "aliases_vi": [
+        "bộ nhớ",
+        "storage"
+      ],
+      "source": "HOST-RESOURCES-MIB::hrStorageSize",
+      "allowed_for_nl": true,
+      "scope": "SNMP agent view of Linux resources; may be shared host resources, not independent per-router hardware",
+      "observed_in_capture": true,
+      "series_count": 48,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "hrStorageDescr": [
+          "/dev",
+          "/dev/shm",
+          "/etc/hostname",
+          "/etc/hosts",
+          "/etc/resolv.conf",
+          "Available memory",
+          "Cached memory",
+          "Memory buffers",
+          "Physical memory",
+          "Shared memory",
+          "Swap space",
+          "Virtual memory"
+        ],
+        "hrStorageIndex": [
+          "1",
+          "10",
+          "11",
+          "3",
+          "33",
+          "38",
+          "39",
+          "40",
+          "41",
+          "6",
+          "7",
+          "8"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab_resources"
+        ]
+      }
+    },
+    {
+      "name": "hrStorageUsed",
+      "type": "gauge",
+      "unit": "unknown",
+      "labels": [
+        "device",
+        "hrStorageIndex",
+        "hrStorageDescr"
+      ],
+      "description": "Used storage allocation units from HOST-RESOURCES-MIB.",
+      "description_vi": "Dung lượng lưu trữ đã dùng theo đơn vị cấp phát; cần multiplier trước khi đổi sang byte.",
+      "aliases_vi": [
+        "bộ nhớ đã dùng",
+        "storage used"
+      ],
+      "source": "HOST-RESOURCES-MIB::hrStorageUsed",
+      "allowed_for_nl": true,
+      "scope": "SNMP agent view of Linux resources; may be shared host resources, not independent per-router hardware",
+      "observed_in_capture": true,
+      "series_count": 48,
+      "label_values": {
+        "device": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "hrStorageDescr": [
+          "/dev",
+          "/dev/shm",
+          "/etc/hostname",
+          "/etc/hosts",
+          "/etc/resolv.conf",
+          "Available memory",
+          "Cached memory",
+          "Memory buffers",
+          "Physical memory",
+          "Shared memory",
+          "Swap space",
+          "Virtual memory"
+        ],
+        "hrStorageIndex": [
+          "1",
+          "10",
+          "11",
+          "3",
+          "33",
+          "38",
+          "39",
+          "40",
+          "41",
+          "6",
+          "7",
+          "8"
+        ],
+        "instance": [
+          "10.0.12.2:161",
+          "10.0.14.2:161",
+          "10.10.1.1:161",
+          "10.10.2.1:161"
+        ],
+        "job": [
+          "nl_lab_resources"
+        ]
+      }
+    }
+  ],
+  "series_inventory": [
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R1",
+      "hrDeviceIndex": "196608",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R1",
+      "hrDeviceIndex": "196609",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R2",
+      "hrDeviceIndex": "196608",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R2",
+      "hrDeviceIndex": "196609",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R3",
+      "hrDeviceIndex": "196608",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R3",
+      "hrDeviceIndex": "196609",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R4",
+      "hrDeviceIndex": "196608",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrProcessorLoad",
+      "device": "R4",
+      "hrDeviceIndex": "196609",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R1",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R2",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R3",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageSize",
+      "device": "R4",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R1",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R2",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R3",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "/dev",
+      "hrStorageIndex": "33",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "/dev/shm",
+      "hrStorageIndex": "38",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "/etc/hostname",
+      "hrStorageIndex": "40",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "/etc/hosts",
+      "hrStorageIndex": "41",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "/etc/resolv.conf",
+      "hrStorageIndex": "39",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Available memory",
+      "hrStorageIndex": "11",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Cached memory",
+      "hrStorageIndex": "7",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Memory buffers",
+      "hrStorageIndex": "6",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Physical memory",
+      "hrStorageIndex": "1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Shared memory",
+      "hrStorageIndex": "8",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Swap space",
+      "hrStorageIndex": "10",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "hrStorageUsed",
+      "device": "R4",
+      "hrStorageDescr": "Virtual memory",
+      "hrStorageIndex": "3",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab_resources"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifAdminStatus",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCInOctets",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHCOutOctets",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifHighSpeed",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInDiscards",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifInErrors",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOperStatus",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutDiscards",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R1",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R1",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R1",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.1.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R2",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R2",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.12.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R3",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R3",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R3",
+      "ifIndex": "4",
+      "ifName": "eth2",
+      "instance": "10.10.2.1:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R4",
+      "ifIndex": "2",
+      "ifName": "eth0",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    },
+    {
+      "__name__": "ifOutErrors",
+      "device": "R4",
+      "ifIndex": "3",
+      "ifName": "eth1",
+      "instance": "10.0.14.2:161",
+      "job": "nl_lab"
+    }
+  ]
+}

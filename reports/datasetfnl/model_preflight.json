@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "kind": "model_preflight_and_warmup_excluded_from_benchmark_calls",
+  "model": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b-instruct-q4_k_m",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_predict": 1024,
+      "num_ctx": 16384
+    },
+    "server_version": "0.40.16",
+    "output_contract": "json_schema"
+  },
+  "response": {
+    "content": "{\"query\": \"\", \"unit\": \"unknown\", \"metrics\": [], \"window_seconds\": 0, \"needs_clarification\": true, \"message\": \"Câu hỏi giám sát chưa được cung cấp. Cần rõ yêu cầu để thực hiện truy vấn PromQL.\"}",
+    "model": "qwen2.5:3b-instruct-q4_k_m",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "prompt_tokens": 593,
+    "completion_tokens": 59,
+    "latency_seconds": 1.5038013000012143,
+    "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_predict": 1024,
+      "num_ctx": 16384
+    }
+  },
+  "parsed_generation": {
+    "query": "",
+    "unit": "unknown",
+    "metrics": [],
+    "window_seconds": 0,
+    "needs_clarification": true,
+    "message": "Câu hỏi giám sát chưa được cung cấp. Cần rõ yêu cầu để thực hiện truy vấn PromQL."
+  },
+  "execution_context": "tool_validation_after_locked_benchmark; excluded_from_benchmark_and_not_evidence_of_benchmark_warmup"
+}

@@ -8,7 +8,7 @@ import sys
 
 from .capture import load_capture
 from .common import ROOT, read_json, timestamp
-from .examples import select_examples
+from .examples import load_examples
 from .executor import PrometheusClient
 from .llm import OllamaClient
 from .pipeline import MODES, ask
@@ -35,8 +35,8 @@ def _timestamp(args, manifest):
 
 
 def _examples(registry, path=None):
-    candidate_path = Path(path or ROOT / "nl_lab/catalog/questions.examples.json")
-    return select_examples(candidate_path, set(registry.available()), registry=registry)
+    candidate_path = Path(path or ROOT / "data/questions/development.jsonl")
+    return load_examples(candidate_path, registry=registry)
 
 
 def _clients(args, needs_model):
@@ -74,6 +74,7 @@ def command_schema(args):
 
 def command_evaluate(args):
     from evaluation.benchmark import run_benchmark
+    from .verification import verify_replay
     registry, manifest, captured = _registry(args)
     if not captured:
         raise ValueError("Evaluation requires a verified --capture-dir and its frozen schema")
@@ -85,9 +86,11 @@ def command_evaluate(args):
     if invalid:
         raise ValueError("Unknown configurations: " + ", ".join(invalid))
     model, prometheus = _clients(args, any(mode != "B2" for mode in modes))
+    _, _, preflight = verify_replay(args.capture_dir or os.environ.get("NL_CAPTURE_DIR"), prometheus)
     examples = _examples(registry, args.examples)
     output = run_benchmark(args.input, args.output_dir, registry, manifest, eval_time, modes,
-                           prometheus, model, examples, args.epsilon_abs, args.max_repairs)
+                           prometheus, model, examples, args.epsilon_abs, args.max_repairs,
+                           resume=args.resume, official=args.official, preflight=preflight)
     print(json.dumps(output["summary"], ensure_ascii=False, indent=2))
     return 0 if output["summary"]["gold_query_errors"] == 0 else 2
 
@@ -104,7 +107,7 @@ def parser():
             sub.add_argument("--question", required=True)
             sub.add_argument("--mode", choices=sorted(MODES), default="Full")
             sub.add_argument("--model", help="Ollama model already installed locally")
-            sub.add_argument("--examples", help="Development-question JSON; defaults to nl_lab catalog")
+            sub.add_argument("--examples", help="Reviewed development JSONL; defaults to data/questions/development.jsonl")
             sub.add_argument("--max-repairs", type=int, default=3)
             sub.add_argument("--eval-time", help="Unix timestamp or timezone-qualified ISO-8601")
             sub.add_argument("--no-execute", action="store_true", help="Only generate and validate; do not call Prometheus")
@@ -119,6 +122,8 @@ def parser():
             sub.add_argument("--max-repairs", type=int, default=3)
             sub.add_argument("--eval-time", help="Defaults to manifest.eval_time")
             sub.add_argument("--epsilon-abs", type=float, default=1e-9)
+            sub.add_argument("--resume", action="store_true", help="Continue identical checkpoint; rejects changed code/data/model")
+            sub.add_argument("--official", action="store_true", help="Require 80 locked questions and two independent human reviewers")
         sub.add_argument("--prometheus-url", default=os.environ.get("PROMETHEUS_URL", "http://127.0.0.1:9091"))
         sub.add_argument("--query-timeout", type=float, default=15)
     return root

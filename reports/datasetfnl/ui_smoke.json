@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "status": {
+    "schema_status": "capture_verified",
+    "schema_version": "capture-snmp-1.0",
+    "metric_count": 12,
+    "prometheus_url": "http://127.0.0.1:9091",
+    "eval_time": 1796617999.0658598,
+    "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+    "model_configured": true
+  },
+  "preflight": {
+    "verified_files": 41,
+    "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+    "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+    "capture_id": "datasetfnl",
+    "eval_time": 1796617999.0658598,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "scraping_disabled": true,
+    "verified_interface_series": 90,
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "samples_last_hour_minimum": {
+      "ifHCInOctets": 720.0,
+      "ifHCOutOctets": 720.0,
+      "ifInErrors": 720.0,
+      "ifOutErrors": 720.0,
+      "ifInDiscards": 720.0,
+      "ifOutDiscards": 720.0,
+      "ifOperStatus": 720.0,
+      "ifAdminStatus": 720.0,
+      "ifHighSpeed": 720.0,
+      "hrProcessorLoad": 720.0,
+      "hrStorageSize": 720.0,
+      "hrStorageUsed": 720.0
+    }
+  },
+  "kind": "HTTP_B2_development_smoke_not_LLM_accuracy",
+  "model_calls": 0,
+  "cases": [
+    {
+      "id": "L1_01",
+      "request": {
+        "question": "Trạng thái vận hành của eth1 trên R3 là gì?",
+        "mode": "B2"
+      },
+      "response": {
+        "question": "Trạng thái vận hành của eth1 trên R3 là gì?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "B2",
+        "status": "success",
+        "answer": {
+          "message": "• device=R3, ifIndex=3, ifName=eth1, instance=10.10.2.1:161, job=nl_lab: up mã trạng thái",
+          "eval_time": "2026-12-07T04:33:19.065860+00:00",
+          "warnings": []
+        },
+        "query": "ifOperStatus{job=\"nl_lab\",device=\"R3\",ifName=\"eth1\"}",
+        "unit": "enum",
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "window_seconds": 0,
+        "selected_metrics": [
+          "ifOperStatus"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "generation": {
+              "query": "ifOperStatus{job=\"nl_lab\",device=\"R3\",ifName=\"eth1\"}",
+              "unit": "enum",
+              "metrics": [
+                "ifOperStatus"
+              ],
+              "window_seconds": 0,
+              "needs_clarification": false,
+              "message": "B2 template"
+            },
+            "latency_seconds": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "schema_validation": "passed",
+            "status": "executed",
+            "result_type": "vector",
+            "result_count": 1,
+            "warnings": []
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "model": null,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+        "latency_seconds": 0.03694220000033965,
+        "schema_status": "capture_verified"
+      },
+      "matched_development_reference": true,
+      "result_count": 1
+    },
+    {
+      "id": "L2_02",
+      "request": {
+        "question": "Những interface nào trong lab không ở trạng thái up?",
+        "mode": "B2"
+      },
+      "response": {
+        "question": "Những interface nào trong lab không ở trạng thái up?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "B2",
+        "status": "success",
+        "answer": {
+          "message": "• device=R3, ifIndex=4, ifName=eth2, instance=10.10.2.1:161, job=nl_lab: down mã trạng thái",
+          "eval_time": "2026-12-07T04:33:19.065860+00:00",
+          "warnings": []
+        },
+        "query": "ifOperStatus{job=\"nl_lab\"} != 1",
+        "unit": "enum",
+        "metrics": [
+          "ifOperStatus"
+        ],
+        "window_seconds": 0,
+        "selected_metrics": [
+          "ifOperStatus"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "generation": {
+              "query": "ifOperStatus{job=\"nl_lab\"} != 1",
+              "unit": "enum",
+              "metrics": [
+                "ifOperStatus"
+              ],
+              "window_seconds": 0,
+              "needs_clarification": false,
+              "message": "B2 template"
+            },
+            "latency_seconds": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "schema_validation": "passed",
+            "status": "executed",
+            "result_type": "vector",
+            "result_count": 1,
+            "warnings": []
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "model": null,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+        "latency_seconds": 0.005180599997402169,
+        "schema_status": "capture_verified"
+      },
+      "matched_development_reference": true,
+      "result_count": 1
+    },
+    {
+      "id": "L3_03",
+      "request": {
+        "question": "Interface nào trên R3 có lỗi đầu vào tăng trong một giờ qua?",
+        "mode": "B2"
+      },
+      "response": {
+        "question": "Interface nào trên R3 có lỗi đầu vào tăng trong một giờ qua?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "B2",
+        "status": "success",
+        "answer": {
+          "message": "Không có chuỗi metric khớp truy vấn tại thời điểm đã chọn. Kết quả rỗng được giữ nguyên; cần diễn giải theo điều kiện của câu hỏi.",
+          "eval_time": "2026-12-07T04:33:19.065860+00:00",
+          "warnings": [
+            "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifInErrors\" (1:10)"
+          ]
+        },
+        "query": "increase(ifInErrors{job=\"nl_lab\",device=\"R3\"}[1h]) > 0",
+        "unit": "errors",
+        "metrics": [
+          "ifInErrors"
+        ],
+        "window_seconds": 3600,
+        "selected_metrics": [
+          "ifInErrors"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "generation": {
+              "query": "increase(ifInErrors{job=\"nl_lab\",device=\"R3\"}[1h]) > 0",
+              "unit": "errors",
+              "metrics": [
+                "ifInErrors"
+              ],
+              "window_seconds": 3600,
+              "needs_clarification": false,
+              "message": "B2 template"
+            },
+            "latency_seconds": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "schema_validation": "passed",
+            "status": "executed",
+            "result_type": "vector",
+            "result_count": 0,
+            "warnings": [
+              "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifInErrors\" (1:10)"
+            ]
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "model": null,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+        "latency_seconds": 0.005526499997358769,
+        "schema_status": "capture_verified"
+      },
+      "matched_development_reference": true,
+      "result_count": 0
+    },
+    {
+      "id": "L3_04",
+      "request": {
+        "question": "eth1 trên R4 đã gửi thêm bao nhiêu byte trong 10 phút qua?",
+        "mode": "B2"
+      },
+      "response": {
+        "question": "eth1 trên R4 đã gửi thêm bao nhiêu byte trong 10 phút qua?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "B2",
+        "status": "success",
+        "answer": {
+          "message": "• device=R4, ifIndex=3, ifName=eth1, instance=10.0.14.2:161, job=nl_lab: 154164142.1246086 byte",
+          "eval_time": "2026-12-07T04:33:19.065860+00:00",
+          "warnings": [
+            "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:10)"
+          ]
+        },
+        "query": "increase(ifHCOutOctets{job=\"nl_lab\",device=\"R4\",ifName=\"eth1\"}[10m])",
+        "unit": "bytes",
+        "metrics": [
+          "ifHCOutOctets"
+        ],
+        "window_seconds": 600,
+        "selected_metrics": [
+          "ifHCOutOctets"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "generation": {
+              "query": "increase(ifHCOutOctets{job=\"nl_lab\",device=\"R4\",ifName=\"eth1\"}[10m])",
+              "unit": "bytes",
+              "metrics": [
+                "ifHCOutOctets"
+              ],
+              "window_seconds": 600,
+              "needs_clarification": false,
+              "message": "B2 template"
+            },
+            "latency_seconds": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "schema_validation": "passed",
+            "status": "executed",
+            "result_type": "vector",
+            "result_count": 1,
+            "warnings": [
+              "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:10)"
+            ]
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "model": null,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+        "latency_seconds": 0.025026199997228105,
+        "schema_status": "capture_verified"
+      },
+      "matched_development_reference": true,
+      "result_count": 1
+    },
+    {
+      "id": "L2_04",
+      "request": {
+        "question": "Interface nào trên R2 có discard đầu ra lớn hơn 0?",
+        "mode": "B2"
+      },
+      "response": {
+        "question": "Interface nào trên R2 có discard đầu ra lớn hơn 0?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "B2",
+        "status": "needs_clarification",
+        "answer": {
+          "message": "B2 hiện chưa hỗ trợ cách hỏi này; baseline không tự đoán truy vấn."
+        },
+        "query": "",
+        "unit": "unknown",
+        "metrics": [],
+        "window_seconds": 0,
+        "selected_metrics": [
+          "ifOutDiscards"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "generation": {
+              "query": "",
+              "unit": "unknown",
+              "metrics": [],
+              "window_seconds": 0,
+              "needs_clarification": true,
+              "message": "B2 hiện chưa hỗ trợ cách hỏi này; baseline không tự đoán truy vấn."
+            },
+            "latency_seconds": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "status": "needs_clarification"
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "model": null,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+        "latency_seconds": 0.024258900000859285,
+        "schema_status": "capture_verified"
+      },
+      "expected_behavior": "explicit_unsupported_not_an_empty_success"
+    }
+  ]
+}

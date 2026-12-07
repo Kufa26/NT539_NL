@@ -5,6 +5,7 @@ from pathlib import Path
 from nl2promql.executor import QueryError
 from nl2promql.pipeline import ask
 from nl2promql.schema import SchemaRegistry
+from nl2promql.llm import ModelError
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -105,6 +106,31 @@ class PipelineTests(unittest.TestCase):
         result = ask("question", 1, self.registry, model=Broken(), max_repairs=0)
         self.assertEqual(result["status"], "failed")
         self.assertEqual(result["error"]["category"], "generation_error")
+
+    def test_malformed_generation_can_be_repaired_without_changing_question_or_time(self):
+        prom = FakePrometheus([RESULT])
+        model = FakeModel([{"query": "missing fields"}, generation("ifHCOutOctets", "ifHCOutOctets")], prom)
+        result = ask("Tổng byte gửi", 1234, self.registry, model=model, prometheus=prom, max_repairs=1)
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["attempts"][0]["error"]["category"], "generation_output_error")
+        second = json.loads(model.messages[1][1]["content"])
+        self.assertEqual(second["eval_time_unix_utc"], 1234)
+        self.assertEqual(second["question"], "Tổng byte gửi")
+        self.assertEqual(second["repair_feedback"]["kind"], "output_contract")
+
+    def test_three_repairs_allow_exactly_four_candidates(self):
+        model = FakeModel([generation("unknown", "unknown")] * 4, FakePrometheus([]))
+        result = ask("question", 123, self.registry, model=model, max_repairs=3)
+        self.assertEqual(len(result["attempts"]), 4)
+        self.assertEqual(result["repairs"], 3)
+
+    def test_model_connection_failure_is_not_a_repairable_query_error(self):
+        class Offline:
+            def identity(self): return {"provider": "test"}
+            def generate(self, messages): raise ModelError("connection refused")
+        result = ask("question", 123, self.registry, model=Offline())
+        self.assertEqual(result["error"]["category"], "model_unavailable")
+        self.assertEqual(len(result["attempts"]), 1)
 
 
 if __name__ == "__main__":

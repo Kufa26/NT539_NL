@@ -3,10 +3,41 @@ from dataclasses import asdict, dataclass
 import json
 import re
 
-TOKEN = re.compile(r'\s+|"(?:\\.|[^"\\])*"|`[^`]*`|(?:\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?:ms|[smhdwy])?|[a-zA-Z_:][a-zA-Z0-9_:]*|=~|!~|!=|==|>=|<=|[{}\[\](),+*/%^<>=!@-]|\S')
+TOKEN = re.compile(r'''\s+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|(?:\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?:ms|[smhdwy])?|[a-zA-Z_:][a-zA-Z0-9_:]*|=~|!~|!=|==|>=|<=|[{}\[\](),+*/%^<>=!@-]|\S''')
 IDENT = re.compile(r"[a-zA-Z_:][a-zA-Z0-9_:]*\Z")
 GROUPS = {"by", "without", "on", "ignoring", "group_left", "group_right"}
 KEYWORDS = GROUPS | {"and", "or", "unless", "bool", "atan2"}
+
+
+def decode_string(literal):
+    """PromQL accepts Go-style double/single quotes and raw backtick strings."""
+    if literal[0] == "`":
+        return literal[1:-1]
+    text, out, i = literal[1:-1], [], 0
+    escapes = {"a": "\a", "b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t", "v": "\v",
+               "\\": "\\", "'": "'", '"': '"'}
+    while i < len(text):
+        ch = text[i]
+        i += 1
+        if ch != "\\":
+            out.append(ch)
+            continue
+        if i >= len(text):
+            raise ValueError("Incomplete string escape")
+        ch = text[i]
+        i += 1
+        if ch in escapes:
+            out.append(escapes[ch])
+        else:
+            size, base = (2, 16) if ch == "x" else (4, 16) if ch == "u" else (8, 16) if ch == "U" else (3, 8)
+            if base == 8:
+                i -= 1
+            digits = text[i:i + size]
+            if len(digits) != size or not re.fullmatch(r"[0-7]+" if base == 8 else r"[0-9a-fA-F]+", digits):
+                raise ValueError("Unsupported string escape")
+            out.append(chr(int(digits, base)))
+            i += size
+    return "".join(out)
 
 
 @dataclass
@@ -45,10 +76,10 @@ def selectors(expression):
                     if index + 2 >= len(tokens) or tokens[index + 1] not in {"=", "!=", "=~", "!~"}:
                         raise ValueError("Malformed label matcher")
                     key, op, literal = tokens[index:index + 3]
-                    if not IDENT.fullmatch(key) or not literal.startswith('"'):
-                        raise ValueError("Label values must use double-quoted PromQL strings")
+                    if not IDENT.fullmatch(key) or literal[0] not in {'"', "'", "`"}:
+                        raise ValueError("Label values must use quoted PromQL strings")
                     try:
-                        value = json.loads(literal)
+                        value = decode_string(literal)
                     except ValueError as exc:
                         raise ValueError("Unsupported string escape in label matcher") from exc
                     matchers.append((key, op, value))
@@ -78,7 +109,8 @@ def validate_query(expression, registry):
     try:
         extracted = selectors(expression)
     except ValueError as exc:
-        return [Issue("unsupported_query", str(exc))]
+        category = "unsupported_query" if "outside this version" in str(exc) or "bare label-only" in str(exc) else "selector_error"
+        return [Issue(category, str(exc))]
     for name, matchers in extracted:
         if name not in registry.metrics:
             issues.append(Issue("unknown_metric", "Metric does not exist in schema: " + name))

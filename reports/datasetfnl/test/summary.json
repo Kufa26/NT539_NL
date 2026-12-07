@@ -1,0 +1,724 @@
+{
+  "total": 80,
+  "modes": {
+    "B1": {
+      "total": 80,
+      "initial_scored": 0,
+      "initial_matched": 0,
+      "initial_ex": 0.0,
+      "matched": 0,
+      "ex": 0.0,
+      "query_errors": 69,
+      "needs_clarification": 11,
+      "repairs_mean": 0.0,
+      "rescued": 0,
+      "corrupted": 0,
+      "latency_mean_seconds": 1.5361577512499025,
+      "latency_p95_seconds": 2.050341100002697,
+      "errors": {
+        "unknown_metric_claim": 69
+      },
+      "by_level": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 13,
+          "needs_clarification": 3,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 12,
+          "needs_clarification": 4,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 16,
+          "needs_clarification": 0,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 13,
+          "needs_clarification": 3,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 15,
+          "needs_clarification": 1,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "initial_parse_errors": 0,
+      "initial_parse_error_rate": 0.0,
+      "initial_syntax_unassessed": 80,
+      "final_parse_errors": 0,
+      "final_parse_error_rate": 0.0,
+      "final_syntax_unassessed": 80,
+      "logical_model_calls": 80,
+      "physical_model_calls": 80,
+      "prompt_tokens": 47895,
+      "completion_tokens": 5170,
+      "unit_matched": 39,
+      "answer_matched_with_unit": 0,
+      "latency_policy": "measured pipeline time plus original generation latency when initial candidate reused; model cold-load not excluded",
+      "by_gold_result": {
+        "empty": {
+          "total": 3,
+          "matched": 0,
+          "ex": 0.0
+        },
+        "nonempty": {
+          "total": 77,
+          "matched": 0,
+          "ex": 0.0
+        }
+      }
+    },
+    "B2": {
+      "total": 80,
+      "initial_scored": 27,
+      "initial_matched": 13,
+      "initial_ex": 0.1625,
+      "matched": 13,
+      "ex": 0.1625,
+      "query_errors": 0,
+      "needs_clarification": 53,
+      "repairs_mean": 0.0,
+      "rescued": 0,
+      "corrupted": 0,
+      "latency_mean_seconds": 0.005603040000050896,
+      "latency_p95_seconds": 0.0227595000033034,
+      "errors": {},
+      "by_level": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 0,
+          "needs_clarification": 14,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 0,
+          "needs_clarification": 12,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 8,
+          "matched": 8,
+          "query_errors": 0,
+          "needs_clarification": 5,
+          "initial_ex": 0.5,
+          "ex": 0.5
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 0,
+          "needs_clarification": 13,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 0,
+          "needs_clarification": 9,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        }
+      },
+      "model": null,
+      "initial_parse_errors": 0,
+      "initial_parse_error_rate": 0.0,
+      "initial_syntax_unassessed": 53,
+      "final_parse_errors": 0,
+      "final_parse_error_rate": 0.0,
+      "final_syntax_unassessed": 53,
+      "logical_model_calls": 0,
+      "physical_model_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "unit_matched": 28,
+      "answer_matched_with_unit": 12,
+      "latency_policy": "measured pipeline time plus original generation latency when initial candidate reused; model cold-load not excluded",
+      "by_gold_result": {
+        "empty": {
+          "total": 3,
+          "matched": 1,
+          "ex": 0.3333333333333333
+        },
+        "nonempty": {
+          "total": 77,
+          "matched": 12,
+          "ex": 0.15584415584415584
+        }
+      }
+    },
+    "B3": {
+      "total": 80,
+      "initial_scored": 52,
+      "initial_matched": 16,
+      "initial_ex": 0.2,
+      "matched": 16,
+      "ex": 0.2,
+      "query_errors": 28,
+      "needs_clarification": 0,
+      "repairs_mean": 0.0,
+      "rescued": 0,
+      "corrupted": 0,
+      "latency_mean_seconds": 5.720900101249981,
+      "latency_p95_seconds": 9.176766199998383,
+      "errors": {
+        "parse_error": 12,
+        "counter_required": 1,
+        "unknown_label_value": 8,
+        "unknown_label": 2,
+        "unknown_metric_claim": 1,
+        "unknown_label_combination": 1,
+        "unknown_metric": 2,
+        "selector_error": 1
+      },
+      "by_level": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 9,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 3,
+          "matched": 3,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.1875,
+          "ex": 0.1875
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 7,
+          "needs_clarification": 0,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "initial_parse_errors": 12,
+      "initial_parse_error_rate": 0.15,
+      "initial_syntax_unassessed": 16,
+      "final_parse_errors": 12,
+      "final_parse_error_rate": 0.15,
+      "final_syntax_unassessed": 16,
+      "logical_model_calls": 80,
+      "physical_model_calls": 80,
+      "prompt_tokens": 267428,
+      "completion_tokens": 5560,
+      "unit_matched": 63,
+      "answer_matched_with_unit": 15,
+      "latency_policy": "measured pipeline time plus original generation latency when initial candidate reused; model cold-load not excluded",
+      "by_gold_result": {
+        "empty": {
+          "total": 3,
+          "matched": 2,
+          "ex": 0.6666666666666666
+        },
+        "nonempty": {
+          "total": 77,
+          "matched": 14,
+          "ex": 0.18181818181818182
+        }
+      }
+    },
+    "B4a": {
+      "total": 80,
+      "initial_scored": 41,
+      "initial_matched": 5,
+      "initial_ex": 0.0625,
+      "matched": 5,
+      "ex": 0.0625,
+      "query_errors": 32,
+      "needs_clarification": 5,
+      "repairs_mean": 1.275,
+      "rescued": 0,
+      "corrupted": 0,
+      "latency_mean_seconds": 10.791863937500011,
+      "latency_p95_seconds": 25.296222500001022,
+      "errors": {
+        "unknown_metric_claim": 3,
+        "unknown_metric": 5,
+        "parse_error": 12,
+        "unknown_label": 5,
+        "unknown_label_combination": 2,
+        "counter_required": 3,
+        "unsupported_query": 1,
+        "generation_output_error": 1
+      },
+      "by_level": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 5,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 5,
+          "needs_clarification": 3,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 9,
+          "needs_clarification": 0,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 7,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 6,
+          "needs_clarification": 2,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "initial_parse_errors": 13,
+      "initial_parse_error_rate": 0.1625,
+      "initial_syntax_unassessed": 26,
+      "final_parse_errors": 12,
+      "final_parse_error_rate": 0.15,
+      "final_syntax_unassessed": 25,
+      "logical_model_calls": 182,
+      "physical_model_calls": 182,
+      "prompt_tokens": 582676,
+      "completion_tokens": 20398,
+      "unit_matched": 40,
+      "answer_matched_with_unit": 2,
+      "latency_policy": "measured pipeline time plus original generation latency when initial candidate reused; model cold-load not excluded",
+      "by_gold_result": {
+        "empty": {
+          "total": 3,
+          "matched": 1,
+          "ex": 0.3333333333333333
+        },
+        "nonempty": {
+          "total": 77,
+          "matched": 4,
+          "ex": 0.05194805194805195
+        }
+      }
+    },
+    "B4b": {
+      "total": 80,
+      "initial_scored": 37,
+      "initial_matched": 16,
+      "initial_ex": 0.2,
+      "matched": 19,
+      "ex": 0.2375,
+      "query_errors": 32,
+      "needs_clarification": 2,
+      "repairs_mean": 1.3125,
+      "rescued": 3,
+      "corrupted": 0,
+      "latency_mean_seconds": 37.88192942499986,
+      "latency_p95_seconds": 34.01443119999749,
+      "errors": {
+        "parse_error": 12,
+        "counter_required": 2,
+        "unknown_label_value": 13,
+        "unknown_label": 4,
+        "model_unavailable": 1
+      },
+      "by_level": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 4,
+          "matched": 7,
+          "query_errors": 4,
+          "needs_clarification": 1,
+          "initial_ex": 0.25,
+          "ex": 0.4375
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 4,
+          "matched": 4,
+          "query_errors": 7,
+          "needs_clarification": 1,
+          "initial_ex": 0.25,
+          "ex": 0.25
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 7,
+          "needs_clarification": 0,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 10,
+          "needs_clarification": 0,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "initial_parse_errors": 14,
+      "initial_parse_error_rate": 0.175,
+      "initial_syntax_unassessed": 29,
+      "final_parse_errors": 12,
+      "final_parse_error_rate": 0.15,
+      "final_syntax_unassessed": 22,
+      "logical_model_calls": 185,
+      "physical_model_calls": 185,
+      "prompt_tokens": 1060215,
+      "completion_tokens": 13682,
+      "unit_matched": 62,
+      "answer_matched_with_unit": 18,
+      "latency_policy": "measured pipeline time plus original generation latency when initial candidate reused; model cold-load not excluded",
+      "by_gold_result": {
+        "empty": {
+          "total": 3,
+          "matched": 1,
+          "ex": 0.3333333333333333
+        },
+        "nonempty": {
+          "total": 77,
+          "matched": 18,
+          "ex": 0.23376623376623376
+        }
+      }
+    },
+    "Full": {
+      "total": 80,
+      "initial_scored": 52,
+      "initial_matched": 16,
+      "initial_ex": 0.2,
+      "matched": 16,
+      "ex": 0.2,
+      "query_errors": 20,
+      "needs_clarification": 2,
+      "repairs_mean": 0.8875,
+      "rescued": 0,
+      "corrupted": 0,
+      "latency_mean_seconds": 9.270500597499723,
+      "latency_p95_seconds": 21.81622250000146,
+      "errors": {
+        "parse_error": 11,
+        "counter_required": 1,
+        "unknown_label_value": 4,
+        "unknown_label": 3,
+        "unknown_metric": 1
+      },
+      "by_level": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 3,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 2,
+          "needs_clarification": 1,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 8,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 3,
+          "matched": 3,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.1875,
+          "ex": 0.1875
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 3,
+          "needs_clarification": 1,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "initial_parse_errors": 12,
+      "initial_parse_error_rate": 0.15,
+      "initial_syntax_unassessed": 16,
+      "final_parse_errors": 11,
+      "final_parse_error_rate": 0.1375,
+      "final_syntax_unassessed": 11,
+      "logical_model_calls": 151,
+      "physical_model_calls": 71,
+      "prompt_tokens": 538434,
+      "completion_tokens": 10951,
+      "unit_matched": 61,
+      "answer_matched_with_unit": 15,
+      "latency_policy": "measured pipeline time plus original generation latency when initial candidate reused; model cold-load not excluded",
+      "by_gold_result": {
+        "empty": {
+          "total": 3,
+          "matched": 2,
+          "ex": 0.6666666666666666
+        },
+        "nonempty": {
+          "total": 77,
+          "matched": 14,
+          "ex": 0.18181818181818182
+        }
+      }
+    }
+  },
+  "capture_id": "datasetfnl",
+  "eval_time": 1796617999.0658598,
+  "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+  "input_sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+  "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+  "capture_manifest_sha256": "9448c7779144beff9ac967eb8bb65a3d4862ca120d9e4ed917d2e5925cad23c3",
+  "eval_time_policy": "common_fixed_manifest_time",
+  "capture_status": "complete",
+  "one_hour_history_available": true,
+  "examples_review_statuses": [
+    "technically_reviewed_gold"
+  ],
+  "config_sha256": "0ceb952f4a3e2c101ce8ab345c31443df2671b5996639ce7a115ba677c208030",
+  "provenance": {
+    "input_sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "capture_manifest_sha256": "9448c7779144beff9ac967eb8bb65a3d4862ca120d9e4ed917d2e5925cad23c3",
+    "eval_time": 1796617999.0658598,
+    "modes": [
+      "B1",
+      "B2",
+      "B3",
+      "B4a",
+      "B4b",
+      "Full"
+    ],
+    "model": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_k_m",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "json_schema"
+    },
+    "examples_sha256": "173aca287df310bdb84b473efe795fd05b17d831a4ad1c6920c532669f314bb6",
+    "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+    "code_sha256": "d13f8cb605054550d3176d7ae24d875fa86b1675eee1b9e2f958e448934d8452",
+    "epsilon_abs_default": 1e-09,
+    "max_repairs": 3,
+    "official": false,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "policy": "fixed-time; shared-B3-Full-initial; leave-one-question-out; checkpoint-v2"
+  },
+  "preflight": {
+    "verified_files": 41,
+    "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+    "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+    "capture_id": "datasetfnl",
+    "eval_time": 1796617999.0658598,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "scraping_disabled": true,
+    "verified_interface_series": 90,
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "samples_last_hour_minimum": {
+      "ifHCInOctets": 720.0,
+      "ifHCOutOctets": 720.0,
+      "ifInErrors": 720.0,
+      "ifOutErrors": 720.0,
+      "ifInDiscards": 720.0,
+      "ifOutDiscards": 720.0,
+      "ifOperStatus": 720.0,
+      "ifAdminStatus": 720.0,
+      "ifHighSpeed": 720.0,
+      "hrProcessorLoad": 720.0,
+      "hrStorageSize": 720.0,
+      "hrStorageUsed": 720.0
+    }
+  },
+  "epsilon_abs_default": 1e-09,
+  "max_repairs": 3,
+  "created_at_utc": "2026-12-07T07:36:34.401457+00:00",
+  "reviewed_test_set": false,
+  "dataset_size_note": "Development/unreviewed run; not the locked, reviewed 80-question proposal test set.",
+  "gold_query_errors": 0
+}

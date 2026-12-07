@@ -1,0 +1,16 @@
+{
+    "platform":  "Windows-11-10.0.26300-SP0",
+    "python":  "3.14.5",
+    "prometheus_version":  "3.5.0",
+    "prometheus_binary_sha256":  "972d8b0085b18226c8438cd6c577dabc3311b6196114a561723d8148e92436a1",
+    "prometheus_archive_sha256":  "b3c2607d1e80a277735fd3cde86432eb1b6843897cb82fb04fbf4c7ffb1d1c36",
+    "download_source":  "https://github.com/prometheus/prometheus/releases/download/v3.5.0/prometheus-3.5.0.windows-amd64.zip",
+    "checksum_verification":  "matched official sha256sums.txt before extraction",
+    "replay_policy":  "native Prometheus on a copy at runtime/replay/native_datasetfnl; original capture unchanged",
+    "gpu":  "NVIDIA GeForce RTX 3050 Laptop GPU, 4 GiB",
+    "ram_bytes":  16891633664,
+    "ram_note":  "Measured via Win32_ComputerSystem.TotalPhysicalMemory",
+    "ollama_server":  "0.40.16",
+    "model":  "qwen2.5:3b-instruct-q4_k_m",
+    "cpu":  "12th Gen Intel(R) Core(TM) i5-12500H"
+}

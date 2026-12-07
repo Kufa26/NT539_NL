@@ -27,6 +27,8 @@ def generate(question, registry):
         return Generation(needs_clarification=True, message="B2 chỉ hỗ trợ một router R1–R4 hoặc toàn lab.")
     if any(word in q for word in ("crc", "rtt", "do tre", "jitter")):
         return Generation(needs_clarification=True, message="Schema IF-MIB không có metric chuyên biệt cho CRC, RTT hoặc độ trễ đầu-cuối.")
+    if any(word in q for word in ("cpu", "processor", "bo nho", "memory", "storage", "swap", "luu tru")):
+        return Generation(needs_clarification=True, message="B2 chưa có template tài nguyên; hãy dùng cấu hình có model.")
     if any(word in q for word in ("muc su dung", "utilization", "tong toc do", "tong loi", "tung router", "moi router", "cao nhat", "top ", "lon hon toc do")):
         return Generation(needs_clarification=True, message="B2 chưa hỗ trợ tổng hợp, xếp hạng hoặc kết hợp metric; hãy dùng cấu hình có model.")
     device = re.search(r"\b(r[1-4])\b", q)
@@ -97,6 +99,8 @@ def generate(question, registry):
                 metric = "ifInDiscards" if any(w in q for w in ("dau vao", "nhan")) else "ifOutDiscards"
                 unit = "packets"
                 expr = 'increase(%s{%s}[%s])' % (metric, matcher, prom_window)
+            if unit in {"errors", "packets"} and "interface nao" in q and "tang" in q:
+                expr += " > 0"
             if not matcher:
                 return Generation(needs_clarification=True, message="Hãy nêu router/interface để giới hạn truy vấn counter.")
             return Generation(expr, unit, [metric], seconds, message="B2 template")

@@ -1,13 +1,25 @@
 # Câu hỏi và gold query
 
-`development.jsonl` là bản chuyển đổi từ 20 câu khởi đầu trong catalog. Mỗi dòng đã có format mà evaluator đọc được, nhưng `review_status=development_candidates_not_reviewed_gold`, `eval_time=null`, `schema_version=null` và `scenario=to_be_confirmed` có chủ ý. Không dùng file này để báo cáo kết quả chính thức.
+`development.jsonl` có 20 câu, `test.jsonl` có 80 câu: mỗi mức L1–L5 lần lượt 4 và 16 câu. Cả 100 gold đã chạy hai lần trên Prometheus 3.5.0 với snapshot `datasetfnl`, tại `eval_time=1796617999.0658598`; kết quả từng câu giống nhau giữa hai lần. Tham chiếu schema: [../SCHEMA.md](../SCHEMA.md).
 
-Sau capture Linux, hai người cần chạy từng gold query tại `manifest.eval_time`, sửa query/đơn vị/ngữ nghĩa khi cần, ghi scenario thực tế và đổi `review_status` thành trạng thái đã đối chiếu. Chỉ khi 20 câu development ổn định mới khóa `test.jsonl` gồm 80 câu độc lập. Không tạo test bằng cách sao chép tên router; cần tách cách diễn đạt và loại ngữ nghĩa để đo khả năng khái quát.
+`review_status=technically_reviewed_gold` nghĩa là đã kiểm tra kỹ thuật, không thay cho hai thành viên độc lập đối chiếu ngữ nghĩa. `human_reviewers=[]` đang để trống có chủ ý. Kết quả model hiện chỉ là thử nghiệm tạm thời. Mỗi người cần đọc câu hỏi, tự viết query, so câu trả lời/nhãn/đơn vị với gold, rồi ghi kết quả trong [REVIEW.md](REVIEW.md). Không ký thay người khác.
+
+`lock.json` ghi hash bộ câu hỏi trước vòng phát triển model. Chỉ development được dùng làm few-shot; pipeline loại câu đang đo khỏi ví dụ. Test gồm thêm regex, tài nguyên, hàm theo thời gian, đếm/ranking và phối hợp metric; các primitive PromQL cơ bản vẫn có thể trùng giữa hai split, nên đây không phải thí nghiệm với toàn bộ template tách biệt. Không điều chỉnh prompt theo kết quả test trong cùng một phiên bản.
+
+Dung sai tuyệt đối: trạng thái/đếm/lỗi/gói/Mbps danh định = 0; byte = 1; bit/s = 1; byte/s = 0.125; percent = 0.001 điểm phần trăm; ratio = 0.00001. Comparator còn áp dụng dung sai tương đối 1% theo proposal. Đơn vị `unknown` ở một số câu storage nghĩa là allocation unit chưa quy đổi, không phải byte.
 
 Một dòng tối thiểu cho evaluator:
 
 ```json
-{"id":"L1_01","level":"L1","split":"development","question":"...","gold_query":"...","expected_unit":"enum","expected_behavior":"current_value","scenario":"normal","eval_time":1790000000,"schema_version":"capture-schema","review_status":"reviewed_gold","epsilon_abs":0}
+{"id":"L1_01","level":"L1","split":"development","question":"...","gold_query":"...","expected_unit":"enum","expected_behavior":"current_value","scenario":"fixed_eval_final_backup","eval_time":1796617999.0658598,"schema_version":"capture-snmp-1.0","review_status":"technically_reviewed_gold","human_reviewers":[],"epsilon_abs":0}
 ```
 
 `epsilon_abs` là dung sai tuyệt đối theo đơn vị, phải chốt trước lần chạy đánh giá. Gold query vẫn được thực thi trên Prometheus với thời điểm cố định của capture; việc ghi query vào JSONL không thay cho kiểm tra cú pháp và ý nghĩa.
+
+Kiểm tra lại mà không thu dữ liệu:
+
+```bash
+python3 tools/check_gold.py --capture-dir nl_lab/runtime/datasetfnl \
+  --input data/questions/development.jsonl data/questions/test.jsonl \
+  --output-dir nl_lab/runtime/gold_check_01
+```

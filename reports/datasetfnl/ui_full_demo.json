@@ -1,0 +1,96 @@
+{
+  "kind": "single_HTTP_Full_development_demo_not_benchmark",
+  "http_status": 200,
+  "request": {
+    "question": "Trạng thái vận hành của eth1 trên R3 là gì?",
+    "mode": "Full"
+  },
+  "response": {
+    "question": "Trạng thái vận hành của eth1 trên R3 là gì?",
+    "eval_time": 1796617999.0658598,
+    "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+    "mode": "Full",
+    "status": "success",
+    "answer": {
+      "message": "• device=R3, ifIndex=3, ifName=eth1, instance=10.10.2.1:161, job=nl_lab: up mã trạng thái",
+      "eval_time": "2026-12-07T04:33:19.065860+00:00",
+      "warnings": []
+    },
+    "query": "ifOperStatus{job=\"nl_lab\", device=\"R3\", ifName=\"eth1\"}",
+    "unit": "enum",
+    "metrics": [
+      "ifOperStatus"
+    ],
+    "window_seconds": 0,
+    "selected_metrics": [
+      "ifOperStatus"
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "messages_sha256": "b83c33c47cda0e82a555067a9a17105ca31355e458002c67af8e230339cefc6e",
+        "model_call_attempted": true,
+        "model_response": {
+          "content": "{\"query\": \"ifOperStatus{job=\\\"nl_lab\\\", device=\\\"R3\\\", ifName=\\\"eth1\\\"}\", \"unit\": \"enum\", \"metrics\": [\"ifOperStatus\"], \"window_seconds\": 0, \"needs_clarification\": false, \"message\": \"\"}",
+          "model": "qwen2.5:3b-instruct-q4_k_m",
+          "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "prompt_tokens": 2007,
+          "completion_tokens": 60,
+          "latency_seconds": 3.5611054000000877,
+          "options": {
+            "temperature": 0,
+            "seed": 7,
+            "num_predict": 1024,
+            "num_ctx": 16384
+          }
+        },
+        "example_ids": [
+          "L4_04",
+          "L2_02"
+        ],
+        "reused_initial": false,
+        "latency_seconds": 3.5611054000000877,
+        "prompt_tokens": 2007,
+        "completion_tokens": 60,
+        "generation": {
+          "query": "ifOperStatus{job=\"nl_lab\", device=\"R3\", ifName=\"eth1\"}",
+          "unit": "enum",
+          "metrics": [
+            "ifOperStatus"
+          ],
+          "window_seconds": 0,
+          "needs_clarification": false,
+          "message": ""
+        },
+        "schema_validation": "passed",
+        "status": "executed",
+        "result_type": "vector",
+        "result_count": 1,
+        "warnings": []
+      }
+    ],
+    "repairs": 0,
+    "error": null,
+    "model": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_k_m",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "json_schema"
+    },
+    "schema_version": "capture-snmp-1.0",
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "prompt_sha256": "64b228d9da6751ea11c9eac967fee20eebed3cc522893dd75464734fd0b73d2d",
+    "latency_seconds": 3.6040258000030008,
+    "schema_status": "capture_verified"
+  },
+  "execution_matched_development_reference": true,
+  "unit_matched": true,
+  "benchmark_inclusion": false
+}
