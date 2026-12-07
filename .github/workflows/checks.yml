@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  tests:
-    runs-on: ubuntu-latest
+  windows-application:
+    runs-on: windows-latest
     strategy:
       matrix:
         python: ['3.10', '3.12', '3.14']
@@ -23,15 +23,56 @@ jobs:
       - name: Python suites without Docker, model or capture
         run: |
           python -B -m unittest discover -s nl_lab/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -m unittest discover -s nl2promql/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -m unittest discover -s evaluation/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s tools/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Test-Path nl2promql_v2/tests) { python -B -m unittest discover -s nl2promql_v2/tests -v }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Test-Path nl2promql_v3/tests) { python -B -m unittest discover -s nl2promql_v3/tests -v }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Test-Path nl2promql_v4/tests) { python -B -m unittest discover -s nl2promql_v4/tests -v }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Question contracts
         run: |
           python tools/validate_questions.py data/questions/development.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/validate_questions.py data/questions/test.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/check_question_set.py
-      - name: Linux shell syntax
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Frozen experiment code
         run: |
-          for script in tools/run_pipeline.sh nl_lab/run_lab.sh nl_lab/collect_dataset.sh nl_lab/router/entrypoint.sh nl_lab/host/entrypoint.sh; do
+          python -B tools/lock_experiment.py check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "from tools.evaluate_v2 import check_freeze; check_freeze('data/experiment.v2.lock.json')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "from tools.evaluate_v3 import check_freeze; check_freeze('data/experiment.v3.lock.json')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "from tools.evaluate_v4 import check_freeze; check_freeze('data/experiment.v4.lock.json')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Windows launcher syntax
+        shell: pwsh
+        run: |
+          $LabTokens = $null
+          $LabErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'tools/run_windows.ps1'), [ref]$LabTokens, [ref]$LabErrors) | Out-Null
+          if ($LabErrors.Count) { throw ($LabErrors | Out-String) }
+  linux-collection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dataset collection tests
+        run: python -B -m unittest discover -s nl_lab/tests -v
+      - name: Collection shell syntax
+        shell: bash
+        run: |
+          for script in nl_lab/run_lab.sh nl_lab/collect_dataset.sh nl_lab/router/entrypoint.sh nl_lab/host/entrypoint.sh; do
             bash -n "$script"
           done

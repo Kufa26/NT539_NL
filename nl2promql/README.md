@@ -1,5 +1,10 @@
 # NL → PromQL pipeline
 
+This is the **frozen v1 experiment package**, retained with its measured results.
+The current application is `nl2promql_v4`; use the [Windows runbook](../docs/NEXT_STAGE.md)
+and [progress](../progress.md). Commands below are Windows PowerShell commands
+for inspecting/reproducing v1, and require the capture replay on port 9091.
+
 This package converts a Vietnamese monitoring question into a structured PromQL candidate, validates it against a schema, executes it at one fixed time and renders an evidence-bound Vietnamese answer. The pipeline supports:
 
 - `B1`: model without schema;
@@ -15,16 +20,16 @@ The repair budget is at most three corrections after the first candidate. A sche
 
 Use the catalog only to develop the pipeline:
 
-```bash
-python3 -m nl2promql schema
-python3 -m nl2promql ask --mode B2 --no-execute \
+```powershell
+python -B -X utf8 -m nl2promql schema
+python -B -X utf8 -m nl2promql ask --mode B2 --no-execute `
   --question 'Tốc độ gửi trung bình 5 phút qua của eth2 trên R1 là bao nhiêu bit mỗi giây?'
 ```
 
 To prepare a candidate offline, add `--no-execute`. The output is `generated_unexecuted` and contains no fabricated metric value:
 
-```bash
-python3 -m nl2promql ask --mode B2 --no-execute \
+```powershell
+python -B -X utf8 -m nl2promql ask --mode B2 --no-execute `
   --question 'Trạng thái vận hành của eth1 trên R3 là gì?'
 ```
 
@@ -34,26 +39,26 @@ The output is explicitly marked `catalog_unverified`. B2 prepares a query and re
 
 `nl_lab/labctl.py capture` writes `manifest.json`, native samples and a frozen `schema.json` obtained from Prometheus SNMP series/metadata. The application checks that the capture is complete, passed collection checks, contains observed series and that the schema hash matches the manifest:
 
-```bash
-python3 -m nl2promql schema \
-  --capture-dir nl_lab/runtime/<capture_id>
-python3 nl_lab/labctl.py replay --capture-dir nl_lab/runtime/<capture_id>
-python3 -m nl2promql ask --mode B2 \
-  --capture-dir nl_lab/runtime/<capture_id> \
-  --prometheus-url http://127.0.0.1:9091 \
+```powershell
+python -B -X utf8 -m nl2promql schema `
+  --capture-dir nl_lab/runtime/datasetfnl
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start -CaptureDir nl_lab/runtime/datasetfnl
+python -B -X utf8 -m nl2promql ask --mode B2 `
+  --capture-dir nl_lab/runtime/datasetfnl `
+  --prometheus-url http://127.0.0.1:9091 `
   --question 'Những interface nào trong lab không ở trạng thái up?'
 ```
 
-The lab scrapes on port 9090; snapshot replay serves on port 9091 with scraping disabled. The application defaults to 9091. Every query uses the capture's fixed evaluation time unless another time within the capture is deliberately supplied. A one-hour query at an earlier time still needs a full preceding hour of samples.
+The collection lab scrapes on port 9090; Windows native snapshot replay serves on port 9091 with scraping disabled. The application defaults to 9091. Every query uses the capture's fixed evaluation time unless another time within the capture is deliberately supplied. A one-hour query at an earlier time still needs a full preceding hour of samples.
 
 ## Local model
 
 The only model adapter currently included is Ollama. Install and start Ollama separately, install a model yourself, then set `NL_MODEL` or pass `--model`:
 
-```bash
-export NL_MODEL='qwen2.5:3b-instruct-q4_k_m'
-python3 -m nl2promql ask --mode Full \
-  --capture-dir nl_lab/runtime/<capture_id> \
+```powershell
+$env:NL_MODEL = 'qwen2.5:3b-instruct-q4_k_m'
+python -B -X utf8 -m nl2promql ask --mode Full `
+  --capture-dir nl_lab/runtime/datasetfnl `
   --question 'Tải trung bình một phút của từng processor do agent R1 báo cáo là bao nhiêu phần trăm?'
 ```
 
@@ -67,12 +72,12 @@ Examples come exclusively from the technically reviewed `data/questions/developm
 
 The evaluator needs JSONL rows with `id`, `level`, `question` and `gold_query`; optional `epsilon_abs` is the absolute tolerance for that unit. Gold queries must be reviewed and executable on the frozen capture. Use the benchmark only after the 20 development questions have been reviewed and the 80 test questions have been locked:
 
-```bash
-python3 -m nl2promql evaluate \
-  --capture-dir nl_lab/runtime/<capture_id> \
-  --input data/questions/test.jsonl \
-  --output-dir nl_lab/runtime/evaluation/main_01 \
-  --modes B1 B2 B3 B4a B4b Full \
+```powershell
+python -B -X utf8 -m nl2promql evaluate `
+  --capture-dir nl_lab/runtime/datasetfnl `
+  --input data/questions/test.jsonl `
+  --output-dir nl_lab/runtime/evaluation/main_01 `
+  --modes B1 B2 B3 B4a B4b Full `
   --model your-installed-model
 ```
 

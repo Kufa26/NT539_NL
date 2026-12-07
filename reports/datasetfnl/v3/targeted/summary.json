@@ -1,0 +1,35 @@
+{
+  "total": 30,
+  "answerable": {
+    "count": 26,
+    "exact_match": 26,
+    "exact_match_and_unit": 26
+  },
+  "nonempty_nonzero": {
+    "count": 19,
+    "exact_match": 19,
+    "exact_match_and_unit": 19
+  },
+  "semantic_slots_assessed": 26,
+  "semantic_slots_correct": 26,
+  "clarification_count": 4,
+  "correct_clarifications": 4,
+  "correct_decisions": 30,
+  "status_counts": {
+    "success": 26,
+    "needs_clarification": 4
+  },
+  "model_calls": 0,
+  "median_latency_seconds": 0.0036966499992558965,
+  "by_level": {
+    "operators": {
+      "count": 26,
+      "exact_match": 26,
+      "exact_match_and_unit": 26
+    }
+  },
+  "errors": [],
+  "official": false,
+  "evaluation_kind": "development",
+  "code_sha256": "9658c51419915a28d6d939d4a30370efb07840cbb034f76b56723865c7c130c3"
+}

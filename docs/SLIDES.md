@@ -10,7 +10,7 @@ Tiếng Việt → PromQL → Prometheus → câu trả lời có bằng chứng
 
 Nhóm 7 · NT539 · capture `datasetfnl`
 
-Bản nội dung slide kỹ thuật; kết quả tạm thời, gold còn chờ hai người đối chiếu.
+Bản nội dung slide kỹ thuật **v1 đã khóa**; kết quả tạm thời, gold còn chờ hai người đối chiếu. Tiến trình v3: `progress.md`.
 
 ---
 
@@ -90,7 +90,7 @@ B3/Full chia sẻ ứng viên đầu. Các nhánh LLM dùng cùng model/digest/o
 - Câu lỗi hoặc chưa hỗ trợ vẫn nằm trong mẫu số.
 - Báo cáo initial/final EX, L1–L5, empty, unit, parse, repair, latency/token.
 - Khóa code/prompt/model/câu hỏi; mỗi record có hash và hỗ trợ resume.
-- Có thể chấm lại query đã lưu trên Linux với **0 lần gọi LLM**.
+- Có thể chấm lại query đã lưu trên Windows với **0 lần gọi LLM**.
 
 ---
 
@@ -115,8 +115,8 @@ Bảng số liệu đầy đủ: `reports/datasetfnl/test/REPORT.md`.
 
 # 10. Demo và bước tiếp
 
-- Demo B2/Full: `http://127.0.0.1:8765` với query/time/answer/history.
-- Kịch bản: trạng thái cổng → increase traffic → empty → model → báo cáo.
+- UI v3 hiện tại chạy trên Windows: `http://127.0.0.1:8765`; số đo v1 trong slide giữ nguyên.
+- Kịch bản và cách chạy hiện tại: `docs/DEMO.md`, `tools/run_windows.ps1 start`.
 - Hoàn tất hai lượt đối chiếu gold độc lập.
 - Thí nghiệm model/kiểm tra ngữ nghĩa phiên bản mới phải có khóa mới; giữ kết quả cũ.
 - Không cần thu lại capture để giải quyết lỗi sinh PromQL đang quan sát.

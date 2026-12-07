@@ -1,140 +1,127 @@
-# Chạy pipeline với dataset đã có
+# Chạy ứng dụng trên Windows với dataset đã có
 
-Không cần chạy lại collector hoặc tạo traffic. Giữ nguyên `nl_lab/runtime/datasetfnl/`.
-Clone Git không mang theo runtime; chép capture local sang đúng vị trí khi đổi máy.
+Toàn bộ replay, nhận diện ngôn ngữ, model, UI và đánh giá chạy trên Windows. Dataset đã được thu xong; không chạy lại lab để bắt đầu ứng dụng. Dùng PowerShell tại `E:\2026-2027\AI_NatureLanguage`, Python 3.10 trở lên và trình duyệt.
 
-Từ thư mục gốc dự án trên Linux, kiểm tra gold và B2:
+## Khởi động nhanh
 
-```bash
-bash tools/run_pipeline.sh prepare
+```powershell
+Set-Location E:\2026-2027\AI_NatureLanguage
+python --version
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 prepare
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 stop
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start
 ```
 
-Lệnh khởi động replay trên 9091, kiểm tra hash toàn bộ capture, đối chiếu 90 series,
-kiểm tra scraping tắt, thực thi 100 gold hai lần, rồi đánh giá B2 trên development.
-Không có pha nào thu metric mới. Nếu đã có replay hoặc đang dùng API từ máy khác:
+`prepare` kiểm tra capture `nl_lab/runtime/datasetfnl/` và chuẩn bị Prometheus 3.5.0 native Windows, kiểm SHA-256 bản tải chính thức nếu cần tải mới. `start` dùng bản sao snapshot, kiểm scraping tắt và dữ liệu tham chiếu, rồi phục vụ UI phiên bản hiện tại tại **http://127.0.0.1:8765/**; replay ở **http://127.0.0.1:9091**. Capture gốc không bị dùng làm thư mục ghi TSDB.
 
-```bash
-START_REPLAY=0 PROMETHEUS_URL=http://127.0.0.1:9091 \
-  bash tools/run_pipeline.sh prepare
+Mặc định dùng nhánh `semantic`, không khởi động Ollama và không cần model. Launcher không tự tải model. Nếu muốn cho phép `hybrid`, dùng model `qwen2.5:3b-instruct-q4_k_m` đã có trong Ollama:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 stop
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start -WithModel
 ```
 
-Model thực nghiệm local: `qwen2.5:3b-instruct-q4_k_m`, Q4_K_M, seed 7,
-temperature 0, context 16384, output tối đa 1024 token. Cần Ollama đang phục vụ API;
-model phải có sẵn (`ollama list`). Script không cài hoặc tải model tự động.
-Nếu máy Linux chưa có Ollama, cài theo [hướng dẫn chính thức](https://ollama.com/download/linux).
-Sau khi API Ollama hoạt động, có thể tải đúng model tham chiếu bằng:
+Khi đổi `-WithModel`/mặc định hoặc các cổng/capture của UI đã chạy, gọi `stop`
+trước `start`; launcher kiểm cấu hình và từ chối dùng lại process có cấu hình khác.
+Phiên bàn giao đang bật model tùy chọn, nhưng mode mặc định của UI vẫn semantic.
 
-```bash
-ollama pull qwen2.5:3b-instruct-q4_k_m
+Mọi binary/cache/temp/log do launcher tạo nằm trên ổ E dưới `nl_lab/runtime/`. Không cần Docker, WSL hoặc máy thu metric để hỏi capture đã có. Nếu cổng đang do ứng dụng khác giữ, xem `status`; launcher không tự dừng process không thuộc quyền quản lý của nó.
+
+## Quản lý dịch vụ và cấu hình
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 status
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 check
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 stop
+```
+
+`stop` chỉ dừng các process do launcher quản lý; dịch vụ có sẵn được dùng lại sẽ không tự bị dừng. Có thể đổi capture, cổng hoặc executable Ollama:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start -CaptureDir nl_lab/runtime/datasetfnl -Port 8765 -ReplayPort 9091 -WithModel -Model qwen2.5:3b-instruct-q4_k_m -OllamaExe E:\Tool\Ollama\ollama.exe
+```
+
+Các action tương đương nếu muốn gọi Python trực tiếp:
+
+```powershell
+python -B -X utf8 tools/windows_lab.py prepare
+python -B -X utf8 tools/windows_lab.py start
+python -B -X utf8 tools/windows_lab.py status
+```
+
+## Ollama và dung lượng ổ E
+
+Nếu model hiện có trên ổ E, giữ nguyên kho đó. Kiểm tra trước khi tải:
+
+```powershell
+Get-Command ollama -ErrorAction SilentlyContinue
+Get-Item Env:OLLAMA_MODELS -ErrorAction SilentlyContinue
 ollama list
 ```
 
-Model 3B này là cấu hình đã đo trên máy có GPU 4 GiB, chưa đạt mục tiêu EX. Nếu chỉ
-kiểm tra lại kết quả bàn giao, dùng lệnh `rescore_benchmark.py` bên dưới; không cần
-cài Ollama hoặc chạy inference lại.
-Trước vòng dài, script thực hiện một lần sinh JSON thật để phát hiện model không chạy
-được và nạp model; lần này được lưu riêng, không tính vào kết quả benchmark.
+Chỉ khi chưa có model, đặt kho trên E **trước khi khởi động server Ollama**. Biến môi trường ở shell mới không thay đổi server đã chạy; đóng server cũ rồi chạy lại từ shell có cấu hình:
 
-```bash
-export NL_MODEL=qwen2.5:3b-instruct-q4_k_m
-bash tools/run_pipeline.sh development
+```powershell
+$env:OLLAMA_MODELS = 'E:\2026-2027\AI_NatureLanguage\nl_lab\runtime\models'
+$env:TEMP = 'E:\2026-2027\AI_NatureLanguage\nl_lab\runtime\temp'
+$env:TMP = $env:TEMP
+New-Item -ItemType Directory -Force -Path $env:OLLAMA_MODELS, $env:TEMP | Out-Null
+ollama serve
 ```
 
-Sau khi chốt development, chạy 80 test × 6 cấu hình:
+Sau đó dùng PowerShell khác với cùng `OLLAMA_MODELS` để `ollama pull qwen2.5:3b-instruct-q4_k_m` nếu thực sự cần. Không tải thêm model lớn để chạy nhánh luật. Phiên bản v1 đã đo dùng Ollama 0.40.16; server version là một phần khóa thí nghiệm, không được resume kết quả cũ bằng môi trường khác rồi coi là cùng lượt.
 
-Khóa cấu hình từ lần development hoàn chỉnh (thay đường dẫn bằng output thực tế):
+## Thử câu hỏi và hiểu kết quả
 
-```bash
-python3 tools/lock_experiment.py create \
-  --development-run nl_lab/runtime/experiments/<development_run>/run \
-  --output data/experiment.v2.lock.json
+Nhập câu hỏi có phạm vi rõ, ví dụ:
+
+- `Trạng thái vận hành của eth1 trên R3 là gì?`
+- `Tốc độ gửi của eth1 trên R4 trong 5 phút qua, tính Mbps?`
+- `Những interface nào trong lab không ở trạng thái up?`
+
+UI hiển thị ý định được nhận diện, PromQL, đơn vị và kết quả từ snapshot. Thời điểm mặc định là **07/12/2026 11:33:19 +07**, không phải trạng thái mạng hiện tại. `success` nghĩa là query thực thi được; chỉ so với ý định/gold mới biết đúng ngữ nghĩa. Empty là kết quả hợp lệ, không được bỏ điều kiện để ép có dữ liệu. Những khái niệm chưa đo như độ trễ hoặc CRC phải được báo giới hạn, không đổi sang metric khác.
+
+Thử CLI không gọi model:
+
+```powershell
+python -B -X utf8 -m nl2promql_v4 ask --capture-dir nl_lab/runtime/datasetfnl --mode semantic --question 'Trạng thái vận hành của eth1 trên R3 là gì?'
 ```
 
-Bản khóa của lần chạy kèm dự án được tạo khi đủ kết quả development. Nếu code,
-prompt hoặc câu hỏi đổi, công cụ yêu cầu chạy development và tạo bản khóa phiên bản mới.
-Công cụ không ghi đè `data/experiment.lock.json` đã bàn giao. Model digest, options
-và **phiên bản server Ollama** cũng thuộc khóa; nếu máy Linux dùng server khác
-0.40.16 thì không resume vào lượt cũ. Chạy development và tạo bản khóa phiên bản
-mới như ví dụ trên, rồi chỉ rõ khóa đó khi benchmark:
+Thêm `--no-execute` chỉ sinh query, không tạo số liệu. Chế độ `hybrid` chỉ dùng model để phân loại family metric và trích đoạn bằng chứng khi chưa nhận diện được cách diễn đạt. Model không sinh PromQL, selector hoặc đơn vị. Parser xác định các slot thực thi từ câu gốc, compiler tạo query và validator kiểm schema. Thiếu chiều/cửa sổ, metric ngoài schema hoặc câu mơ hồ không được model tự đoán. Phạm vi hỗ trợ và ví dụ: [nl2promql_v4/README.md](../nl2promql_v4/README.md).
 
-```bash
-NL_MODEL=qwen2.5:3b-instruct-q4_k_m EXPERIMENT_LOCK=data/experiment.v2.lock.json \
-  OUT_DIR=nl_lab/runtime/experiments/test_01 \
-  bash tools/run_pipeline.sh benchmark
+## Kiểm tra lại thí nghiệm v1, không gọi model
+
+Sau khi replay đã chạy:
+
+```powershell
+python -B -X utf8 tools/check_question_set.py
+python -B -X utf8 tools/rescore_benchmark.py reports/datasetfnl/test --capture-dir nl_lab/runtime/datasetfnl --output nl_lab/runtime/rescore_test.json
 ```
 
-Nếu dừng giữa chừng, dùng đúng output cũ:
+Lệnh rescore kiểm checksum bundle/capture/time và thực thi lại gold/prediction đã lưu, không gọi LLM và không thay điểm đã công bố. Không ghi đè bundle cũ. Mã v1 và khóa cũ được giữ nguyên để truy nguyên; v2 trung gian cùng kết quả 26/80 regression cũng được giữ riêng. Cải tiến hiện tại nằm trong `nl2promql_v4/` và phát triển sau khi đã phân tích regression.
 
-```bash
-NL_MODEL=qwen2.5:3b-instruct-q4_k_m EXPERIMENT_LOCK=data/experiment.v2.lock.json \
-  OUT_DIR=nl_lab/runtime/experiments/test_01 \
-  RESUME=1 bash tools/run_pipeline.sh benchmark
-```
+## Đánh giá cải tiến và bàn giao
 
-Resume từ chối nếu code/prompt/data/model/options thay đổi; không ghi đè câu đã xong.
-Mỗi mode có JSONL, kết quả cuối trong `summary.json`, `run_manifest.json`, `REPORT.md`.
-Script tính lại điểm và kiểm tra provenance bằng `audit_benchmark.py` trước khi tạo báo cáo.
-Theo dõi tiến độ bằng `wc -l <output>/run/*.jsonl`. Có thể mất nhiều phút tùy phần cứng.
+Theo dõi [progress.md](../progress.md) cho kế hoạch v4, lệnh đánh giá và kết quả thực đo. Bộ test 80 câu v1 và challenge sau khóa v3 đã được xem nên chỉ được dùng làm regression ở v4. Cần câu hỏi paraphrase/đối kháng, kiểm tra cấu trúc ý định và đơn vị cùng EX; EX trùng trên một snapshot có nhiều số 0/empty không đủ chứng minh hiểu đúng. Muốn kết luận chất lượng độc lập, hai thành viên phải duyệt gold và tạo một held-out mới trước khi mở kết quả.
 
-`OFFICIAL=1` yêu cầu bộ test 80 câu đã được hai người đối chiếu; hiện trạng thái đó
-chưa hoàn tất. Các lần chạy trước đối chiếu được ghi là tạm thời.
+V3 đã chạy đủ năm bộ: 178/178 câu trả lời đúng EX và đơn vị, 28/28 guard làm rõ,
+78/78 tập slot và 139/139 câu khác rỗng/khác toàn 0 đúng. Regression là 80/80 sau
+khi thích nghi với bộ đã lộ; không gọi đây là blind test hoặc cải thiện LLM.
+Bằng chứng cuối: [báo cáo v3](../reports/datasetfnl/v3/REPORT.md),
+[verification](../reports/datasetfnl/v3/verification.json). Có 217 kiểm thử offline
+và 66 kiểm tra HTTP thật đạt; không cần thu dataset hay tải model mới.
 
-Giao diện demo:
+Sau khi khóa, v3 chỉ đạt 9/20 EX + đơn vị trên challenge mới do agent khác soạn,
+cùng 4/4 guard đúng. V4 đã sửa các quy tắc ngôn ngữ tổng quát ở phiên bản riêng;
+giữ nguyên mọi lỗi v3. Không dùng điểm 80/80 thích nghi để khẳng định hiểu câu mới.
 
-```bash
-NL_MODEL=qwen2.5:3b-instruct-q4_k_m python3 -m nl2promql.web \
-  --capture-dir nl_lab/runtime/datasetfnl
-# http://127.0.0.1:8765/
-```
+V4 cuối có 198/198 câu đúng EX và đơn vị, 32/32 guard, 153/153 câu khác rỗng/khác
+toàn 0; sáu bộ đều đã dùng phát triển. Có 98/98 slot câu trả lời đúng; tính cả
+guard dừng sớm là 98/102 tập metadata. Regression 80/80 và challenge cũ 20/20 là
+điểm sau thích nghi. 294 test offline và 90 ca HTTP thật đạt. Xem
+[báo cáo v4](../reports/datasetfnl/v4/REPORT.md); ứng dụng hiện tại là v4.
+Cold start v4 trên bản sao mới ở E đã đạt, không model và không tải thêm;
+kiểm tra cuối nằm trong [verification v4](../reports/datasetfnl/v4/verification.json)
+và [cold start v4](../reports/datasetfnl/v4/windows_cold_start.json).
 
-Ứng dụng không dùng dữ liệu test làm few-shot. Trạng thái `success` chỉ xác nhận query
-được thực thi, không bảo đảm model đã hiểu đúng câu hỏi; EX/đơn vị được đánh giá riêng.
-
-Kiểm tra lại kết quả đã xuất sang Linux mà không chạy LLM:
-
-```bash
-python3 tools/rescore_benchmark.py reports/datasetfnl/test \
-  --capture-dir nl_lab/runtime/datasetfnl \
-  --output nl_lab/runtime/rescore_test.json
-```
-
-Lệnh đối chiếu checksum bundle, capture, thời điểm và thực thi lại gold/prediction đã
-có. Các câu bị pipeline từ chối vẫn giữ trạng thái đó, không bị loại khỏi mẫu số.
-
-Xuất bundle của một lượt mới đã hoàn tất và audit (thư mục đích phải chưa tồn tại):
-
-```bash
-python3 tools/export_benchmark.py nl_lab/runtime/experiments/test_01/run \
-  nl_lab/runtime/experiments/test_01/evidence
-# Tùy chọn, cần matplotlib: tạo biểu đồ và thêm checksum vào bundle.
-python3 tools/plot_benchmark.py nl_lab/runtime/experiments/test_01/evidence
-python3 tools/analyze_benchmark.py nl_lab/runtime/experiments/test_01/evidence \
-  --output nl_lab/runtime/experiments/test_01/error_signals.json
-```
-
-`error_signals.json` chỉ gợi ý những khác biệt cấu trúc để review; không tự gán
-nguyên nhân lỗi ngữ nghĩa hoặc thay điểm benchmark.
-
-Báo cáo kỹ thuật: [FINAL_REPORT.md](../reports/datasetfnl/FINAL_REPORT.md).
-Kịch bản trình diễn/quay video: [DEMO.md](DEMO.md).
-Nội dung slide Markdown tương thích Marp: [SLIDES.md](SLIDES.md).
-Marp là tùy chọn để xuất PDF/PPTX; ứng dụng và benchmark không phụ thuộc vào nó.
-Có thể xuất trực tiếp PowerPoint sau khi có biểu đồ test:
-
-```bash
-python3 -m pip install python-pptx
-python3 tools/export_slides.py --output nl_lab/runtime/SLIDES.pptx
-```
-
-Đây là dependency tùy chọn cho trình chiếu; pipeline NL không cần cài nó.
-
-Khi đổi sang Linux, chỉ cần chép nguyên `nl_lab/runtime/datasetfnl/` từ nơi lưu
-local; không cần mang binary Windows, replay copy, cache hoặc các lượt pilot.
-Giữ `datasetfnl.run/` tại nơi lưu ban đầu nếu muốn giữ đầy đủ log thu thập. Không
-đưa cả runtime vào Git và không chạy collector lại để khởi động NL pipeline.
-
-Đối chiếu gold: hai thành viên dùng hai phiếu ở
-`reports/datasetfnl/review_templates/`, tự viết query trước khi xem gold. Sau khi
-thống nhất, ghi review thật theo [quy trình](../data/questions/REVIEW.md). Nếu gold
-hoặc metadata câu hỏi thay đổi, khóa/checkpoint hiện tại sẽ không được resume với
-input mới; giữ các bằng chứng cũ và tạo phiên bản thí nghiệm mới.
+Capture không có trong Git. Khi đổi máy Windows, chép nguyên `nl_lab/runtime/datasetfnl/`; giữ `datasetfnl.run/` ở kho lưu ban đầu để giữ log nguồn. Không cần chép binary/cache/replay copy. Báo cáo v1 ở [FINAL_REPORT.md](../reports/datasetfnl/FINAL_REPORT.md), demo ở [DEMO.md](DEMO.md), slide ở [SLIDES.md](SLIDES.md).

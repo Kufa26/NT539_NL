@@ -18,8 +18,8 @@ Một dòng tối thiểu cho evaluator:
 
 Kiểm tra lại mà không thu dữ liệu:
 
-```bash
-python3 tools/check_gold.py --capture-dir nl_lab/runtime/datasetfnl \
-  --input data/questions/development.jsonl data/questions/test.jsonl \
+```powershell
+python -B -X utf8 tools/check_gold.py --capture-dir nl_lab/runtime/datasetfnl `
+  --input data/questions/development.jsonl data/questions/test.jsonl `
   --output-dir nl_lab/runtime/gold_check_01
 ```

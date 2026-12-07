@@ -1,5 +1,9 @@
 # Bộ chấm PromQL
 
+Bộ chấm này thuộc **thí nghiệm v1 đã khóa**, chạy trên Windows cùng Prometheus
+native. Ứng dụng mới dùng `nl2promql_v4`; kế hoạch và phép đo v2 ở
+[progress.md](../progress.md). Không dùng điểm cải tiến mới để ghi đè kết quả v1.
+
 Bộ chấm chạy gold query và query hệ thống tại cùng thời điểm Unix `eval_time` trên Prometheus replay của một capture. Nó hỗ trợ kết quả `vector`, `scalar` và `string`; so sánh vector không phụ thuộc thứ tự, bỏ `__name__` khi so nhãn, nhưng vẫn yêu cầu mọi nhãn khác khớp. Kết quả vector rỗng được chấm bình thường. Số được coi là khớp khi sai số không vượt quá `max(epsilon_abs, 1% * abs(gold))`; NaN chỉ khớp NaN và vô cực phải cùng dấu.
 
 Tạo file JSONL sau khi có câu hỏi gold và đầu ra generator. `epsilon_abs` phải được chốt theo đơn vị trước khi chạy đánh giá chính thức:
@@ -10,22 +14,22 @@ Tạo file JSONL sau khi có câu hỏi gold và đầu ra generator. `epsilon_a
 
 Mỗi dòng là một câu hỏi; `id`, `level`, `gold_query` và `predicted_query` là bắt buộc. `epsilon_abs` trên từng câu là dung sai tuyệt đối của đơn vị đó. CLI có giá trị dự phòng tiện cho development, nhưng không nên dùng một dung sai chung cho báo cáo chính thức nếu các đơn vị khác nhau.
 
-Khôi phục capture bằng `python3 nl_lab/labctl.py replay --capture-dir nl_lab/runtime/<capture_id>`, lấy `eval_time` từ `nl_lab/runtime/<capture_id>/manifest.json`, rồi chạy:
+Khôi phục capture bằng `powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start -CaptureDir nl_lab/runtime/datasetfnl`, lấy `eval_time` từ `nl_lab/runtime/datasetfnl/manifest.json`, rồi chạy:
 
-```bash
-python3 -B -m evaluation.run \
-  --input nl_lab/runtime/evaluation-cases.jsonl \
-  --output-dir nl_lab/runtime/evaluation/run_01 \
-  --prometheus-url http://127.0.0.1:9091 \
-  --eval-time 1790000000
+```powershell
+python -B -X utf8 -m evaluation.run `
+  --input nl_lab/runtime/evaluation-cases.jsonl `
+  --output-dir nl_lab/runtime/evaluation/run_01 `
+  --prometheus-url http://127.0.0.1:9091 `
+  --eval-time 1796617999.0658598
 ```
 
 Thư mục output phải chưa tồn tại để tránh ghi đè. Kết quả gồm `details.jsonl` theo từng câu và `summary.json` với EX tổng, theo L1–L5, cùng lỗi thực thi. Mẫu số EX gồm toàn bộ câu đầu vào; query bị lỗi được tính là sai và được báo riêng. Lệnh dùng thư viện chuẩn Python, không cần pip.
 
 Chạy unit test không cần lab hay dữ liệu:
 
-```bash
-python3 -B -m unittest discover -s evaluation/tests -v
+```powershell
+python -B -X utf8 -m unittest discover -s evaluation/tests -v
 ```
 
 Đây là bộ chấm cho instant query. Chưa hỗ trợ `query_range`, ma trận lịch sử hoặc histogram native; dataset chính cần chạy trên snapshot replay và ghi `eval_time` cố định.

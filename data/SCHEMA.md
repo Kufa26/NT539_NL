@@ -6,7 +6,7 @@ Tham chiếu máy đọc: `data/capture_reference.json`. Thời điểm chung ch
 
 [schema.datasetfnl.json](schema.datasetfnl.json) là bản sao nguyên vẹn schema trong
 capture để kiểm tra offline và quản lý phiên bản. Hash file khớp tham chiếu capture;
-nó không chứa raw samples hoặc TSDB. `python3 tools/check_question_set.py` kiểm tra
+nó không chứa raw samples hoặc TSDB. `python -B -X utf8 tools/check_question_set.py` kiểm tra
 cả 100 câu theo inventory này mà không cần Docker/model/dataset local.
 
 | Metric | Loại | Đơn vị và cách dùng |

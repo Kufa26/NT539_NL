@@ -1,50 +1,50 @@
-# Natural-language PromQL project
+# Hỏi dữ liệu giám sát bằng tiếng Việt
 
-This repository contains a Linux telemetry lab, a Vietnamese NL-to-PromQL pipeline and a reproducible evaluator. The `datasetfnl` capture has been verified and the 100 development/test gold queries have been executed on its frozen snapshot.
+Ứng dụng, mô hình, replay Prometheus và đánh giá chạy trên **Windows**. Linux chỉ dùng trong [`nl_lab/`](nl_lab/README.md) để tạo traffic và thu dataset. Capture `datasetfnl` đã có, không cần thu lại để cải thiện khả năng hiểu câu hỏi.
 
-Start with [the next-stage runbook](docs/NEXT_STAGE.md) and [the observed schema](data/SCHEMA.md). Existing captures can be reused; these steps do not collect another dataset.
+**V4 đã hoàn tất**: 198/198 câu trả lời đúng EX và đơn vị, 32/32 guard làm rõ
+đúng trên sáu bộ đã dùng phát triển. Regression cũ đạt 80/80; challenge từng làm
+v3 sai 11/20 nay đạt 20/20 sau khi thích nghi. Đây là kết quả parser/compiler
+trên dữ liệu đã lộ, chưa phải test độc lập hoặc bằng chứng LLM đạt mục tiêu.
+[Báo cáo v4](reports/datasetfnl/v4/REPORT.md) và [progress.md](progress.md) giữ
+số đo; [lỗi v3](reports/datasetfnl/v3/postfreeze_challenge/REPORT.md) vẫn nguyên vẹn.
 
-Implementation evidence and measured results are indexed in [reports/datasetfnl](reports/datasetfnl/README.md). The [technical report](reports/datasetfnl/FINAL_REPORT.md), [demo script](docs/DEMO.md) and [slide source](docs/SLIDES.md) describe the current implementation and its limits.
+Mở PowerShell tại thư mục dự án trên ổ E, rồi chạy:
 
-The locked provisional test contains 480 results. Qwen 3B Full scored 16/80 (20%); B4b scored 19/80 (23.75%). Query generation still falls short of the proposal's accuracy goal. All archived scores were reproduced on replay with zero model calls; independent human gold review remains pending.
-
-The lab is in [`nl_lab/`](nl_lab/README.md). It requires Docker Engine on Linux. It runs four router containers with SNMP agents, SNMP Exporter and Prometheus. The live TSDB stays in a Docker named volume; exported JSONL, logs, snapshots and replay copies are written under `nl_lab/runtime/` and ignored by Git. Captures should remain local or in a reviewed artifact store.
-
-The NL-to-PromQL pipeline is in [`nl2promql/`](nl2promql/README.md). It has no mandatory third-party Python dependency:
-
-```bash
-python3 -m nl2promql schema
-python3 -m nl2promql ask --mode B2 --no-execute \
-  --question 'Trạng thái vận hành của eth1 trên R3 là gì?'
+```powershell
+Set-Location E:\2026-2027\AI_NatureLanguage
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 stop
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start
 ```
 
-`B2` is the deterministic rule/template baseline and can prepare a query before Prometheus is available. `Full`, `B3`, `B4a` and `B4b` use a locally installed Ollama model; they do not download models or send data to an external service automatically. A verified capture is required before evaluation or before treating schema labels and values as real observations.
+Mở **http://127.0.0.1:8765/**. Script kiểm tra capture, chạy Prometheus native trên bản sao snapshot và mở giao diện phiên bản mới. Mặc định dùng nhánh `semantic`, **không cần model**. Muốn bật thêm `hybrid` dùng Ollama với model đã cài:
 
-Restore a capture to an isolated Prometheus with no scraping, then run the local UI:
-
-```bash
-python3 nl_lab/labctl.py replay --capture-dir nl_lab/runtime/<capture_id>
-python3 -m nl2promql.web --capture-dir nl_lab/runtime/<capture_id> \
-  --prometheus-url http://127.0.0.1:9091
-# open http://127.0.0.1:8765/
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 stop
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start -WithModel -Model qwen2.5:3b-instruct-q4_k_m
 ```
 
-The UI binds only to loopback. It exposes the capture's fixed `eval_time`, generated PromQL, answer, warnings and bounded repair history. It does not expose API keys.
+Khi đổi giữa mặc định và `-WithModel`, dừng UI đã được launcher quản lý trước khi
+khởi động lại. Launcher từ chối dùng lại UI đang chạy với cấu hình khác.
 
-Install the repository as an optional local package:
+Các lệnh quản lý:
 
-```bash
-python3 -m pip install -e .
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 status
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 check
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 stop
 ```
 
-Run all offline tests from the repository root:
+Binary, log, bản sao replay, cache và thư mục tạm do launcher tạo nằm dưới `nl_lab/runtime/` trên **ổ E**. Capture/snapshot/model không được đưa vào Git; `.gitignore` đã loại `runtime/`. Nếu clone repository sang máy Windows khác, chép riêng `nl_lab/runtime/datasetfnl/` vào đúng vị trí. Xem [hướng dẫn Windows](docs/NEXT_STAGE.md) để cài đặt và xử lý dịch vụ.
 
-```bash
-python3 -B -m unittest discover -s nl_lab/tests -v
-python3 -B -m unittest discover -s nl2promql/tests -v
-python3 -B -m unittest discover -s evaluation/tests -v
-```
+Phiên bản mới [`nl2promql_v4`](nl2promql_v4/README.md) tách việc hiểu câu hỏi thành ý định có kiểu: metric, thiết bị/interface, chiều nhận/gửi, cửa sổ thời gian, đơn vị, phép tổng hợp, điều kiện và xếp hạng. Chương trình biên dịch ý định sang PromQL và kiểm tra schema trước khi thực thi. Model tùy chọn chỉ phân loại family metric và trích bằng chứng khi cách gọi chưa rõ; parser xác định mọi slot thực thi. Dữ liệu trả lời luôn lấy từ Prometheus tại thời điểm cố định của capture.
 
-GitHub Actions runs these offline suites and question/shell checks on Python 3.10, 3.12 and 3.14. The CI jobs do not require the local capture, Docker or a model; live query verification uses the replay runbook.
+Kế hoạch và tiến trình cập nhật ở [progress.md](progress.md). [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) giữ thiết kế nghiên cứu cùng kết quả các giai đoạn. [Schema thực tế](data/SCHEMA.md) ghi rõ giới hạn ý nghĩa metric; [kịch bản demo](docs/DEMO.md) dùng cùng capture.
 
-The application uses `data/questions/development.jsonl` (20 questions) for few-shot examples and excludes the current question during development evaluation. `data/questions/test.jsonl` contains 80 technically checked, frozen test questions. Independent review by two team members remains pending, so model results before that review are provisional. The old catalog examples are retained as lab design examples and are not loaded by the application. See [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md) for the experimental protocol.
+Kết quả phiên bản v1 được giữ nguyên trong [reports/datasetfnl](reports/datasetfnl/README.md): Full đạt 16/80 (20%), B4b đạt 19/80 (23,75%); chưa đạt mục tiêu proposal. `nl2promql/` và `evaluation/` là mã thí nghiệm đã khóa, không dùng cải tiến mới để ghi lại điểm cũ. Sau khi đã xem test v1, đo phiên bản mới trên bộ đó chỉ được gọi là **regression**, không phải test độc lập mới. Gold vẫn chờ đối chiếu độc lập của hai thành viên.
+
+V2 trung gian đã được giữ riêng: 20/20 development nhưng 26/80 (32,5%) regression.
+V3 đã mở rộng grammar sau khi phân tích các lỗi đó; tiến trình và số đo
+được ghi theo từng phiên bản trong [progress.md](progress.md).
+
+Ứng dụng dùng Python 3.10 trở lên, không có thư viện Python ngoài bắt buộc. Các dịch vụ chỉ lắng nghe localhost theo cấu hình mặc định. Hướng dẫn thu metric mới duy nhất nằm ở [`nl_lab/README.md`](nl_lab/README.md).

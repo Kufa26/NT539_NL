@@ -1,0 +1,498 @@
+{
+  "kind": "post-development_optional_fallback_probe",
+  "not_benchmark": true,
+  "rows": [
+    {
+      "engine_version": "2.0.0",
+      "question": "Mức bận của R1?",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "mode": "hybrid",
+      "source": "model_intent",
+      "status": "needs_clarification",
+      "answer": {
+        "message": "Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được."
+      },
+      "query": "",
+      "unit": "unknown",
+      "metrics": [],
+      "window_seconds": 0,
+      "intent": {
+        "family": "unknown",
+        "direction": "",
+        "operation": "instant",
+        "devices": [
+          "R1"
+        ],
+        "interfaces": [],
+        "window_seconds": 0,
+        "aggregation": "",
+        "group_by": [],
+        "operator": "",
+        "threshold": null,
+        "compare_direction": "",
+        "rank": "",
+        "k": 0,
+        "unit": "percent",
+        "storage_descr": "HOST-RESOURCES-MIB; may be shared host resources, not independent per-router hardware",
+        "resource_index": "hrProcessorLoad",
+        "time_aggregation": "",
+        "needs_clarification": true,
+        "reason": "",
+        "message": "Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được.",
+        "evidence": {
+          "parser": "model-typed-intent-v2",
+          "messages_sha256": "3ceeed9a51fef44b3a755ec135e285e4cc58bd88cc29dbc0aca2577920aa5183",
+          "normalized_question": "muc ban cua r1?",
+          "assumptions": [],
+          "anchored_devices": [
+            "R1"
+          ],
+          "anchored_interfaces": []
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "stage": "interpret",
+          "source": "semantic",
+          "intent": {
+            "family": "unknown",
+            "direction": "",
+            "operation": "instant",
+            "devices": [
+              "R1"
+            ],
+            "interfaces": [],
+            "window_seconds": 0,
+            "aggregation": "",
+            "group_by": [],
+            "operator": "",
+            "threshold": null,
+            "compare_direction": "",
+            "rank": "",
+            "k": 0,
+            "unit": "unknown",
+            "storage_descr": "",
+            "resource_index": "",
+            "time_aggregation": "",
+            "needs_clarification": true,
+            "reason": "unsupported_phrasing",
+            "message": "Chưa nhận diện chắc chắn metric. Hãy nêu trạng thái, chiều gửi/nhận, CPU hoặc bộ nhớ và khoảng thời gian nếu cần.",
+            "evidence": {
+              "normalized_question": "muc ban cua r1?",
+              "parser": "semantic-v2",
+              "assumptions": []
+            }
+          },
+          "status": "needs_clarification"
+        },
+        {
+          "attempt": 2,
+          "stage": "interpret",
+          "source": "model_intent",
+          "model_call_attempted": true,
+          "intent": {
+            "family": "unknown",
+            "direction": "",
+            "operation": "instant",
+            "devices": [
+              "R1"
+            ],
+            "interfaces": [],
+            "window_seconds": 0,
+            "aggregation": "",
+            "group_by": [],
+            "operator": "",
+            "threshold": null,
+            "compare_direction": "",
+            "rank": "",
+            "k": 0,
+            "unit": "percent",
+            "storage_descr": "HOST-RESOURCES-MIB; may be shared host resources, not independent per-router hardware",
+            "resource_index": "hrProcessorLoad",
+            "time_aggregation": "",
+            "needs_clarification": true,
+            "reason": "",
+            "message": "Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được.",
+            "evidence": {
+              "parser": "model-typed-intent-v2",
+              "messages_sha256": "3ceeed9a51fef44b3a755ec135e285e4cc58bd88cc29dbc0aca2577920aa5183",
+              "normalized_question": "muc ban cua r1?",
+              "assumptions": [],
+              "anchored_devices": [
+                "R1"
+              ],
+              "anchored_interfaces": []
+            }
+          },
+          "model_response": {
+            "content": "{\"family\": \"unknown\", \"direction\": \"\", \"operation\": \"instant\", \"devices\": [\"R1\"], \"interfaces\": [], \"window_seconds\": 0, \"aggregation\": \"\", \"group_by\": [], \"operator\": \"\", \"threshold\": null, \"compare_direction\": \"\", \"rank\": \"\", \"k\": 0, \"unit\": \"percent\", \"storage_descr\": \"HOST-RESOURCES-MIB; may be shared host resources, not independent per-router hardware\", \"resource_index\": \"hrProcessorLoad\", \"time_aggregation\": \"\", \"needs_clarification\": true, \"message\": \"Tải CPU theo HOST-RESOURCES-MIB; chỉ dùng khi quan sát được.\"}",
+            "model": "qwen2.5:3b-instruct-q4_k_m",
+            "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+            "prompt_tokens": 4721,
+            "completion_tokens": 147,
+            "latency_seconds": 11.459250200001406,
+            "messages_sha256": "3ceeed9a51fef44b3a755ec135e285e4cc58bd88cc29dbc0aca2577920aa5183",
+            "options": {
+              "temperature": 0,
+              "seed": 7,
+              "num_predict": 1024,
+              "num_ctx": 16384
+            },
+            "output_contract": "typed_intent_json_schema"
+          },
+          "status": "needs_clarification"
+        }
+      ],
+      "repairs": 0,
+      "error": null,
+      "execution_result": null,
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "model_calls": 1,
+      "schema_version": "capture-snmp-1.0",
+      "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+      "latency_seconds": 11.616178900003433
+    },
+    {
+      "engine_version": "2.0.0",
+      "question": "Load on R2?",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "mode": "hybrid",
+      "source": "model_intent",
+      "status": "needs_clarification",
+      "answer": {
+        "message": "Model đã thêm xếp hạng không có trong câu hỏi."
+      },
+      "query": "",
+      "unit": "unknown",
+      "metrics": [],
+      "window_seconds": 0,
+      "intent": {
+        "family": "unknown",
+        "direction": "",
+        "operation": "instant",
+        "devices": [
+          "R2"
+        ],
+        "interfaces": [],
+        "window_seconds": 0,
+        "aggregation": "",
+        "group_by": [],
+        "operator": "",
+        "threshold": 50,
+        "compare_direction": "in",
+        "rank": "top",
+        "k": 0,
+        "unit": "percent",
+        "storage_descr": "HOST-RESOURCES-MIB",
+        "resource_index": "hrProcessorLoad",
+        "time_aggregation": "",
+        "needs_clarification": true,
+        "reason": "model_rank_conflict",
+        "message": "Model đã thêm xếp hạng không có trong câu hỏi.",
+        "evidence": {
+          "parser": "model-typed-intent-v2",
+          "messages_sha256": "4210e185801dee43c58a53368e84ca849bb03a291abe12f4db76f6938969a82b",
+          "normalized_question": "load on r2?",
+          "assumptions": [],
+          "anchored_devices": [
+            "R2"
+          ],
+          "anchored_interfaces": []
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "stage": "interpret",
+          "source": "semantic",
+          "intent": {
+            "family": "unknown",
+            "direction": "",
+            "operation": "instant",
+            "devices": [
+              "R2"
+            ],
+            "interfaces": [],
+            "window_seconds": 0,
+            "aggregation": "",
+            "group_by": [],
+            "operator": "",
+            "threshold": null,
+            "compare_direction": "",
+            "rank": "",
+            "k": 0,
+            "unit": "unknown",
+            "storage_descr": "",
+            "resource_index": "",
+            "time_aggregation": "",
+            "needs_clarification": true,
+            "reason": "unsupported_phrasing",
+            "message": "Chưa nhận diện chắc chắn metric. Hãy nêu trạng thái, chiều gửi/nhận, CPU hoặc bộ nhớ và khoảng thời gian nếu cần.",
+            "evidence": {
+              "normalized_question": "load on r2?",
+              "parser": "semantic-v2",
+              "assumptions": []
+            }
+          },
+          "status": "needs_clarification"
+        },
+        {
+          "attempt": 2,
+          "stage": "interpret",
+          "source": "model_intent",
+          "model_call_attempted": true,
+          "intent": {
+            "family": "unknown",
+            "direction": "",
+            "operation": "instant",
+            "devices": [
+              "R2"
+            ],
+            "interfaces": [],
+            "window_seconds": 0,
+            "aggregation": "",
+            "group_by": [],
+            "operator": "",
+            "threshold": 50,
+            "compare_direction": "in",
+            "rank": "top",
+            "k": 0,
+            "unit": "percent",
+            "storage_descr": "HOST-RESOURCES-MIB",
+            "resource_index": "hrProcessorLoad",
+            "time_aggregation": "",
+            "needs_clarification": true,
+            "reason": "model_rank_conflict",
+            "message": "Model đã thêm xếp hạng không có trong câu hỏi.",
+            "evidence": {
+              "parser": "model-typed-intent-v2",
+              "messages_sha256": "4210e185801dee43c58a53368e84ca849bb03a291abe12f4db76f6938969a82b",
+              "normalized_question": "load on r2?",
+              "assumptions": [],
+              "anchored_devices": [
+                "R2"
+              ],
+              "anchored_interfaces": []
+            }
+          },
+          "model_response": {
+            "content": "{\"family\": \"unknown\", \"direction\": \"\", \"operation\": \"instant\", \"devices\": [\"R2\"], \"interfaces\": [], \"window_seconds\": 0, \"aggregation\": \"\", \"group_by\": [], \"operator\": \"\", \"threshold\": 50, \"compare_direction\": \"in\", \"rank\": \"top\", \"k\": 0, \"unit\": \"percent\", \"storage_descr\": \"HOST-RESOURCES-MIB\", \"resource_index\": \"hrProcessorLoad\", \"time_aggregation\": \"\", \"needs_clarification\": true, \"message\": \"Load on R2? Needs clarification. hrProcessorLoad is from HOST-RESOURCES-MIB and may be shared host resources, not independent per-router hardware.\"}",
+            "model": "qwen2.5:3b-instruct-q4_k_m",
+            "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+            "prompt_tokens": 4718,
+            "completion_tokens": 153,
+            "latency_seconds": 10.99174910000147,
+            "messages_sha256": "4210e185801dee43c58a53368e84ca849bb03a291abe12f4db76f6938969a82b",
+            "options": {
+              "temperature": 0,
+              "seed": 7,
+              "num_predict": 1024,
+              "num_ctx": 16384
+            },
+            "output_contract": "typed_intent_json_schema"
+          },
+          "status": "needs_clarification"
+        }
+      ],
+      "repairs": 0,
+      "error": null,
+      "execution_result": null,
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "model_calls": 1,
+      "schema_version": "capture-snmp-1.0",
+      "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+      "latency_seconds": 10.99422609999965
+    },
+    {
+      "engine_version": "2.0.0",
+      "question": "Busy level of R3?",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "mode": "hybrid",
+      "source": "model_intent",
+      "status": "needs_clarification",
+      "answer": {
+        "message": "Busy level of R3?"
+      },
+      "query": "",
+      "unit": "unknown",
+      "metrics": [],
+      "window_seconds": 0,
+      "intent": {
+        "family": "unknown",
+        "direction": "",
+        "operation": "instant",
+        "devices": [
+          "R3"
+        ],
+        "interfaces": [],
+        "window_seconds": 0,
+        "aggregation": "",
+        "group_by": [],
+        "operator": "",
+        "threshold": null,
+        "compare_direction": "",
+        "rank": "",
+        "k": 0,
+        "unit": "percent",
+        "storage_descr": "HOST-RESOURCES-MIB; may be shared host resources, not independent per-router hardware",
+        "resource_index": "hrProcessorLoad",
+        "time_aggregation": "",
+        "needs_clarification": true,
+        "reason": "",
+        "message": "Busy level of R3?",
+        "evidence": {
+          "parser": "model-typed-intent-v2",
+          "messages_sha256": "53a5e85a6f45fff3a72094411f6a8a082c74b935b6358c43d9ccc5da83db5b9d",
+          "normalized_question": "busy level of r3?",
+          "assumptions": [],
+          "anchored_devices": [
+            "R3"
+          ],
+          "anchored_interfaces": []
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "stage": "interpret",
+          "source": "semantic",
+          "intent": {
+            "family": "unknown",
+            "direction": "",
+            "operation": "instant",
+            "devices": [
+              "R3"
+            ],
+            "interfaces": [],
+            "window_seconds": 0,
+            "aggregation": "",
+            "group_by": [],
+            "operator": "",
+            "threshold": null,
+            "compare_direction": "",
+            "rank": "",
+            "k": 0,
+            "unit": "unknown",
+            "storage_descr": "",
+            "resource_index": "",
+            "time_aggregation": "",
+            "needs_clarification": true,
+            "reason": "unsupported_phrasing",
+            "message": "Chưa nhận diện chắc chắn metric. Hãy nêu trạng thái, chiều gửi/nhận, CPU hoặc bộ nhớ và khoảng thời gian nếu cần.",
+            "evidence": {
+              "normalized_question": "busy level of r3?",
+              "parser": "semantic-v2",
+              "assumptions": []
+            }
+          },
+          "status": "needs_clarification"
+        },
+        {
+          "attempt": 2,
+          "stage": "interpret",
+          "source": "model_intent",
+          "model_call_attempted": true,
+          "intent": {
+            "family": "unknown",
+            "direction": "",
+            "operation": "instant",
+            "devices": [
+              "R3"
+            ],
+            "interfaces": [],
+            "window_seconds": 0,
+            "aggregation": "",
+            "group_by": [],
+            "operator": "",
+            "threshold": null,
+            "compare_direction": "",
+            "rank": "",
+            "k": 0,
+            "unit": "percent",
+            "storage_descr": "HOST-RESOURCES-MIB; may be shared host resources, not independent per-router hardware",
+            "resource_index": "hrProcessorLoad",
+            "time_aggregation": "",
+            "needs_clarification": true,
+            "reason": "",
+            "message": "Busy level of R3?",
+            "evidence": {
+              "parser": "model-typed-intent-v2",
+              "messages_sha256": "53a5e85a6f45fff3a72094411f6a8a082c74b935b6358c43d9ccc5da83db5b9d",
+              "normalized_question": "busy level of r3?",
+              "assumptions": [],
+              "anchored_devices": [
+                "R3"
+              ],
+              "anchored_interfaces": []
+            }
+          },
+          "model_response": {
+            "content": "{\"family\": \"unknown\", \"direction\": \"\", \"operation\": \"instant\", \"devices\": [\"R3\"], \"interfaces\": [], \"window_seconds\": 0, \"aggregation\": \"\", \"group_by\": [], \"operator\": \"\", \"threshold\": null, \"compare_direction\": \"\", \"rank\": \"\", \"k\": 0, \"unit\": \"percent\", \"storage_descr\": \"HOST-RESOURCES-MIB; may be shared host resources, not independent per-router hardware\", \"resource_index\": \"hrProcessorLoad\", \"time_aggregation\": \"\", \"needs_clarification\": true, \"message\": \"Busy level of R3?\"}",
+            "model": "qwen2.5:3b-instruct-q4_k_m",
+            "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+            "prompt_tokens": 4719,
+            "completion_tokens": 133,
+            "latency_seconds": 11.288369100002456,
+            "messages_sha256": "53a5e85a6f45fff3a72094411f6a8a082c74b935b6358c43d9ccc5da83db5b9d",
+            "options": {
+              "temperature": 0,
+              "seed": 7,
+              "num_predict": 1024,
+              "num_ctx": 16384
+            },
+            "output_contract": "typed_intent_json_schema"
+          },
+          "status": "needs_clarification"
+        }
+      ],
+      "repairs": 0,
+      "error": null,
+      "execution_result": null,
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b-instruct-q4_k_m",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "options": {
+          "temperature": 0,
+          "seed": 7,
+          "num_predict": 1024,
+          "num_ctx": 16384
+        },
+        "server_version": "0.40.16",
+        "output_contract": "json_schema"
+      },
+      "model_calls": 1,
+      "schema_version": "capture-snmp-1.0",
+      "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+      "latency_seconds": 11.290178100000048
+    }
+  ]
+}

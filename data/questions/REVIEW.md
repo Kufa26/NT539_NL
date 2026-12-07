@@ -9,7 +9,7 @@ bản sao riêng, tự điền tên, query, unit và ghi chú. `question_sha256`
 `nl2promql.common.fingerprint(question)` để truy nguyên đúng nội dung câu hỏi.
 Giữ phiếu trống gốc; lưu bản đang điền vào runtime hoặc thư mục review riêng.
 
-Tạo bộ phiếu mới khi cần bằng `python3 tools/prepare_gold_review.py --output-dir
+Tạo bộ phiếu mới khi cần bằng `python -B -X utf8 tools/prepare_gold_review.py --output-dir
 nl_lab/runtime/review_01`. Công cụ chỉ xuất phiếu, không ghi nhận đã đối chiếu.
 
 Mỗi thành viên đọc độc lập cả 100 câu, viết query trước khi xem gold và so kết quả trên

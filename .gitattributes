@@ -1,5 +1,8 @@
 * text=auto
+.gitattributes text eol=lf
 *.sh text eol=lf
+*.ps1 text eol=lf
+*.toml text eol=lf
 *.py text eol=lf
 *.yml text eol=lf
 *.json text eol=lf
@@ -10,3 +13,7 @@
 *.csv text eol=lf
 *.svg text eol=lf
 Dockerfile text eol=lf
+
+# Preserve recorded bytes: experiment/report hashes include original line endings.
+/data/experiment*.lock.json -text diff whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/reports/datasetfnl/v[234]/**/*.json -text diff whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,6 +1,6 @@
 # Kế hoạch phát triển: Hỏi dữ liệu giám sát bằng ngôn ngữ tự nhiên
 
-Nguồn: `Proposal_Group7.pdf`, 2 trang, Nhóm 7. Cập nhật ngày **07/12/2026**: capture `datasetfnl` đã qua kiểm tra hash, schema, raw và coverage; 100 gold đã chạy hai lần trên replay thật, pipeline/model và sáu cấu hình đã được kiểm chứng trên development. **Mục 9** giữ kế hoạch đã duyệt; **mục 10** ghi tiến độ thực hiện và các giới hạn còn lại. Kết quả trước đối chiếu độc lập của hai thành viên là kết quả tạm thời.
+Nguồn: `Proposal_Group7.pdf`, 2 trang, Nhóm 7. Cập nhật ngày **07/12/2026**: **v4 đã hoàn tất và khóa trên Windows**; 198/198 câu đúng EX + đơn vị, 32/32 guard trên sáu bộ đã dùng phát triển. V3 đạt 80/80 regression thích nghi nhưng chỉ 9/20 EX + đơn vị ở challenge mới; lỗi đó được giữ nguyên và trở thành regression v4. Đây chưa phải đánh giá độc lập hay xác nhận mục tiêu LLM của proposal. **Mục 9–10** giữ kết quả v1; **mục 11** và **[progress.md](progress.md)** ghi các phiên bản tiếp theo. Gold chưa được hai người đối chiếu độc lập. Linux chỉ dùng thu dataset.
 
 Kế hoạch đề xuất kéo dài **6 tuần cho 2 thành viên**. Đây là giả định lập kế hoạch vì proposal chưa nêu hạn nộp, thời gian làm việc mỗi tuần, model và ngân sách API. Các mốc được tính từ ngày nhóm bắt đầu; cần điều chỉnh theo lịch môn học.
 
@@ -50,7 +50,7 @@ flowchart TD
     E -->|Hết số lần sửa| I[Trả trạng thái thất bại và lỗi cuối]
 ```
 
-**Công nghệ:** Python cho pipeline và bộ đánh giá; giao diện localhost cho bản demo; Prometheus HTTP API cho metadata và thực thi; Docker Compose trên Linux cho bốn router, SNMP agent và SNMP Exporter. Thu metric/lab chạy trên Linux. Replay và inference cũng có thể chạy bằng Prometheus native trên Windows từ bản sao snapshot; lần kiểm chứng local dùng Prometheus 3.5.0 có checksum chính thức và đối chiếu dữ liệu tham chiếu. Chỉ duy trì phương án SNMP lab này.
+**Công nghệ:** Python cho pipeline và bộ đánh giá; giao diện localhost cho bản demo; Prometheus HTTP API cho metadata và thực thi. Docker Compose trên Linux chỉ phục vụ bốn router, SNMP agent, SNMP Exporter và thu metric. Replay, inference, UI và đánh giá chạy trên Windows bằng Prometheus 3.5.0 native có checksum chính thức, từ bản sao snapshot đã đối chiếu dữ liệu tham chiếu. Launcher `tools/run_windows.ps1` quản lý môi trường ứng dụng; download/temp/log nằm trên ổ E.
 
 | Thành phần | Trách nhiệm và đầu ra |
 | --- | --- |
@@ -156,7 +156,10 @@ Mỗi tuần tích hợp một bản chạy được. Khóa schema trước khi 
 ## 7. Cấu trúc thư mục hiện tại
 
 ```text
-nl_lab/                # Lab Linux, SNMP, Prometheus, capture và replay
+nl_lab/                # Lab Linux, SNMP, Prometheus và thu capture
+nl2promql_v4/          # Ứng dụng Windows hiện tại, đã hoàn tất và khóa
+nl2promql_v3/          # Phiên bản đã khóa, giữ cả lỗi challenge sau khóa
+nl2promql_v2/          # Phiên bản trung gian đã khóa, giữ nguyên bằng chứng
 nl2promql/
   schema.py            # Đọc, chuẩn hóa và chọn schema
   llm.py               # Adapter gọi model
@@ -169,7 +172,7 @@ nl2promql/
 data/questions/        # Development và test, có phiên bản
 evaluation/            # Baseline, runner, comparator và báo cáo
 nl_lab/runtime/        # Capture, snapshot/replay, log (gitignored)
-tools/                 # Kiểm tra định dạng câu hỏi
+tools/                 # Launcher Windows, kiểm tra câu hỏi và công cụ thực nghiệm
 README.md
 .env.example           # Tên biến cấu hình; không chứa API key thật
 ```
@@ -186,11 +189,11 @@ Kiểm thử tập trung vào các điểm có thể làm sai kết luận: đ�
 
 Ứng dụng đủ điều kiện bàn giao khi một người khác có thể khôi phục dữ liệu và chạy demo theo tài liệu; câu trả lời truy ngược được tới query và kết quả; bộ đánh giá tái tạo được bảng kết quả. EX ≥ 80% và mức cải thiện ≥ 30 điểm phần trăm được đánh giá như kết quả nghiên cứu, không dùng để thay thế việc báo cáo trung thực khi chưa đạt.
 
-### Các thành phần đã chuẩn bị trước capture Linux
+### Lịch sử: các thành phần đã chuẩn bị trước capture
 
 Đã chuẩn bị bộ chấm instant PromQL trong `evaluation/`: chạy gold và truy vấn dự đoán tại cùng `eval_time`, đối chiếu kiểu kết quả, nhãn và giá trị có dung sai; tổng hợp EX toàn bộ và theo L1–L5. Phần này có thể kiểm tra bằng dữ liệu giả và không phụ thuộc Docker hay dataset. Hướng dẫn, định dạng JSONL và lệnh chạy nằm trong `evaluation/README.md`.
 
-Tiếp tục độc lập với dataset bằng cách rà soát 20 câu development, chuẩn hóa định dạng dữ liệu cho câu hỏi/gold, và chốt dung sai tuyệt đối theo đơn vị. Chưa khóa gold chính thức hoặc tạo test set 80 câu cho tới khi schema, labels và các kịch bản metric được xác minh trên capture Linux. Sau khi dataset có, xác nhận schema và gold trên snapshot replay cố định, rồi kiểm chứng pipeline generator/repair đã triển khai bằng dữ liệu thật.
+Trước khi nhận dataset, đã rà soát 20 câu development, chuẩn hóa định dạng câu hỏi/gold và chốt dung sai theo đơn vị. Schema, labels và kịch bản sau đó được xác minh từ capture nguồn; gold đã được kiểm tra trên snapshot replay native Windows. Kết quả sau khi có dữ liệu nằm ở mục 10.
 Đã triển khai thêm các phần có thể hoàn thành trước capture:
 
 - `nl2promql/schema.py`: registry, chọn metric theo từ khóa/từ đồng nghĩa, context có hash và phân biệt catalog chưa xác minh với capture đã đóng băng.
@@ -201,7 +204,7 @@ Tiếp tục độc lập với dataset bằng cách rà soát 20 câu developme
 - `nl2promql/web.py`: UI localhost tối giản; `evaluation/benchmark.py`: chạy nhiều cấu hình trên cùng capture và báo cáo initial/final EX, rescue/corruption, lỗi, độ trễ.
 - `data/questions/development.jsonl`: 20 dòng theo format evaluator, vẫn được đánh dấu `unreviewed`; `tools/validate_questions.py` chỉ kiểm tra hình dạng.
 
-Kiểm thử offline gồm lab exporter/capture, schema, pipeline và evaluator; Compose config cùng shell syntax được kiểm tra. Các test đó kiểm tra contract và luồng bằng dữ liệu giả. Hiện log Linux đã xác nhận collection/replay của `datasetfnl`; audit local đã kiểm tra dữ liệu thật. Gold query và chất lượng model vẫn cần được kiểm chứng ở các bước tiếp theo.
+Kiểm thử offline gồm lab exporter/capture, schema, pipeline và evaluator; Compose config cùng shell syntax collector được kiểm tra. Các test kiểm tra contract và luồng bằng dữ liệu giả. Capture nguồn đã xác nhận đủ dữ liệu; replay native Windows, gold và chất lượng model được kiểm chứng ở mục 10.
 
 ## 9. Kế hoạch sau datasetfnl — đã được cho phép triển khai
 
@@ -215,12 +218,12 @@ Mục này mô tả kế hoạch đã được cho phép triển khai. Trạng t
 | Log collection | `nl_lab/runtime/datasetfnl.run/`, đủ tám pha, trạng thái `complete` |
 | Tính toàn vẹn local | 41/41 hash file khớp; không mất file |
 | Dữ liệu | 347.400 mẫu raw; 90 series IF-MIB bắt buộc; 12 metric/194 series trong schema chính thức |
-| Replay Linux | Log xác nhận 90 series, scraping tắt |
+| Xác minh capture nguồn | Log xác nhận 90 series tham chiếu, scraping tắt khi kiểm snapshot |
 | Schema/pipeline local | Nạp capture được; B2 đã sinh và kiểm tra schema một query bằng `--no-execute` |
 | Bộ câu hỏi | Có 20 development candidate chưa review; 19/20 tương thích schema; chưa có 80 test chính thức |
 | Model | Adapter Ollama đã có; chưa chốt model/hardware hoặc có kết quả chạy model thật |
 
-Báo cáo dữ liệu: `nl_lab/runtime/audits/datasetfnl/REVIEW.md`, số liệu máy đọc được trong `audit.json` cùng thư mục. Audit local không chạy lại Prometheus trên Windows; Docker Linux engine hiện không hoạt động ở máy này.
+Báo cáo audit ban đầu: `nl_lab/runtime/audits/datasetfnl/REVIEW.md`, số liệu trong `audit.json` cùng thư mục. Đây là mốc trước khi triển khai Prometheus native Windows; kết quả replay/model đã hoàn thành ở mục 10, không cần Docker cho ứng dụng.
 
 ### 9.2. Mốc A — Chốt schema và quy tắc diễn giải
 
@@ -241,7 +244,7 @@ Công việc:
 Công việc:
 
 - Chuẩn bị lệnh/script khởi động replay từ capture có sẵn, kiểm tra API, scraping tắt, hash và đúng `eval_time`; không chạy lại các pha traffic.
-- Chọn môi trường pipeline/model theo phần cứng. Prometheus replay tiếp tục chạy trên Linux; pipeline/model có thể ở cùng máy hoặc máy khác có kết nối tới replay.
+- Dùng Prometheus replay native, pipeline, model và bộ chấm trên Windows; chọn cấu hình model theo RAM/VRAM. Giữ nguyên capture nguồn và chỉ ghi vào bản sao replay.
 - Tạo bước kiểm tra đầu vào trước một lần chạy dài: capture và schema hợp lệ, API replay hoạt động, đủ lịch sử cho cửa sổ query, model hoạt động nếu cấu hình cần LLM.
 - Mọi truy vấn của thực nghiệm chính dùng chung `t_eval=1796617999.0658598`, đúng một thời điểm cố định theo proposal. Truy vấn bổ sung ở thời điểm khác, nếu có, được ghi thành phân tích riêng.
 - Sửa 20 development candidate theo schema; đặc biệt câu `L3_04` đang dùng interface không có trên R4. Ghi `schema_version`, `eval_time`, scenario, đơn vị, dung sai và kết quả mong đợi.
@@ -347,7 +350,7 @@ Công việc:
 | Phần việc | Cách thực hiện |
 | --- | --- |
 | Code, công cụ kiểm tra, chuẩn bị câu hỏi, pipeline, evaluator và tài liệu | Có thể triển khai trong workspace; kiểm tra offline kết hợp replay thật |
-| Chạy replay/model khi môi trường chưa sẵn ở workspace | Chuẩn bị script/lệnh để chạy trên máy Linux hoặc máy inference đã chọn; thu log về local |
+| Chạy replay/model khi môi trường chưa sẵn ở workspace | Dùng `tools/run_windows.ps1 prepare/start/check` trên Windows; binary, temp và log trên E |
 | Đối chiếu gold độc lập | Hai thành viên thực hiện theo proposal; ghi nhận review thật |
 | Chọn model/hardware | Chốt sau kiểm tra RAM/VRAM, thời gian inference và khả năng truy cập replay |
 | Thời hạn từng mốc | Chốt theo lịch nộp và tốc độ model sau thử nghiệm ngắn; chưa gán thời lượng chắc chắn khi chưa đo inference |
@@ -370,7 +373,7 @@ và những mốc kiểm tra đã thống nhất. Không cần chạy collector 
 | E — Generator/repair/model | JSON contract, schema selection, few-shot development, giới hạn ba lần sửa và trace đầy đủ; chốt Qwen 3B Q4_K_M; exercise riêng sửa đúng 1/4 lỗi chủ động | `data/experiment.lock.json`, `nl2promql/`, `reports/datasetfnl/repair_exercise.json` |
 | F — Evaluator/khóa thí nghiệm | Initial/final EX, parse, unit, L1–L5, empty, rescue/corruption, call/token/latency; resume và audit; 120 development hoàn tất, rescore 120/120 không lệch | `reports/datasetfnl/development/`, `development_rescore.json` |
 | G — 80 test × 6 | Đủ 480/480, audit đạt, rescore toàn bộ không sai lệch và không gọi LLM; giữ nguyên code/prompt/câu hỏi sau khóa | `reports/datasetfnl/test/`, `test_rescore.json` |
-| H — Demo/báo cáo/bàn giao | UI B2/Full chạy với capture thật; có báo cáo kỹ thuật, hướng dẫn Linux, kịch bản demo, Markdown và PowerPoint 11 slide | `reports/datasetfnl/FINAL_REPORT.md`, `docs/NEXT_STAGE.md`, `docs/DEMO.md`, `reports/datasetfnl/SLIDES.pptx` |
+| H — Demo/báo cáo/bàn giao | UI B2/Full v1 chạy với capture thật; có báo cáo kỹ thuật, hướng dẫn Windows, kịch bản demo, Markdown và PowerPoint 11 slide | `reports/datasetfnl/FINAL_REPORT.md`, `docs/NEXT_STAGE.md`, `docs/DEMO.md`, `reports/datasetfnl/SLIDES.pptx` |
 
 Kiểm thử phần mềm đã đạt **84 tests**: lab 34, NL pipeline 37, evaluator 13.
 GitHub Actions được cấu hình Python 3.10/3.12/3.14, kiểm tra câu hỏi và cú pháp
@@ -409,8 +412,8 @@ Model/gold/query lỗi đều được giữ trong mẫu số và bằng chứng
 
 - Hai người độc lập viết/đối chiếu gold theo `data/questions/REVIEW.md`; hai phiếu
   trống không chứa gold/model đã được xuất sẵn. Không coi kiểm tra máy là review người.
-- Diễn tập khôi phục và demo trên Linux đích. Workspace đã kiểm chứng replay native
-  thật trên Windows, chưa xác nhận cài mới toàn bộ trên máy Linux sạch trong lượt này.
+- Diễn tập khôi phục và demo trên Windows đích bằng launcher. Workspace đã kiểm
+  chứng replay native thật trên Windows; không có yêu cầu triển khai ứng dụng lên Linux.
 - Chép `error_review.csv` sang thư mục review riêng rồi điền phân loại ngữ nghĩa;
   giữ nguyên CSV/bằng chứng đã có checksum. Hoàn thiện thông tin nhóm, định
   dạng slide và quay video theo kịch bản. Nội dung slide có sẵn, video chưa được ghi.
@@ -422,3 +425,43 @@ Code/schema/câu hỏi và các bằng chứng nhỏ trong `reports/` phù hợp
 Capture, snapshot, replay copy, model/binary, log đầy đủ và pilot trong runtime
 vẫn được `.gitignore` loại trừ. Khi đổi máy chỉ chép capture cần dùng, không phải
 mang toàn bộ runtime.
+
+## 11. Vòng cải tiến ngữ nghĩa v2–v4 trên Windows
+
+Theo yêu cầu mới, chỉ giữ Linux cho lab thu metric. Ứng dụng, replay, Ollama và
+đánh giá dùng Windows; tài liệu vận hành ở `docs/NEXT_STAGE.md`. Mã v1 cùng kết
+quả trên được giữ nguyên. V2 là phiên bản trung gian đã khóa, đạt 20/20 development
+nhưng chỉ 26/80 (32,5%) regression. `nl2promql_v3/` đã mở rộng grammar dựa
+trên những lỗi đã thấy; không sửa mã v1/v2 đã khóa rồi ghi đè kết quả lịch sử.
+
+Kế hoạch cải tiến: chuẩn hóa tiếng Việt và alias; trích định danh/cửa sổ/chiều/đơn vị;
+biểu diễn ý định có kiểu; compiler PromQL xác định; model hỗ trợ JSON ý định khi
+luật chưa đủ; cổng kiểm ngữ nghĩa và câu mơ hồ; kiểm regression/paraphrase cùng
+thực thi snapshot. Không dùng bảng tra câu hỏi sang gold. Thứ tự thực hiện, trạng
+thái và số đo thực tế cập nhật trong [progress.md](progress.md).
+
+Test v1 đã được xem và dùng để phân tích grammar; đánh giá v3 trên 80 câu đó là
+**regression phát triển**, không phải
+lần test độc lập mới. Sau khi chốt phiên bản mới, cần gold do người thật duyệt và
+bộ held-out mới để đánh giá khái quát. Capture hiện có đủ để phát triển và đo
+những lỗi sinh query; không cần thu lại chỉ vì thay parser hoặc model.
+
+V3 hoàn tất năm bộ với 206 quyết định: 178/178 câu trả lời đúng EX và đơn vị,
+28/28 guard, 78/78 tập slot, 139/139 câu khác rỗng/khác toàn 0. Regression 80/80
+đã được dùng để thích nghi grammar; không phải blind test hay bằng chứng model
+sinh PromQL tốt hơn. 217 test offline, 66 ca HTTP thật và cold start native
+Windows không model/không tải mới đã đạt. Báo cáo:
+[reports/datasetfnl/v3/REPORT.md](reports/datasetfnl/v3/REPORT.md), verification
+và khóa `data/experiment.v3.lock.json`. Chi tiết đầy đủ ở progress.md.
+
+Challenge mới do agent chỉ đọc schema soạn sau khi khóa có 10/20 EX nhưng chỉ
+9/20 EX + đơn vị, cùng 4/4 guard đúng. V4 đã mở rộng quy tắc tổng quát
+từ các lỗi mới; challenge đã lộ nên trở thành regression ở v4. Không sửa hoặc
+che lỗi v3, không coi 80/80 trên bộ đã thích nghi là độ chính xác trên câu mới.
+
+V4 hoàn tất 230 quyết định: 198/198 câu đúng EX + đơn vị, 32/32 guard,
+153/153 khác rỗng/khác toàn 0 và 98/98 slot câu trả lời khớp (98/102 nếu tính
+cả metadata guard dừng sớm). Có 77 test v4, 294 test toàn bộ và 90 ca HTTP thật
+đạt. Regression 80/80 và challenge cũ 20/20 đã thích nghi, chưa là test độc lập.
+Chi tiết: [báo cáo v4](reports/datasetfnl/v4/REPORT.md), progress.md và khóa
+`data/experiment.v4.lock.json`. V1–v3 cùng mọi lỗi lịch sử được giữ nguyên.

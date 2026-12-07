@@ -2,7 +2,7 @@
 
 Lab Linux theo proposal gồm bốn router R1–R4 chạy SNMP, hai host tạo traffic, SNMP Exporter và Prometheus. Schema NL chỉ lấy từ các mẫu SNMP thực sự thu được. Python yêu cầu **3.10 trở lên**, Docker Engine rootful trên Linux và Docker Compose plugin v2.
 
-Capture `datasetfnl` hiện đã thu và kiểm tra xong. Để phát triển NL/query/evaluation từ dữ liệu này, đi thẳng tới [hướng dẫn giai đoạn tiếp theo](../docs/NEXT_STAGE.md) và [schema thực tế](../data/SCHEMA.md). Các bước đó chỉ dùng replay, không chạy lại traffic 80 phút. Capture/log/snapshot tiếp tục nằm local trong `runtime/`, được Git bỏ qua; bộ câu hỏi và báo cáo nhỏ nằm ngoài runtime để quản lý phiên bản.
+Thư mục này chỉ phụ trách **tạo và thu dataset trên Linux**. Capture `datasetfnl` hiện đã thu và kiểm tra xong. NL/query/model/UI/evaluation chạy hoàn toàn trên **Windows** theo [runbook ứng dụng](../docs/NEXT_STAGE.md) và [schema thực tế](../data/SCHEMA.md); không chạy lại traffic 80 phút. Capture/log/snapshot tiếp tục nằm local trong `runtime/`, được Git bỏ qua; bộ câu hỏi và báo cáo nhỏ nằm ngoài runtime để quản lý phiên bản.
 
 ## Cập nhật và khởi động
 
@@ -123,29 +123,35 @@ Nếu cần lấy dữ liệu đang còn trong Prometheus mà run cũ chưa có 
 
 Lệnh lấy gần nhất không tự tìm lại đúng profile cũ nếu đã đợi lâu. Dữ liệu ngoài retention 15 ngày hoặc đã xóa volume không thể khôi phục bằng lệnh capture. `--no-snapshot` chỉ dùng chẩn đoán/xuất raw; không tạo bản replay cho thực nghiệm.
 
-## Khôi phục snapshot để hỏi và chấm
+## Chuyển dataset sang Windows
 
-```bash
-./run_lab.sh replay --capture-dir runtime/dataset_audit_01
-cd ..
-python3 -m nl2promql schema --capture-dir nl_lab/runtime/dataset_audit_01
-python3 -m nl2promql ask --mode B2 \
-  --capture-dir nl_lab/runtime/dataset_audit_01 \
-  --prometheus-url http://127.0.0.1:9091 \
-  --question 'Những interface nào trong lab không ở trạng thái up?'
+Sau khi capture `status=complete`, giữ nguyên toàn bộ thư mục capture, gồm
+`manifest.json`, `schema.json`, raw và `snapshot/`. Chép capture vào
+`E:\2026-2027\AI_NatureLanguage\nl_lab\runtime\dataset_audit_01\` trên Windows;
+giữ thư mục `.run` ở kho nguồn để lưu log thu. Không cần chép toàn bộ runtime,
+Docker volume, cache hoặc image. Git không mang theo capture đã gitignore.
+
+Mở PowerShell tại thư mục gốc dự án trên Windows:
+
+```powershell
+Set-Location E:\2026-2027\AI_NatureLanguage
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start -CaptureDir nl_lab/runtime/dataset_audit_01
 ```
 
-Replay dùng bản sao snapshot trong `runtime/replay/`, không scrape và so nhãn/giá trị tại `manifest.eval_time` với capture gốc. Mặc định replay ở cổng 9091, độc lập lab 9090. Mỗi lần replay tạo bản sao mới; cần đủ ổ đĩa. File `runtime/replay/current.json` ghi bản đang được phục vụ. Dừng replay bằng `docker stop nl-promql-snmp-replay-prometheus-replay-1`; dừng lab bằng `./run_lab.sh down` (giữ volume).
+Ứng dụng dùng Prometheus native Windows trên bản sao snapshot, không scrape,
+kiểm nhãn/giá trị ở `manifest.eval_time` trước khi hỏi. UI ở
+`http://127.0.0.1:8765`, replay ở cổng 9091. Hướng dẫn ứng dụng đầy đủ:
+[docs/NEXT_STAGE.md](../docs/NEXT_STAGE.md).
 
-## Kiểm thử mã nguồn
+## Kết thúc thu thập
 
-Từ thư mục gốc repository:
+Trên máy thu, có thể dừng lab sau khi đã lưu và kiểm tra capture:
 
 ```bash
-python3 -B -m unittest discover -s nl_lab/tests -v
-python3 -B -m unittest discover -s nl2promql/tests -v
-python3 -B -m unittest discover -s evaluation/tests -v
-python3 tools/validate_questions.py data/questions/development.jsonl
+./run_lab.sh down
 ```
 
-Test offline kiểm tra luồng và hợp đồng dữ liệu bằng dữ liệu giả. Chúng không thay thế smoke + replay trên Docker Linux, việc review gold query, hoặc thực nghiệm chất lượng model.
+Lệnh giữ volume. Nếu đã chạy replay để xác minh capture ở bước smoke, dừng
+container kiểm tra bằng `docker stop nl-promql-snmp-replay-prometheus-replay-1`.
+Không xóa volume hoặc capture chỉ để khởi động ứng dụng Windows. Kiểm thử code
+ứng dụng và thực nghiệm thực hiện trên Windows theo runbook.

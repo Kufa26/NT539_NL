@@ -1,0 +1,278 @@
+{
+  "kind": "native_windows_final_v3_isolated_cold_start",
+  "created_at": "2026-12-07T09:54:38.710870+00:00",
+  "download_attempted": false,
+  "runtime_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\windows_v3_coldcheck",
+  "ports": {
+    "replay": 19092,
+    "web": 18766
+  },
+  "existing_services_before": {
+    "replay": {
+      "status": "success",
+      "data": {
+        "version": "3.5.0",
+        "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+        "branch": "HEAD",
+        "buildUser": "root@a98875699604",
+        "buildDate": "20250714-16:18:19",
+        "goVersion": "go1.24.5"
+      }
+    },
+    "web": {
+      "engine_version": "3.0.0",
+      "schema_status": "capture_verified",
+      "schema_version": "capture-snmp-1.0",
+      "metric_count": 12,
+      "prometheus_url": "http://127.0.0.1:9091",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "model_configured": true,
+      "default_mode": "semantic"
+    },
+    "ollama": {
+      "version": "0.40.16"
+    }
+  },
+  "start": {
+    "capture": {
+      "capture_id": "datasetfnl",
+      "eval_time": 1796617999.0658598,
+      "verified_files": 41,
+      "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+      "capture_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\datasetfnl"
+    },
+    "prometheus_executable": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\tools\\prometheus-3.5.0.windows-amd64\\prometheus.exe",
+    "runtime_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\windows_v3_coldcheck",
+    "replay": {
+      "capture_id": "datasetfnl",
+      "eval_time": 1796617999.0658598,
+      "prometheus_url": "http://127.0.0.1:19092",
+      "scraping_disabled": true,
+      "verification": {
+        "verified_files": 41,
+        "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+        "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+        "capture_id": "datasetfnl",
+        "eval_time": 1796617999.0658598,
+        "prometheus_build": {
+          "version": "3.5.0",
+          "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+          "branch": "HEAD",
+          "buildUser": "root@a98875699604",
+          "buildDate": "20250714-16:18:19",
+          "goVersion": "go1.24.5"
+        },
+        "scraping_disabled": true,
+        "verified_interface_series": 90,
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "samples_last_hour_minimum": {
+          "ifHCInOctets": 720.0,
+          "ifHCOutOctets": 720.0,
+          "ifInErrors": 720.0,
+          "ifOutErrors": 720.0,
+          "ifInDiscards": 720.0,
+          "ifOutDiscards": 720.0,
+          "ifOperStatus": 720.0,
+          "ifAdminStatus": 720.0,
+          "ifHighSpeed": 720.0,
+          "hrProcessorLoad": 720.0,
+          "hrStorageSize": 720.0,
+          "hrStorageUsed": 720.0
+        }
+      },
+      "data_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\windows_v3_coldcheck\\replay\\capture_03fcbdd0adf341e18970cb03345a4d3c"
+    },
+    "web": {
+      "url": "http://127.0.0.1:18766",
+      "status": {
+        "engine_version": "3.0.0",
+        "schema_status": "capture_verified",
+        "schema_version": "capture-snmp-1.0",
+        "metric_count": 12,
+        "prometheus_url": "http://127.0.0.1:19092",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "model_configured": false,
+        "default_mode": "semantic"
+      }
+    }
+  },
+  "check": {
+    "passed": true,
+    "capture": {
+      "capture_id": "datasetfnl",
+      "eval_time": 1796617999.0658598,
+      "verified_files": 41,
+      "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+      "capture_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\datasetfnl"
+    },
+    "replay": {
+      "capture_id": "datasetfnl",
+      "eval_time": 1796617999.0658598,
+      "prometheus_url": "http://127.0.0.1:19092",
+      "scraping_disabled": true,
+      "verification": {
+        "verified_files": 41,
+        "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+        "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+        "capture_id": "datasetfnl",
+        "eval_time": 1796617999.0658598,
+        "prometheus_build": {
+          "version": "3.5.0",
+          "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+          "branch": "HEAD",
+          "buildUser": "root@a98875699604",
+          "buildDate": "20250714-16:18:19",
+          "goVersion": "go1.24.5"
+        },
+        "scraping_disabled": true,
+        "verified_interface_series": 90,
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "samples_last_hour_minimum": {
+          "ifHCInOctets": 720.0,
+          "ifHCOutOctets": 720.0,
+          "ifInErrors": 720.0,
+          "ifOutErrors": 720.0,
+          "ifInDiscards": 720.0,
+          "ifOutDiscards": 720.0,
+          "ifOperStatus": 720.0,
+          "ifAdminStatus": 720.0,
+          "ifHighSpeed": 720.0,
+          "hrProcessorLoad": 720.0,
+          "hrStorageSize": 720.0,
+          "hrStorageUsed": 720.0
+        }
+      }
+    },
+    "web": {
+      "engine_version": "3.0.0",
+      "schema_status": "capture_verified",
+      "schema_version": "capture-snmp-1.0",
+      "metric_count": 12,
+      "prometheus_url": "http://127.0.0.1:19092",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "model_configured": false,
+      "default_mode": "semantic"
+    }
+  },
+  "isolated_status": {
+    "services": {
+      "replay": {
+        "url": "http://127.0.0.1:19092",
+        "managed": true,
+        "available": true,
+        "response": {
+          "status": "success",
+          "data": {
+            "version": "3.5.0",
+            "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+            "branch": "HEAD",
+            "buildUser": "root@a98875699604",
+            "buildDate": "20250714-16:18:19",
+            "goVersion": "go1.24.5"
+          }
+        }
+      },
+      "web": {
+        "url": "http://127.0.0.1:18766",
+        "managed": true,
+        "available": true,
+        "response": {
+          "engine_version": "3.0.0",
+          "schema_status": "capture_verified",
+          "schema_version": "capture-snmp-1.0",
+          "metric_count": 12,
+          "prometheus_url": "http://127.0.0.1:19092",
+          "eval_time": 1796617999.0658598,
+          "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+          "model_configured": false,
+          "default_mode": "semantic"
+        }
+      },
+      "ollama": {
+        "url": "http://127.0.0.1:11434",
+        "managed": false,
+        "available": true,
+        "response": {
+          "version": "0.40.16"
+        }
+      }
+    },
+    "runtime_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\windows_v3_coldcheck"
+  },
+  "assertions": {
+    "original_capture_files_verified": 41,
+    "official_metric_count": 12,
+    "official_series_count": 194,
+    "verified_interface_series": 90,
+    "minimum_samples_per_official_series_last_hour": 720,
+    "engine_version": "3.0.0",
+    "default_mode": "semantic",
+    "model_configured": false,
+    "original_capture_unchanged": true
+  },
+  "passed": true,
+  "stop": {
+    "stopped_managed_services": [
+      "web",
+      "replay"
+    ],
+    "already_stopped_or_identity_changed": [],
+    "unmanaged_services_preserved": true,
+    "replay_copies_preserved": true
+  },
+  "isolated_status_after_stop": {
+    "services": {
+      "replay": {
+        "url": "http://127.0.0.1:19092",
+        "managed": false,
+        "available": false
+      },
+      "web": {
+        "url": "http://127.0.0.1:18766",
+        "managed": false,
+        "available": false
+      },
+      "ollama": {
+        "url": "http://127.0.0.1:11434",
+        "managed": false,
+        "available": true,
+        "response": {
+          "version": "0.40.16"
+        }
+      }
+    },
+    "runtime_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\windows_v3_coldcheck"
+  },
+  "existing_services_after": {
+    "replay": {
+      "status": "success",
+      "data": {
+        "version": "3.5.0",
+        "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+        "branch": "HEAD",
+        "buildUser": "root@a98875699604",
+        "buildDate": "20250714-16:18:19",
+        "goVersion": "go1.24.5"
+      }
+    },
+    "web": {
+      "engine_version": "3.0.0",
+      "schema_status": "capture_verified",
+      "schema_version": "capture-snmp-1.0",
+      "metric_count": 12,
+      "prometheus_url": "http://127.0.0.1:9091",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "model_configured": true,
+      "default_mode": "semantic"
+    },
+    "ollama": {
+      "version": "0.40.16"
+    }
+  },
+  "existing_services_preserved": true,
+  "copy_preserved": true
+}

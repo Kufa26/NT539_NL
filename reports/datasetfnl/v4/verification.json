@@ -1,0 +1,405 @@
+{
+  "kind": "windows_v4_final_handoff_verification",
+  "created_at_utc": "2026-12-07T10:15:57.008169+00:00",
+  "passed": true,
+  "official": false,
+  "application_platform": "Windows",
+  "collection_platform": "Linux only for dataset collection",
+  "capture_and_replay": {
+    "passed": true,
+    "capture": {
+      "capture_id": "datasetfnl",
+      "eval_time": 1796617999.0658598,
+      "verified_files": 41,
+      "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+      "capture_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\datasetfnl"
+    },
+    "replay": {
+      "capture_id": "datasetfnl",
+      "eval_time": 1796617999.0658598,
+      "prometheus_url": "http://127.0.0.1:9091",
+      "scraping_disabled": true,
+      "verification": {
+        "verified_files": 41,
+        "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+        "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+        "capture_id": "datasetfnl",
+        "eval_time": 1796617999.0658598,
+        "prometheus_build": {
+          "version": "3.5.0",
+          "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+          "branch": "HEAD",
+          "buildUser": "root@a98875699604",
+          "buildDate": "20250714-16:18:19",
+          "goVersion": "go1.24.5"
+        },
+        "scraping_disabled": true,
+        "verified_interface_series": 90,
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "samples_last_hour_minimum": {
+          "ifHCInOctets": 720.0,
+          "ifHCOutOctets": 720.0,
+          "ifInErrors": 720.0,
+          "ifOutErrors": 720.0,
+          "ifInDiscards": 720.0,
+          "ifOutDiscards": 720.0,
+          "ifOperStatus": 720.0,
+          "ifAdminStatus": 720.0,
+          "ifHighSpeed": 720.0,
+          "hrProcessorLoad": 720.0,
+          "hrStorageSize": 720.0,
+          "hrStorageUsed": 720.0
+        }
+      }
+    },
+    "web": {
+      "engine_version": "4.0.0",
+      "schema_status": "capture_verified",
+      "schema_version": "capture-snmp-1.0",
+      "metric_count": 12,
+      "prometheus_url": "http://127.0.0.1:9091",
+      "eval_time": 1796617999.0658598,
+      "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+      "model_configured": true,
+      "default_mode": "semantic"
+    }
+  },
+  "question_contract": {
+    "offline_contract_passed": true,
+    "questions": 100,
+    "counts": {
+      "development": {
+        "L1": 4,
+        "L2": 4,
+        "L3": 4,
+        "L4": 4,
+        "L5": 4
+      },
+      "test": {
+        "L1": 16,
+        "L2": 16,
+        "L3": 16,
+        "L4": 16,
+        "L5": 16
+      }
+    },
+    "observed_metrics": 12,
+    "observed_series": 194,
+    "scope": "schema, labels, types and metadata; Prometheus execution and human review are separate checks"
+  },
+  "v1_lock": {
+    "passed": true,
+    "model": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_k_m",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "json_schema"
+    },
+    "eval_time": 1796617999.0658598,
+    "test_sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+    "status": "provisional_pending_human_dual_review"
+  },
+  "versioned_code_sha256": {
+    "2": "bf6ae5d5e79995859ccb457c1cb0dfcdf3fba6dd9289c7ff73c357b5a75211fa",
+    "3": "9658c51419915a28d6d939d4a30370efb07840cbb034f76b56723865c7c130c3",
+    "4": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+  },
+  "offline_suites_verified_this_session": [
+    {
+      "command": "python -B -X utf8 -m unittest discover -s nl_lab/tests -q",
+      "tests": 34,
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s nl2promql/tests -q",
+      "tests": 37,
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s evaluation/tests -q",
+      "tests": 13,
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s nl2promql_v2/tests -q",
+      "tests": 61,
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s tools/tests -q",
+      "tests": 12,
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s nl2promql_v3/tests -q",
+      "tests": 60,
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s nl2promql_v4/tests -q",
+      "tests": 77,
+      "exit_code": 0
+    }
+  ],
+  "offline_tests_total": 294,
+  "evaluations": {
+    "development": {
+      "total": 20,
+      "answerable": {
+        "count": 20,
+        "exact_match": 20,
+        "exact_match_and_unit": 20
+      },
+      "nonempty_nonzero": {
+        "count": 16,
+        "exact_match": 16,
+        "exact_match_and_unit": 16
+      },
+      "semantic_slots_assessed": 0,
+      "semantic_slots_correct": 0,
+      "semantic_slots_on_answerable": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "semantic_slots_on_guards": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "clarification_count": 0,
+      "correct_clarifications": 0,
+      "correct_decisions": 20,
+      "status_counts": {
+        "success": 20
+      },
+      "model_calls": 0,
+      "official": false,
+      "evaluation_kind": "adapted_development",
+      "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+    },
+    "paraphrases": {
+      "total": 60,
+      "answerable": {
+        "count": 40,
+        "exact_match": 40,
+        "exact_match_and_unit": 40
+      },
+      "nonempty_nonzero": {
+        "count": 32,
+        "exact_match": 32,
+        "exact_match_and_unit": 32
+      },
+      "semantic_slots_assessed": 40,
+      "semantic_slots_correct": 40,
+      "semantic_slots_on_answerable": {
+        "assessed": 40,
+        "correct": 40
+      },
+      "semantic_slots_on_guards": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "clarification_count": 20,
+      "correct_clarifications": 20,
+      "correct_decisions": 60,
+      "status_counts": {
+        "success": 40,
+        "needs_clarification": 20
+      },
+      "model_calls": 0,
+      "official": false,
+      "evaluation_kind": "adapted_development",
+      "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+    },
+    "resources": {
+      "total": 16,
+      "answerable": {
+        "count": 12,
+        "exact_match": 12,
+        "exact_match_and_unit": 12
+      },
+      "nonempty_nonzero": {
+        "count": 10,
+        "exact_match": 10,
+        "exact_match_and_unit": 10
+      },
+      "semantic_slots_assessed": 12,
+      "semantic_slots_correct": 12,
+      "semantic_slots_on_answerable": {
+        "assessed": 12,
+        "correct": 12
+      },
+      "semantic_slots_on_guards": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "clarification_count": 4,
+      "correct_clarifications": 4,
+      "correct_decisions": 16,
+      "status_counts": {
+        "success": 12,
+        "needs_clarification": 4
+      },
+      "model_calls": 0,
+      "official": false,
+      "evaluation_kind": "adapted_development",
+      "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+    },
+    "targeted": {
+      "total": 30,
+      "answerable": {
+        "count": 26,
+        "exact_match": 26,
+        "exact_match_and_unit": 26
+      },
+      "nonempty_nonzero": {
+        "count": 19,
+        "exact_match": 19,
+        "exact_match_and_unit": 19
+      },
+      "semantic_slots_assessed": 26,
+      "semantic_slots_correct": 26,
+      "semantic_slots_on_answerable": {
+        "assessed": 26,
+        "correct": 26
+      },
+      "semantic_slots_on_guards": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "clarification_count": 4,
+      "correct_clarifications": 4,
+      "correct_decisions": 30,
+      "status_counts": {
+        "success": 26,
+        "needs_clarification": 4
+      },
+      "model_calls": 0,
+      "official": false,
+      "evaluation_kind": "adapted_development",
+      "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+    },
+    "regression": {
+      "total": 80,
+      "answerable": {
+        "count": 80,
+        "exact_match": 80,
+        "exact_match_and_unit": 80
+      },
+      "nonempty_nonzero": {
+        "count": 62,
+        "exact_match": 62,
+        "exact_match_and_unit": 62
+      },
+      "semantic_slots_assessed": 0,
+      "semantic_slots_correct": 0,
+      "semantic_slots_on_answerable": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "semantic_slots_on_guards": {
+        "assessed": 0,
+        "correct": 0
+      },
+      "clarification_count": 0,
+      "correct_clarifications": 0,
+      "correct_decisions": 80,
+      "status_counts": {
+        "success": 80
+      },
+      "model_calls": 0,
+      "official": false,
+      "evaluation_kind": "exposed_regression",
+      "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+    },
+    "postfreeze_regression": {
+      "total": 24,
+      "answerable": {
+        "count": 20,
+        "exact_match": 20,
+        "exact_match_and_unit": 20
+      },
+      "nonempty_nonzero": {
+        "count": 14,
+        "exact_match": 14,
+        "exact_match_and_unit": 14
+      },
+      "semantic_slots_assessed": 24,
+      "semantic_slots_correct": 20,
+      "semantic_slots_on_answerable": {
+        "assessed": 20,
+        "correct": 20
+      },
+      "semantic_slots_on_guards": {
+        "assessed": 4,
+        "correct": 0
+      },
+      "clarification_count": 4,
+      "correct_clarifications": 4,
+      "correct_decisions": 24,
+      "status_counts": {
+        "success": 20,
+        "needs_clarification": 4
+      },
+      "model_calls": 0,
+      "official": false,
+      "evaluation_kind": "exposed_regression",
+      "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+    }
+  },
+  "http_checks": {
+    "development": {
+      "passed": true,
+      "total": 20,
+      "sha256": "402b79d177a6e34dd432bcd349f3007deae1457ec31c588c9e26b6b4257d91a6"
+    },
+    "resources": {
+      "passed": true,
+      "total": 16,
+      "sha256": "f18d09465bc74155a9dd483e6d1bc5678ff2b3fd324b3717f34ed3e41eb565a4"
+    },
+    "targeted": {
+      "passed": true,
+      "total": 30,
+      "sha256": "fb44226f2450205836f757f4da7e58854f7b14c7757d96561aa9ae01b1172e9a"
+    },
+    "challenge_regression": {
+      "passed": true,
+      "total": 24,
+      "sha256": "f596bf64ad08ff0ad1d0e9055228070ac24445702cdf9a36dfea294d793276b3"
+    }
+  },
+  "cold_start": {
+    "passed": true,
+    "sha256": "7ef8b7c7e4b7072ae20c2e8f92f29ad7acfc552915e876dce21451ba302b55e5"
+  },
+  "historical_challenge_preserved": {
+    "v3_exact_match_and_unit": 9,
+    "answerable": 20,
+    "sha256": "c771c6d2d23dfcbdfefed9cf967b3834681276b6e18db033d12f163b6434659c"
+  },
+  "git": {
+    "tracked_runtime_files": 0,
+    "ignored_examples": [
+      "nl_lab/runtime/datasetfnl/manifest.json",
+      "nl_lab/runtime/windows/services.json"
+    ]
+  },
+  "storage": {
+    "runtime_drive": "E:",
+    "new_downloads_required": false
+  },
+  "limitations": [
+    "All v4 corpora have been exposed during development; not independent accuracy.",
+    "Challenge machine authored with schema only, never human reviewed.",
+    "Guard slot metadata may remain partial on early refusal; 4 clarification statuses correct.",
+    "Gold human dual review pending.",
+    "Semantic scores do not measure LLM PromQL generation."
+  ]
+}

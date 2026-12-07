@@ -2,6 +2,10 @@
 
 Báo cáo triển khai kỹ thuật · Nhóm 7 · cập nhật 07/12/2026.
 
+Đây là báo cáo **thí nghiệm v1 đã khóa**; các số đo bên dưới được giữ nguyên.
+Ứng dụng cải tiến theo phiên bản và tiến trình mới ở [progress.md](../../progress.md).
+Vận hành ứng dụng thống nhất trên Windows theo [runbook](../../docs/NEXT_STAGE.md).
+
 Hệ thống đã thực thi luồng câu hỏi tiếng Việt → PromQL → Prometheus replay → câu
 trả lời, với schema thực tế, few-shot từ development và repair có giới hạn. Kết quả
 model là kết quả tạm thời: gold đã qua kiểm tra kỹ thuật nhưng chưa có đối chiếu
@@ -91,9 +95,9 @@ Ollama 0.40.16, code/prompt/input/examples/capture hash nằm trong manifest và
 
 Máy kiểm chứng dùng Core i5-12500H, RAM khoảng 16 GiB, RTX 3050 Laptop 4 GiB,
 Python 3.14.5 và Prometheus 3.5.0 native Windows. Binary được kiểm checksum chính
-thức; replay trên bản sao snapshot Linux khớp dữ liệu tham chiếu. Docker Engine
-Linux không sẵn ở workspace Windows này. Quy trình khôi phục Docker trên Linux đã
-có hướng dẫn nhưng chưa được chạy lại trên một máy Linux sạch trong lượt này.
+thức; replay trên bản sao snapshot thu từ lab khớp dữ liệu tham chiếu. Replay,
+inference, UI và đánh giá vận hành native trên Windows; máy thu metric chỉ cung
+cấp capture nguồn, không phải môi trường triển khai ứng dụng.
 
 Sau vòng development cuối, khóa code/prompt/model/câu hỏi trước test. Mỗi record
 được ghi ngay, flush/fsync và checksum để resume mà không thay dự đoán đã có.
@@ -187,8 +191,8 @@ exercise riêng, không gộp vào EX test tự nhiên.
 
 [model_preflight.json](model_preflight.json) chứng minh công cụ kiểm tra model
 sinh được JSON hợp lệ. Lần kiểm tra này thực hiện **sau lượt benchmark đã khóa**,
-không được dùng để tuyên bố đã loại cold-load khỏi latency của lượt đó. Script
-Linux tương lai đặt kiểm tra này trước vòng inference dài.
+không được dùng để tuyên bố đã loại cold-load khỏi latency của lượt đó. Lượt
+thực nghiệm mới cần đặt kiểm tra này trước vòng inference dài trên Windows.
 
 ## 7. Giới hạn và phần bàn giao
 
@@ -199,7 +203,7 @@ chung giới hạn mức khái quát. Mục tiêu chất lượng phải đánh 
 tế; kiểm thử phần mềm đạt không có nghĩa model đạt mục tiêu EX.
 
 Công việc tiếp theo cần người thật: hai thành viên độc lập đối chiếu gold, quyết
-định các trường hợp bất đồng, diễn tập trên Linux đích và quay video. Nội dung
+định các trường hợp bất đồng, diễn tập trên Windows đích và quay video. Nội dung
 [slide Markdown](../../docs/SLIDES.md), [PowerPoint 11 slide](SLIDES.pptx),
 [kịch bản demo](../../docs/DEMO.md) và
 [hướng dẫn chạy lại](../../docs/NEXT_STAGE.md) đã có. Chưa tạo video hoặc tuyên bố

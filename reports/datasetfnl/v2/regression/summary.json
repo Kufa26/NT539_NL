@@ -1,0 +1,488 @@
+{
+  "total": 80,
+  "answerable": {
+    "count": 80,
+    "exact_match": 26,
+    "exact_match_and_unit": 26
+  },
+  "nonempty_nonzero": {
+    "count": 62,
+    "exact_match": 19,
+    "exact_match_and_unit": 19
+  },
+  "semantic_slots_assessed": 0,
+  "semantic_slots_correct": 0,
+  "clarification_count": 0,
+  "correct_clarifications": 0,
+  "correct_decisions": 26,
+  "status_counts": {
+    "success": 41,
+    "needs_clarification": 39
+  },
+  "model_calls": 0,
+  "median_latency_seconds": 0.0029436999993777135,
+  "by_level": {
+    "L1": {
+      "count": 16,
+      "exact_match": 5,
+      "exact_match_and_unit": 5
+    },
+    "L2": {
+      "count": 16,
+      "exact_match": 5,
+      "exact_match_and_unit": 5
+    },
+    "L3": {
+      "count": 16,
+      "exact_match": 10,
+      "exact_match_and_unit": 10
+    },
+    "L4": {
+      "count": 16,
+      "exact_match": 2,
+      "exact_match_and_unit": 2
+    },
+    "L5": {
+      "count": 16,
+      "exact_match": 4,
+      "exact_match_and_unit": 4
+    }
+  },
+  "errors": [
+    {
+      "id": "T_L1_02",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "invalid_entities"
+    },
+    {
+      "id": "T_L1_03",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L1_05",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L1_08",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L1_10",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L1_11",
+      "reason": "needs_clarification",
+      "unit_correct": true,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_metric"
+    },
+    {
+      "id": "T_L1_12",
+      "reason": "needs_clarification",
+      "unit_correct": true,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_metric"
+    },
+    {
+      "id": "T_L1_13",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L1_14",
+      "reason": "needs_clarification",
+      "unit_correct": true,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_metric"
+    },
+    {
+      "id": "T_L1_15",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L1_16",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L2_01",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L2_02",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_negation"
+    },
+    {
+      "id": "T_L2_03",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L2_06",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L2_08",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L2_09",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_negation"
+    },
+    {
+      "id": "T_L2_10",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L2_11",
+      "reason": "needs_clarification",
+      "unit_correct": true,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_metric"
+    },
+    {
+      "id": "T_L2_12",
+      "reason": "needs_clarification",
+      "unit_correct": true,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_negation"
+    },
+    {
+      "id": "T_L2_15",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_composition"
+    },
+    {
+      "id": "T_L2_16",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L3_06",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L3_10",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_aggregation"
+    },
+    {
+      "id": "T_L3_11",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_aggregation"
+    },
+    {
+      "id": "T_L3_13",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_window"
+    },
+    {
+      "id": "T_L3_14",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L3_15",
+      "reason": "needs_clarification",
+      "unit_correct": true,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_operation"
+    },
+    {
+      "id": "T_L4_01",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_composition"
+    },
+    {
+      "id": "T_L4_02",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L4_03",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_composition"
+    },
+    {
+      "id": "T_L4_04",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L4_06",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L4_07",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L4_08",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_composition"
+    },
+    {
+      "id": "T_L4_09",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L4_10",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L4_11",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L4_13",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L4_14",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L4_15",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "compile_rejected"
+    },
+    {
+      "id": "T_L4_16",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_composition"
+    },
+    {
+      "id": "T_L5_02",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_operation"
+    },
+    {
+      "id": "T_L5_06",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L5_07",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L5_08",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "unsupported_composition"
+    },
+    {
+      "id": "T_L5_09",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L5_10",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L5_11",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": null,
+      "intent_reason": ""
+    },
+    {
+      "id": "T_L5_12",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_metric"
+    },
+    {
+      "id": "T_L5_13",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L5_14",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L5_15",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "ambiguous_direction"
+    },
+    {
+      "id": "T_L5_16",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": null,
+      "intent_reason": "missing_direction"
+    }
+  ],
+  "official": false,
+  "evaluation_kind": "exposed_test_regression",
+  "code_sha256": "bf6ae5d5e79995859ccb457c1cb0dfcdf3fba6dd9289c7ff73c357b5a75211fa"
+}

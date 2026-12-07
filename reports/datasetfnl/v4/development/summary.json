@@ -1,0 +1,62 @@
+{
+  "total": 20,
+  "answerable": {
+    "count": 20,
+    "exact_match": 20,
+    "exact_match_and_unit": 20
+  },
+  "nonempty_nonzero": {
+    "count": 16,
+    "exact_match": 16,
+    "exact_match_and_unit": 16
+  },
+  "semantic_slots_assessed": 0,
+  "semantic_slots_correct": 0,
+  "semantic_slots_on_answerable": {
+    "assessed": 0,
+    "correct": 0
+  },
+  "semantic_slots_on_guards": {
+    "assessed": 0,
+    "correct": 0
+  },
+  "clarification_count": 0,
+  "correct_clarifications": 0,
+  "correct_decisions": 20,
+  "status_counts": {
+    "success": 20
+  },
+  "model_calls": 0,
+  "median_latency_seconds": 0.016041650000261143,
+  "by_level": {
+    "L1": {
+      "count": 4,
+      "exact_match": 4,
+      "exact_match_and_unit": 4
+    },
+    "L2": {
+      "count": 4,
+      "exact_match": 4,
+      "exact_match_and_unit": 4
+    },
+    "L3": {
+      "count": 4,
+      "exact_match": 4,
+      "exact_match_and_unit": 4
+    },
+    "L4": {
+      "count": 4,
+      "exact_match": 4,
+      "exact_match_and_unit": 4
+    },
+    "L5": {
+      "count": 4,
+      "exact_match": 4,
+      "exact_match_and_unit": 4
+    }
+  },
+  "errors": [],
+  "official": false,
+  "evaluation_kind": "adapted_development",
+  "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+}

@@ -1,34 +1,46 @@
-# Công cụ development và thực nghiệm
+# Công cụ Windows và thực nghiệm
 
-`validate_questions.py` checks the question JSONL contract and split/level counts. It does not validate a gold query's meaning; that requires a frozen capture and independent review:
+Mở PowerShell từ thư mục gốc dự án trên ổ E. Không cần Docker để replay hoặc chạy
+ứng dụng với capture đã có. Công cụ thu dataset riêng nằm trong `nl_lab/`.
 
-```bash
-python3 tools/validate_questions.py data/questions/development.jsonl
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 start
+powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 check
 ```
-
-Từ thư mục gốc repository:
 
 | Công cụ | Mục đích |
 | --- | --- |
-| `run_pipeline.sh prepare` | Replay, kiểm tra 100 gold và chạy B2 development; không thu metric |
-| `run_pipeline.sh development` | Sáu cấu hình trên 20 development |
-| `lock_experiment.py create/check` | Khóa và kiểm tra code/prompt/câu hỏi/model trước test |
-| `run_pipeline.sh benchmark` | Sáu cấu hình trên 80 test, có `RESUME=1` |
-| `check_gold.py` | Kiểm tra toàn bộ hash, API/inventory, gold hai lần và count/giá trị hữu hạn |
-| `check_question_set.py` | Kiểm tra offline 100 câu với schema thật đã version trong Git; không cần capture hoặc model |
-| `check_ui.py` | HTTP smoke B2 trên giao diện đang chạy: đối chiếu gold development, empty và câu chưa hỗ trợ; không gọi model |
-| `prepare_gold_review.py` | Xuất hai phiếu trống, mỗi phiếu 100 câu, không chứa gold/dự đoán để hai thành viên viết query độc lập |
-| `preflight_model.py` | Sinh JSON thật một lần để kiểm tra/nạp model trước benchmark; không tính vào điểm |
-| `audit_benchmark.py` | Tính lại EX từ log, đối chiếu summary/hash và chia sẻ ứng viên B3/Full |
-| `analyze_benchmark.py` | Xuất dấu hiệu khác metric/selector/window/function/aggregation/unit cho các câu EX sai; chưa phải nhãn lỗi do người duyệt |
-| `report_benchmark.py` | Tạo báo cáo Markdown từ run đã hoàn tất |
-| `export_benchmark.py` | Xuất bundle nhỏ cho Git, giữ raw trace trong runtime |
-| `rescore_benchmark.py` | Chạy lại các query đã xuất trên replay, không gọi model |
-| `plot_benchmark.py` | Xuất PNG/SVG bằng matplotlib tùy chọn |
-| `export_slides.py` | Xuất `docs/SLIDES.md` thành PowerPoint, cần python-pptx và biểu đồ test đã tạo |
-| `exercise_repair.py` | Đưa lỗi giả lập vào ứng viên đầu, dùng model thật để kiểm tra repair riêng ngoài benchmark |
+| `run_windows.ps1 prepare` | Kiểm capture, chuẩn bị binary Prometheus native Windows có checksum |
+| `run_windows.ps1 start` | Chạy/reuse replay và mở UI v4 semantic, không cần model; `-WithModel` bật Ollama để dùng hybrid |
+| `run_windows.ps1 status/check/stop` | Xem trạng thái, kiểm dữ liệu/dịch vụ và dừng process launcher quản lý |
+| `windows_lab.py` | Triển khai Python tương ứng launcher; download/temp/log/model path mới trên E |
+| `evaluate_v4.py` | Đo semantic/hybrid trên snapshot, phát triển và regression tách biệt kết quả v1 |
+| `check_windows_ui.py` | Kiểm HTTP UI v4 thật, đối chiếu kết quả/đơn vị/time và guard với capture; không gọi model ở semantic |
+| `validate_questions.py` | Kiểm contract JSONL, split và số lượng theo level; không chứng nhận ý nghĩa gold |
+| `check_gold.py` | Kiểm hash, API/inventory, chạy gold hai lần và giá trị hữu hạn |
+| `check_question_set.py` | Kiểm offline câu hỏi với schema versioned và hợp đồng thí nghiệm v1 |
+| `prepare_gold_review.py` | Xuất hai phiếu trống không gold/dự đoán để người thật viết query độc lập |
+| `preflight_model.py` | Sinh JSON thật để kiểm/nạp model trước vòng dài, không cộng điểm benchmark |
+| `lock_experiment.py create/check` | Khóa v1 code/prompt/câu hỏi/model; không ghi đè khóa lịch sử khi cải tiến |
+| `audit_benchmark.py` | Tính lại EX v1 từ log, đối chiếu summary/hash và ứng viên B3/Full |
+| `report_benchmark.py` | Tạo báo cáo v1 từ lượt đã hoàn tất |
+| `export_benchmark.py` | Xuất bundle v1 nhỏ cho Git; raw trace giữ runtime |
+| `rescore_benchmark.py` | Chạy lại query v1 đã lưu trên replay, không gọi model |
+| `analyze_benchmark.py` | Dấu hiệu khác metric/selector/window/function/aggregation/unit để người thật review |
+| `check_ui.py` | HTTP smoke giao diện **v1**, không dùng để chứng nhận UI v4 |
+| `exercise_repair.py` | Exercise repair **v1** với lỗi chủ động và model thật; tách EX tự nhiên |
+| `plot_benchmark.py` | Xuất PNG/SVG, cần matplotlib tùy chọn |
+| `export_slides.py` | Xuất PowerPoint từ nội dung slide v1, cần python-pptx tùy chọn |
 
-Các script Python dùng thư viện chuẩn, trừ công cụ vẽ cần matplotlib và công cụ
-xuất PowerPoint cần python-pptx. Quy trình và
-biến môi trường: [docs/NEXT_STAGE.md](../docs/NEXT_STAGE.md). Đối chiếu hai người vẫn
-là công việc của thành viên dự án; công cụ không tự ký duyệt ngữ nghĩa gold.
+Ví dụ đánh giá development v4, thư mục output phải mới:
+
+```powershell
+python -B -X utf8 tools/evaluate_v4.py --input data/questions/development.jsonl --output-dir nl_lab/runtime/v4/development_01 --capture-dir nl_lab/runtime/datasetfnl --mode semantic
+python -B -X utf8 tools/check_windows_ui.py --input data/questions/development.jsonl --capture-dir nl_lab/runtime/datasetfnl --output nl_lab/runtime/windows/ui_check_01.json
+```
+
+Không tải model thêm nếu đã có Qwen 3B hoặc chỉ cần semantic. Đặt kho Ollama và
+temp trên ổ E trước khi chạy server mới; hướng dẫn chi tiết ở
+[docs/NEXT_STAGE.md](../docs/NEXT_STAGE.md). Kế hoạch và số đo v4:
+[progress.md](../progress.md). Các Python script dùng thư viện chuẩn, trừ công
+cụ biểu đồ/PowerPoint tùy chọn. Không tự thêm chữ ký duyệt gold.
