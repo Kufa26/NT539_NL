@@ -132,7 +132,10 @@ def traffic(ctl, folder, phase, duration, rate, expected_outage=False):
     successful = (result.returncode == 0 and not report.get("error") and sent.get("bytes", 0) > 0
                   and received.get("bytes", 0) > 0 and sent.get("seconds", 0) >= 0.9 * duration)
     if not successful and not expected_outage:
-        raise RuntimeError("Traffic failed during %s; inspect %s and its stderr log" % (phase, path))
+        detail = report.get("error") or "sent_bytes=%s, received_bytes=%s, sent_seconds=%s, required_seconds=%s" % (
+            sent.get("bytes", 0), received.get("bytes", 0), sent.get("seconds", 0), 0.9 * duration)
+        raise RuntimeError("Traffic failed during %s (exit=%s): %s; inspect %s and its stderr log" %
+                           (phase, result.returncode, detail, path))
     elapsed = time.monotonic() - timer
     # A failed connection during an intentional outage must not skip the observation interval.
     if elapsed < duration:
@@ -158,6 +161,12 @@ def preflight_checks(ctl, network, folder):
     network.qdisc("R2", "10.0.23.1", 10, 120)
     traffic_checks.append(traffic(ctl, folder, "preflight_delay", 3, "2M"))
     network.qdisc("R2", "10.0.23.1", 10, 5)
+    # Exercise recovery of the primary path, not only failover to the backup.
+    # Administrative link-down can remove R3's static route back to H1.
+    network.link("down")
+    network.link("up")
+    network.route(False)
+    traffic_checks.append(traffic(ctl, folder, "preflight_recovery", 3, "2M"))
     network.route(True)
     network.link("down")
     traffic_checks.append(traffic(ctl, folder, "preflight_backup", 3, "2M"))
@@ -231,6 +240,9 @@ def collect(args, ctl):
                         network.link("down")
                     elif phase == "recovery":
                         network.link("up")
+                        # Link-up restores the connected subnet, but Linux can
+                        # have deleted the static route through this next hop.
+                        network.route(False)
                     elif phase == "backup":
                         network.route(True)
                         network.link("down")

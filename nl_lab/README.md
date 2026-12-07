@@ -40,6 +40,8 @@ Router chọn interface bằng IP local, không dựa vào thứ tự ethN. SNMP
 
 Preflight thường mất vài chục giây, lâu hơn nếu SNMP cập nhật chậm. Nó kiểm tra 4 target và 9 metric trên đủ **10 interface** (R1=3, R2=2, R3=3, R4=2), xác nhận cấu hình Prometheus bằng `promtool`, chạy traffic đường chính/backup và dưới qdisc loss/delay, thử link down/up, SNMP admin-down, raw sample, snapshot và chỗ đĩa cần cho capture/replay. Bản snapshot tạm được xóa sau preflight; chỉ snapshot của capture cuối được giữ. Sau đó khôi phục link, route, qdisc. Lỗi preflight làm dừng trước profile dài. Preflight không chứng minh các gold query hoặc chất lượng model.
 
+Preflight có bước `preflight_recovery`: tắt/bật link chính R3, cài lại route rồi kiểm tra traffic. Linux có thể xóa route tĩnh qua interface bị tắt; vì vậy pha `recovery` cũng bật link và cài lại route chính trước khi chạy iperf. Nếu báo `Traffic failed during recovery`, giữ thư mục `.run` và đọc `recovery.iperf.json`, `recovery.iperf.stderr.log` cùng trường `error` trong `run.json`. Dòng `[cleanup]` cho biết đã khôi phục mạng sau lỗi; nó không có nghĩa capture đã hoàn tất.
+
 Nên thử một vòng ngắn và khôi phục snapshot của nó trước lần thu chính thức:
 
 ```bash
