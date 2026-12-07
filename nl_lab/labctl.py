@@ -160,17 +160,23 @@ def query(expression, timestamp=None):
 
 
 def query_checks(timestamp=None):
-    timestamp = time.time() if timestamp is None else timestamp
+    # Prometheus evaluates timestamps at millisecond precision. Flooring keeps
+    # the requested instant inside the caller's window, including old captures.
+    timestamp = math.floor((time.time() if timestamp is None else timestamp) * 1000) / 1000
     targets = query('up{job="nl_lab"}', timestamp)
-    rows = query('{job="nl_lab",__name__=~"' + "|".join(REQUIRED_INTERFACE_METRICS) + '"}', timestamp)
+    # Instant-vector value[0] is the evaluation time, not the source sample
+    # time. A short range returns native timestamps for a real freshness check.
+    rows = query('{job="nl_lab",__name__=~"' + "|".join(REQUIRED_INTERFACE_METRICS) + '"}[30s]', timestamp)
+    if rows.get("resultType") != "matrix":
+        raise RuntimeError("Interface freshness check requires native sample timestamps (matrix result)")
     failures, inventory = [], {metric: {device: set() for device in HISTORY_DEVICES} for metric in REQUIRED_INTERFACE_METRICS}
     up = targets.get("result", [])
     ages = query('time() - timestamp(up{job="nl_lab"})', timestamp).get("result", [])
     if (len(up) != 4 or {r.get("metric", {}).get("device") for r in up} != set(HISTORY_DEVICES)
-            or any(float(r["value"][1]) != 1 or not 0 <= timestamp - float(r["value"][0]) <= 15 for r in up)):
-        failures.append("Expected four fresh, distinct SNMP targets R1-R4 with up=1")
+            or any(float(r["value"][1]) != 1 for r in up)):
+        failures.append("Expected four distinct SNMP targets R1-R4 with up=1")
     if len(ages) != 4 or any(not 0 <= float(row["value"][1]) <= 15 for row in ages):
-        failures.append("SNMP target samples are stale (older than 15 seconds)")
+        failures.append("SNMP target samples are stale or future-dated (expected age 0-15 seconds)")
     seen = set()
     for row in rows.get("result", []):
         labels = row.get("metric", {})
@@ -181,10 +187,16 @@ def query_checks(timestamp=None):
         if not labels.get("ifName") or labels["ifName"] == "lo" or not labels.get("ifIndex") or identity in seen:
             failures.append("Missing or duplicate interface identity: " + str(identity)); continue
         seen.add(identity)
-        value = float(row["value"][1])
-        sample_age = timestamp - float(row["value"][0])
-        if not math.isfinite(value) or value < 0 or not 0 <= sample_age <= 15:
-            failures.append("Invalid numeric value: " + str(identity))
+        samples = row.get("values", [])
+        if not samples:
+            failures.append("Missing interface sample: " + str(identity)); continue
+        sample_at, raw_value = samples[-1]
+        value = float(raw_value)
+        sample_age = timestamp - float(sample_at)
+        if not math.isfinite(value) or value < 0:
+            failures.append("Invalid numeric value: %s (value=%r)" % (identity, raw_value))
+        if not 0 <= sample_age <= 15:
+            failures.append("Stale or future-dated interface sample: %s (age_seconds=%.6f)" % (identity, sample_age))
         if metric == "ifOperStatus" and (not value.is_integer() or not 1 <= value <= 7):
             failures.append("Invalid IF-MIB operational status: " + str(identity))
         if metric == "ifAdminStatus" and (not value.is_integer() or not 1 <= value <= 3):

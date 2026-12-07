@@ -158,20 +158,20 @@ class CaptureQualityTests(unittest.TestCase):
         for labels in inventory():
             item = dict(labels)
             item["__name__"], item["device"] = labels["__name__"], labels["device"]
-            rows.append({"metric": item, "value": [END, "1"]})
+            rows.append({"metric": item, "values": [[END - 2, "1"]]})
 
         def query(expression, timestamp=None):
             if expression.startswith("up{"):
                 return targets
             if expression.startswith("time() -"):
                 return ages
-            return {"resultType": "vector", "result": rows}
+            return {"resultType": "matrix", "result": rows}
 
         with patch.object(ctl, "query", side_effect=query):
             self.assertTrue(ctl.query_checks(END)["passed"])
         missing = copy.deepcopy(rows)
         missing.pop()
-        with patch.object(ctl, "query", side_effect=[targets, ages, {"resultType": "vector", "result": missing}]):
+        with patch.object(ctl, "query", side_effect=[targets, {"resultType": "matrix", "result": missing}, ages]):
             result = ctl.query_checks(END)
         self.assertFalse(result["passed"])
 
