@@ -47,7 +47,7 @@ giá trị Prometheus tại `manifest.eval_time`, không gọi mạng trực ti�
 Đánh giá development và regression ghi code lock, input/capture/schema/time,
 prediction/intent, EX, đơn vị, slot, lỗi và model calls. Test v1 đã được xem nên
 dùng lại ở v4 là regression, không phải test độc lập. Kế hoạch và số đo mới nhất:
-[progress.md](../progress.md); cách chạy: [NEXT_STAGE.md](NEXT_STAGE.md).
+[Proces.md](../Proces.md); cách chạy: [NEXT_STAGE.md](NEXT_STAGE.md).
 
 ## V1 đã khóa: kiến trúc của thí nghiệm lịch sử
 

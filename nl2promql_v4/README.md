@@ -3,7 +3,7 @@
 V4 đã hoàn tất cải thiện parser/compiler sau khi v3 cho thấy giới hạn với cách
 diễn đạt mới. Không sửa mã v1/v2/v3 đã khóa; mọi điểm và lỗi lịch sử giữ nguyên.
 Mặc định `semantic` không gọi model. Tiến trình và số đo:
-[progress.md](../progress.md).
+[Proces.md](../Proces.md).
 
 ## Chạy ứng dụng
 

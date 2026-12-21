@@ -76,7 +76,7 @@ khẳng định lợi thế latency giữa các bộ hay so với model.
 Chênh lệch này cho thấy khả năng sửa các lỗi đã biết trong phạm vi schema và họ
 câu hỏi hiện có. Thiết kế thí nghiệm khác nhau và việc sử dụng test để cải tiến
 khiến bảng chưa hỗ trợ kết luận về khả năng khái quát hay ý nghĩa thống kê.
-Không ghi đè số v1 bằng v3. Báo cáo v1 ở [FINAL_REPORT.md](../FINAL_REPORT.md).
+Không ghi đè số v1 bằng v3. Bản giải thích v1 đã hợp nhất vào [Proces.md](../../../Proces.md); bằng chứng máy đọc được vẫn ở `reports/datasetfnl/test/`.
 
 ## 4. Phần mô hình tùy chọn
 
@@ -146,7 +146,7 @@ cho các phiên bản tiếp theo.
 V4 mở rộng quy tắc tổng quát cho số nhiều tiếng Anh, đơn vị, dạng discard,
 xếp hạng số viết chữ, nhóm theo thiết bị, đếm giá trị khác 0, diễn giải mã trạng
 thái và phân biệt counter gốc với tốc độ. V3 không được sửa rồi báo lại như cùng
-một lần khóa. Theo dõi [progress.md](../../../progress.md) cho kết quả phiên bản
+một lần khóa. Theo dõi [Proces.md](../../../Proces.md) cho kết quả phiên bản
 tiếp theo.
 
 Các bộ paraphrase, resource, targeted đều là tài liệu phát triển; chúng không

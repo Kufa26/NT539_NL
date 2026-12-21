@@ -3,7 +3,7 @@
 **Phiên bản đã khóa, giữ để truy nguyên.** Kiểm 20 câu do agent khác soạn sau
 khi khóa chỉ đạt 9/20 EX + đơn vị (10/20 EX), cùng 4/4 guard; mức 80/80 trên
 regression đã thích nghi không đại diện mọi cách diễn đạt mới. V4 đang sửa
-grammar ở package riêng; xem [progress.md](../progress.md). Lệnh launcher chung
+grammar ở package riêng; xem [Proces.md](../Proces.md). Lệnh launcher chung
 sẽ dùng phiên bản ứng dụng hiện tại, không tự khôi phục UI v3 lưu trữ.
 
 V3 chuẩn hóa câu hỏi, nhận diện **ý định có kiểu**, biên dịch PromQL bằng chương
@@ -15,7 +15,7 @@ bộ phát triển/regression có 178/178 câu trả lời đúng và 28/28 guar
 Đây là kết quả parser/compiler trên các bộ đã dùng phát triển, chưa xác nhận
 khả năng khái quát hoặc mục tiêu LLM của proposal. V1/v2 và các khóa cũ được giữ
 nguyên. Chi tiết: [báo cáo v3](../reports/datasetfnl/v3/REPORT.md),
-[progress.md](../progress.md).
+[Proces.md](../Proces.md).
 
 ## Khởi động
 

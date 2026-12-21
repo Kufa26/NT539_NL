@@ -2,7 +2,7 @@
 
 This is the **frozen v1 experiment package**, retained with its measured results.
 The current application is `nl2promql_v4`; use the [Windows runbook](../docs/NEXT_STAGE.md)
-and [progress](../progress.md). Commands below are Windows PowerShell commands
+and the [project record](../Proces.md). Commands below are Windows PowerShell commands
 for inspecting/reproducing v1, and require the capture replay on port 9091.
 
 This package converts a Vietnamese monitoring question into a structured PromQL candidate, validates it against a schema, executes it at one fixed time and renders an evidence-bound Vietnamese answer. The pipeline supports:

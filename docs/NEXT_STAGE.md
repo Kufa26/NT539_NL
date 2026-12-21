@@ -102,7 +102,7 @@ Lệnh rescore kiểm checksum bundle/capture/time và thực thi lại gold/pre
 
 ## Đánh giá cải tiến và bàn giao
 
-Theo dõi [progress.md](../progress.md) cho kế hoạch v4, lệnh đánh giá và kết quả thực đo. Bộ test 80 câu v1 và challenge sau khóa v3 đã được xem nên chỉ được dùng làm regression ở v4. Cần câu hỏi paraphrase/đối kháng, kiểm tra cấu trúc ý định và đơn vị cùng EX; EX trùng trên một snapshot có nhiều số 0/empty không đủ chứng minh hiểu đúng. Muốn kết luận chất lượng độc lập, hai thành viên phải duyệt gold và tạo một held-out mới trước khi mở kết quả.
+Theo dõi [Proces.md](../Proces.md) cho tiến trình phiên bản, lệnh đánh giá và kết quả thực đo. Bộ test 80 câu v1 và challenge sau khóa v3 đã được xem nên chỉ được dùng làm regression ở v4. Cần câu hỏi paraphrase/đối kháng, kiểm tra cấu trúc ý định và đơn vị cùng EX; EX trùng trên một snapshot có nhiều số 0/empty không đủ chứng minh hiểu đúng. Muốn kết luận chất lượng độc lập, hai thành viên phải duyệt gold và tạo một held-out mới trước khi mở kết quả.
 
 V3 đã chạy đủ năm bộ: 178/178 câu trả lời đúng EX và đơn vị, 28/28 guard làm rõ,
 78/78 tập slot và 139/139 câu khác rỗng/khác toàn 0 đúng. Regression là 80/80 sau
@@ -124,4 +124,4 @@ Cold start v4 trên bản sao mới ở E đã đạt, không model và không t
 kiểm tra cuối nằm trong [verification v4](../reports/datasetfnl/v4/verification.json)
 và [cold start v4](../reports/datasetfnl/v4/windows_cold_start.json).
 
-Capture không có trong Git. Khi đổi máy Windows, chép nguyên `nl_lab/runtime/datasetfnl/`; giữ `datasetfnl.run/` ở kho lưu ban đầu để giữ log nguồn. Không cần chép binary/cache/replay copy. Báo cáo v1 ở [FINAL_REPORT.md](../reports/datasetfnl/FINAL_REPORT.md), demo ở [DEMO.md](DEMO.md), slide ở [SLIDES.md](SLIDES.md).
+Capture không có trong Git. Khi đổi máy Windows, chép nguyên `nl_lab/runtime/datasetfnl/`; giữ `datasetfnl.run/` ở kho lưu ban đầu để giữ log nguồn. Không cần chép binary/cache/replay copy. Báo cáo v1 đã được tổng hợp trong [Proces.md](../Proces.md) và bằng chứng máy đọc được vẫn ở `reports/datasetfnl/test/`; demo ở [DEMO.md](DEMO.md), slide ở [SLIDES.md](SLIDES.md).

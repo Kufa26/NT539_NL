@@ -42,5 +42,5 @@ python -B -X utf8 tools/check_windows_ui.py --input data/questions/development.j
 Không tải model thêm nếu đã có Qwen 3B hoặc chỉ cần semantic. Đặt kho Ollama và
 temp trên ổ E trước khi chạy server mới; hướng dẫn chi tiết ở
 [docs/NEXT_STAGE.md](../docs/NEXT_STAGE.md). Kế hoạch và số đo v4:
-[progress.md](../progress.md). Các Python script dùng thư viện chuẩn, trừ công
+[Proces.md](../Proces.md). Các Python script dùng thư viện chuẩn, trừ công
 cụ biểu đồ/PowerPoint tùy chọn. Không tự thêm chữ ký duyệt gold.

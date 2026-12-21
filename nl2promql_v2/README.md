@@ -3,13 +3,13 @@
 **Phiên bản trung gian đã khóa.** V2 đạt 20/20 development nhưng chỉ 26/80
 (32,5%) regression trên test v1 đã lộ. Mã và bằng chứng được giữ nguyên trong
 `data/experiment.v2.lock.json` và `reports/datasetfnl/v2/`. Ứng dụng hiện đang
-chuyển sang `nl2promql_v3`; theo dõi [progress.md](../progress.md). Lệnh launcher
+đã được kế nhiệm bởi `nl2promql_v4`; xem [Proces.md](../Proces.md). Lệnh launcher
 chung sẽ mở phiên bản hiện tại, không tự khôi phục giao diện v2 lưu trữ.
 
 V2 chuyển câu hỏi thành **ý định có kiểu**, biên dịch PromQL bằng chương trình,
 kiểm schema rồi thực thi trên snapshot. Mặc định `semantic` không dùng model.
 V1 trong `nl2promql/` là thí nghiệm đã khóa, giữ nguyên mã và kết quả; v2 được đo
-riêng. Kế hoạch và kết quả mới nhất nằm ở [progress.md](../progress.md).
+riêng. Kế hoạch và kết quả mới nhất nằm ở [Proces.md](../Proces.md).
 
 ## Chạy thử
 

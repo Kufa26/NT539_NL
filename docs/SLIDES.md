@@ -10,7 +10,7 @@ Tiếng Việt → PromQL → Prometheus → câu trả lời có bằng chứng
 
 Nhóm 7 · NT539 · capture `datasetfnl`
 
-Bản nội dung slide kỹ thuật **v1 đã khóa**; kết quả tạm thời, gold còn chờ hai người đối chiếu. Tiến trình v3: `progress.md`.
+Bản nội dung slide kỹ thuật **v1 đã khóa**; kết quả tạm thời, gold còn chờ hai người đối chiếu. Tiến trình các phiên bản: [Proces.md](../Proces.md).
 
 ---
 

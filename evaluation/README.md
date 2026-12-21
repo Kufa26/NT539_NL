@@ -2,7 +2,7 @@
 
 Bộ chấm này thuộc **thí nghiệm v1 đã khóa**, chạy trên Windows cùng Prometheus
 native. Ứng dụng mới dùng `nl2promql_v4`; kế hoạch và phép đo v2 ở
-[progress.md](../progress.md). Không dùng điểm cải tiến mới để ghi đè kết quả v1.
+[Proces.md](../Proces.md). Không dùng điểm cải tiến mới để ghi đè kết quả v1.
 
 Bộ chấm chạy gold query và query hệ thống tại cùng thời điểm Unix `eval_time` trên Prometheus replay của một capture. Nó hỗ trợ kết quả `vector`, `scalar` và `string`; so sánh vector không phụ thuộc thứ tự, bỏ `__name__` khi so nhãn, nhưng vẫn yêu cầu mọi nhãn khác khớp. Kết quả vector rỗng được chấm bình thường. Số được coi là khớp khi sai số không vượt quá `max(epsilon_abs, 1% * abs(gold))`; NaN chỉ khớp NaN và vô cực phải cùng dấu.
 

@@ -42,7 +42,7 @@ Thêm `--no-execute` để chỉ xem ý định/query. Khi đó không có giá 
 python -B -X utf8 tools/rescore_benchmark.py reports/datasetfnl/test --capture-dir nl_lab/runtime/datasetfnl --output nl_lab/runtime/demo_rescore.json
 ```
 
-`tools/check_ui.py` và `tools/exercise_repair.py` là công cụ kiểm v1; không dùng chúng làm chứng nhận giao diện hoặc compiler v4. Lệnh và số đo v4 nằm ở [progress.md](../progress.md).
+`tools/check_ui.py` và `tools/exercise_repair.py` là công cụ kiểm v1; không dùng chúng làm chứng nhận giao diện hoặc compiler v4. Lệnh và số đo v4 nằm ở [Proces.md](../Proces.md) và bằng chứng versioned dưới `reports/datasetfnl/v4/`.
 
 ## Các ý cần nói rõ
 
