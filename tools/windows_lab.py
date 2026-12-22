@@ -17,7 +17,7 @@ import socket
 import subprocess
 import sys
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 import uuid
 import zipfile
 
@@ -30,7 +30,7 @@ EXECUTABLE_SHA256 = "972d8b0085b18226c8438cd6c577dabc3311b6196114a561723d8148e92
 RELEASE_URL = "https://github.com/prometheus/prometheus/releases/download/v" + VERSION + "/" + ARCHIVE
 DEFAULT_CAPTURE = ROOT / "nl_lab/runtime/datasetfnl"
 DEFAULT_RUNTIME = ROOT / "nl_lab/runtime/windows"
-DEFAULT_MODEL = "qwen2.5:3b-instruct-q4_k_m"
+DEFAULT_MODEL = "qwen2.5:3b-instruct-q4_K_M"
 APPLICATION_MODULE = "nl2promql_v4.web"
 APPLICATION_VERSION_PREFIX = "4."
 
@@ -265,8 +265,31 @@ def start_ollama(args, runtime, state):
         write_json(runtime / "services.json", state)
     version = wait_ready(lambda: api(base, "/api/version"), 30, "Ollama")
     models = api(base, "/api/tags").get("models", [])
-    if args.model not in {row.get("name") for row in models}:
-        raise ValueError("Model " + args.model + " is not installed. Set OLLAMA_MODELS to E:\\ollama_models before pulling it; no model download was attempted")
+    if args.model.casefold() not in {str(row.get("name", "")).casefold() for row in models}:
+        print("Ollama: downloading " + args.model + " if it is not already cached...", flush=True)
+        request = Request(base + "/api/pull", data=json.dumps({"model": args.model, "stream": True}).encode("utf-8"),
+                          headers={"Content-Type": "application/json"}, method="POST")
+        pull_succeeded = False
+        with urlopen(request, timeout=120) as response:
+            for line in response:
+                if not line.strip():
+                    continue
+                event = json.loads(line.decode("utf-8"))
+                if event.get("error"):
+                    raise RuntimeError("Ollama model download failed: " + str(event["error"]))
+                status = str(event.get("status", ""))
+                total, completed = event.get("total"), event.get("completed")
+                if isinstance(total, int) and total > 0 and isinstance(completed, int):
+                    print("\rOllama: " + status + " (" + str(min(100, completed * 100 // total)) + "%)", end="", flush=True)
+                elif status:
+                    print("Ollama: " + status, flush=True)
+                if status.casefold() == "success":
+                    pull_succeeded = True
+        if pull_succeeded:
+            print("Ollama model is ready: " + args.model, flush=True)
+        models = api(base, "/api/tags").get("models", [])
+        if args.model.casefold() not in {str(row.get("name", "")).casefold() for row in models}:
+            raise RuntimeError("Ollama did not report the model after download: " + args.model)
     return {"url": base, "version": version.get("version"), "model": args.model}
 
 
@@ -279,10 +302,19 @@ def start_web(args, runtime, state):
         record = state.get("web")
         if not managed_alive(record):
             raise RuntimeError("Web port is occupied by an unmanaged process. Stop that specific application or select --port; no process was stopped")
-        if record.get("settings") != settings:
-            raise RuntimeError("Managed web service has a different application version or capture/model/ports; stop it before starting the new configuration")
-        status = api(base, "/api/status")
-        return {"url": base, "status": status, "reused_existing_service": True}
+        if record.get("settings") == settings:
+            status = api(base, "/api/status")
+            return {"url": base, "status": status, "reused_existing_service": True}
+        # The recorded process belongs to this launcher, so it is safe to
+        # replace it when settings change. Never stop an unrecorded process.
+        _windows_process(record["identity"]["pid"], terminate=True, expected=record["identity"])
+        deadline = time.monotonic() + 10
+        while port_in_use(args.port) and time.monotonic() < deadline:
+            time.sleep(0.1)
+        if port_in_use(args.port):
+            raise RuntimeError("Stopped the managed web service, but its port is still occupied; no other process was stopped")
+        state.pop("web", None)
+        write_json(runtime / "services.json", state)
     command = [sys.executable, "-B", "-X", "utf8", "-m", APPLICATION_MODULE, "--capture-dir", str(Path(args.capture_dir).resolve()),
                "--port", str(args.port), "--prometheus-url", "http://127.0.0.1:" + str(args.replay_port)]
     if not args.no_model:
