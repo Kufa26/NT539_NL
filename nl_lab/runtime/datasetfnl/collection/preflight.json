@@ -1,0 +1,237 @@
+{
+  "passed": true,
+  "checked_at": 1796613183.6926818,
+  "interfaces": [
+    {
+      "device": "R1",
+      "local_ip": "10.0.12.1",
+      "ifName": "eth1"
+    },
+    {
+      "device": "R1",
+      "local_ip": "10.0.14.1",
+      "ifName": "eth2"
+    },
+    {
+      "device": "R1",
+      "local_ip": "10.10.1.1",
+      "ifName": "eth0"
+    },
+    {
+      "device": "R2",
+      "local_ip": "10.0.12.2",
+      "ifName": "eth0"
+    },
+    {
+      "device": "R2",
+      "local_ip": "10.0.23.1",
+      "ifName": "eth1"
+    },
+    {
+      "device": "R3",
+      "local_ip": "10.0.23.2",
+      "ifName": "eth2"
+    },
+    {
+      "device": "R3",
+      "local_ip": "10.0.34.2",
+      "ifName": "eth0"
+    },
+    {
+      "device": "R3",
+      "local_ip": "10.10.2.1",
+      "ifName": "eth1"
+    },
+    {
+      "device": "R4",
+      "local_ip": "10.0.14.2",
+      "ifName": "eth0"
+    },
+    {
+      "device": "R4",
+      "local_ip": "10.0.34.1",
+      "ifName": "eth1"
+    }
+  ],
+  "checks": {
+    "target_up": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "device": "R2",
+            "instance": "10.0.12.2:161",
+            "job": "nl_lab"
+          },
+          "value": [
+            1796613178.775,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "device": "R4",
+            "instance": "10.0.14.2:161",
+            "job": "nl_lab"
+          },
+          "value": [
+            1796613178.775,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "device": "R3",
+            "instance": "10.10.2.1:161",
+            "job": "nl_lab"
+          },
+          "value": [
+            1796613178.775,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "device": "R1",
+            "instance": "10.10.1.1:161",
+            "job": "nl_lab"
+          },
+          "value": [
+            1796613178.775,
+            "1"
+          ]
+        }
+      ]
+    },
+    "required_interface_counts_by_device": {
+      "ifHCInOctets": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifHCOutOctets": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifInErrors": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifOutErrors": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifInDiscards": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifOutDiscards": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifOperStatus": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifAdminStatus": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "ifHighSpeed": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 3,
+        "R4": 2
+      }
+    },
+    "expected_interfaces": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "failures": [],
+    "passed": true
+  },
+  "traffic_checks": [
+    {
+      "phase": "preflight_primary",
+      "start_time": 1796613146.776358,
+      "end_time": 1796613150.5257473,
+      "requested_duration": 3,
+      "rate": "2M",
+      "returncode": 0,
+      "traffic_success": true,
+      "expected_outage": false,
+      "file": "preflight_primary.iperf.json"
+    },
+    {
+      "phase": "preflight_loss",
+      "start_time": 1796613150.9578786,
+      "end_time": 1796613154.4487317,
+      "requested_duration": 3,
+      "rate": "2M",
+      "returncode": 0,
+      "traffic_success": true,
+      "expected_outage": false,
+      "file": "preflight_loss.iperf.json"
+    },
+    {
+      "phase": "preflight_delay",
+      "start_time": 1796613154.7392466,
+      "end_time": 1796613158.9866092,
+      "requested_duration": 3,
+      "rate": "2M",
+      "returncode": 0,
+      "traffic_success": true,
+      "expected_outage": false,
+      "file": "preflight_delay.iperf.json"
+    },
+    {
+      "phase": "preflight_recovery",
+      "start_time": 1796613160.5645459,
+      "end_time": 1796613164.3117476,
+      "requested_duration": 3,
+      "rate": "2M",
+      "returncode": 0,
+      "traffic_success": true,
+      "expected_outage": false,
+      "file": "preflight_recovery.iperf.json"
+    },
+    {
+      "phase": "preflight_backup",
+      "start_time": 1796613165.1675806,
+      "end_time": 1796613168.7750537,
+      "requested_duration": 3,
+      "rate": "2M",
+      "returncode": 0,
+      "traffic_success": true,
+      "expected_outage": false,
+      "file": "preflight_backup.iperf.json"
+    }
+  ],
+  "snapshot_copy_passed": true,
+  "snapshot_size_bytes": 967392,
+  "minimum_free_bytes_after_preflight": 538805696,
+  "estimated_free_bytes_after_preflight_cleanup": 29145228000,
+  "raw_export_passed": true
+}

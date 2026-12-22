@@ -1,0 +1,17 @@
+{
+	"ulid": "01M978AR1Q10V3S12M33GX3YJT",
+	"minTime": 1796602893017,
+	"maxTime": 1796608800000,
+	"stats": {
+		"numSamples": 166172,
+		"numSeries": 360,
+		"numChunks": 1104
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01M978AR1Q10V3S12M33GX3YJT"
+		]
+	},
+	"version": 1
+}

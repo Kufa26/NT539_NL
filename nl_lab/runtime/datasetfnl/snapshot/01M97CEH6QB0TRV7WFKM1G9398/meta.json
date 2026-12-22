@@ -1,0 +1,17 @@
+{
+	"ulid": "01M97CEH6QB0TRV7WFKM1G9398",
+	"minTime": 1796608800023,
+	"maxTime": 1796618011688,
+	"stats": {
+		"numSamples": 548496,
+		"numSeries": 360,
+		"numChunks": 4368
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01M97CEH6QB0TRV7WFKM1G9398"
+		]
+	},
+	"version": 1
+}

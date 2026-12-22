@@ -1,0 +1,23 @@
+{"event": "phase_start", "phase": "warmup", "time": 1796613183.69898}
+{"event": "phase_end", "phase": "warmup", "start_time": 1796613183.6990602, "end_time": 1796613784.3241575, "requested_duration": 600, "rate": "2M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "warmup.iperf.json"}
+{"event": "phase_start", "phase": "normal", "time": 1796613784.34395}
+{"event": "phase_end", "phase": "normal", "start_time": 1796613784.3440871, "end_time": 1796614385.0998075, "requested_duration": 600, "rate": "2M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "normal.iperf.json"}
+{"event": "phase_start", "phase": "high_load", "time": 1796614385.1397212}
+{"event": "phase_end", "phase": "high_load", "start_time": 1796614385.1399152, "end_time": 1796615287.1619413, "requested_duration": 900, "rate": "35M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "high_load.iperf.json"}
+{"event": "phase_start", "phase": "loss", "time": 1796615287.6878147}
+{"event": "scenario_applied", "phase": "loss", "time": 1796615287.6879196, "router": "R2", "local_ip": "10.0.23.1", "loss_percent": 10}
+{"event": "phase_end", "phase": "loss", "start_time": 1796615287.6880615, "end_time": 1796615888.3671694, "requested_duration": 600, "rate": "2M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "loss.iperf.json"}
+{"event": "scenario_reset", "phase": "loss", "time": 1796615889.1615853}
+{"event": "phase_start", "phase": "delay", "time": 1796615890.096159}
+{"event": "scenario_applied", "phase": "delay", "time": 1796615890.0962102, "router": "R2/R3", "link": "R2-R3", "delay_ms_each_direction": 120}
+{"event": "phase_end", "phase": "delay", "start_time": 1796615890.0963984, "end_time": 1796616492.1675563, "requested_duration": 600, "rate": "2M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "delay.iperf.json"}
+{"event": "scenario_reset", "phase": "delay", "time": 1796616493.2111166}
+{"event": "phase_start", "phase": "link_down", "time": 1796616493.6482499}
+{"event": "scenario_applied", "phase": "link_down", "time": 1796616493.6482873, "router": "R3", "local_ip": "10.0.23.2", "ifName": "eth2", "interface_up": false}
+{"event": "phase_end", "phase": "link_down", "start_time": 1796616493.648403, "end_time": 1796616793.6487927, "requested_duration": 300, "rate": "2M", "returncode": 0, "traffic_success": false, "expected_outage": true, "file": "link_down.iperf.json"}
+{"event": "phase_start", "phase": "recovery", "time": 1796616795.6724367}
+{"event": "scenario_applied", "phase": "recovery", "time": 1796616795.6724837, "router": "R3", "local_ip": "10.0.23.2", "interface_up": true}
+{"event": "phase_end", "phase": "recovery", "start_time": 1796616795.6726089, "end_time": 1796617396.6226015, "requested_duration": 600, "rate": "2M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "recovery.iperf.json"}
+{"event": "phase_start", "phase": "backup", "time": 1796617398.136269}
+{"event": "scenario_applied", "phase": "backup", "time": 1796617398.1363144, "router": "R3", "local_ip": "10.0.23.2", "ifName": "eth2", "interface_up": false, "routes": "R1 via R4 and R3 via R4"}
+{"event": "phase_end", "phase": "backup", "start_time": 1796617398.1364577, "end_time": 1796617999.0658598, "requested_duration": 600, "rate": "2M", "returncode": 0, "traffic_success": true, "expected_outage": false, "file": "backup.iperf.json"}

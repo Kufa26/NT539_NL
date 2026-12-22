@@ -1,4 +1,6 @@
-runtime/
+runtime/*
+!runtime/datasetfnl/
+!runtime/datasetfnl/**
 .test-tmp/
 __pycache__/
 *.pyc

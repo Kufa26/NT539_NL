@@ -1,0 +1,149 @@
+{
+  "hrProcessorLoad": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Average load of a processor over the last minute, in percent."
+    }
+  ],
+  "hrStorageDescr": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Description of a host storage area."
+    }
+  ],
+  "hrStorageSize": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Size of a host storage area in allocation units."
+    }
+  ],
+  "hrStorageUsed": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Used host storage in allocation units; interpret with hrStorageSize."
+    }
+  ],
+  "ifAdminStatus": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Desired administrative state of the interface."
+    }
+  ],
+  "ifDescr": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Interface description from IF-MIB."
+    }
+  ],
+  "ifHCInOctets": [
+    {
+      "type": "counter",
+      "unit": "",
+      "help": "Total number of octets received on the interface."
+    }
+  ],
+  "ifHCOutOctets": [
+    {
+      "type": "counter",
+      "unit": "",
+      "help": "Total number of octets sent on the interface."
+    }
+  ],
+  "ifHighSpeed": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Interface speed in millions of bits per second."
+    }
+  ],
+  "ifInDiscards": [
+    {
+      "type": "counter",
+      "unit": "",
+      "help": "Number of inbound packets discarded for reasons other than errors."
+    }
+  ],
+  "ifInErrors": [
+    {
+      "type": "counter",
+      "unit": "",
+      "help": "Number of inbound packets discarded because of errors."
+    }
+  ],
+  "ifIndex": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Interface index from IF-MIB."
+    }
+  ],
+  "ifName": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Interface name from IF-MIB."
+    }
+  ],
+  "ifOperStatus": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Current operational state of the interface."
+    }
+  ],
+  "ifOutDiscards": [
+    {
+      "type": "counter",
+      "unit": "",
+      "help": "Number of outbound packets discarded for reasons other than errors."
+    }
+  ],
+  "ifOutErrors": [
+    {
+      "type": "counter",
+      "unit": "",
+      "help": "Number of outbound packets discarded because of errors."
+    }
+  ],
+  "snmp_scrape_duration_seconds": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Total SNMP time scrape took (walk and processing)."
+    }
+  ],
+  "snmp_scrape_packets_retried": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Packets retried for get, bulkget, and walk."
+    }
+  ],
+  "snmp_scrape_packets_sent": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Packets sent for get, bulkget, and walk; including retries."
+    }
+  ],
+  "snmp_scrape_pdus_returned": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "PDUs returned from get, bulkget, and walk."
+    }
+  ],
+  "snmp_scrape_walk_duration_seconds": [
+    {
+      "type": "gauge",
+      "unit": "",
+      "help": "Time SNMP walk/bulkwalk took."
+    }
+  ]
+}

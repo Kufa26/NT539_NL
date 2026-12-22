@@ -1,0 +1,119 @@
+{
+  "target_up": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "up",
+          "device": "R2",
+          "instance": "10.0.12.2:161",
+          "job": "nl_lab"
+        },
+        "value": [
+          1796617999.065,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "device": "R4",
+          "instance": "10.0.14.2:161",
+          "job": "nl_lab"
+        },
+        "value": [
+          1796617999.065,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "device": "R3",
+          "instance": "10.10.2.1:161",
+          "job": "nl_lab"
+        },
+        "value": [
+          1796617999.065,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "device": "R1",
+          "instance": "10.10.1.1:161",
+          "job": "nl_lab"
+        },
+        "value": [
+          1796617999.065,
+          "1"
+        ]
+      }
+    ]
+  },
+  "required_interface_counts_by_device": {
+    "ifHCInOctets": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifHCOutOctets": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifInErrors": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifOutErrors": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifInDiscards": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifOutDiscards": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifOperStatus": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifAdminStatus": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    },
+    "ifHighSpeed": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2
+    }
+  },
+  "expected_interfaces": {
+    "R1": 3,
+    "R2": 2,
+    "R3": 3,
+    "R4": 2
+  },
+  "failures": [],
+  "passed": true
+}

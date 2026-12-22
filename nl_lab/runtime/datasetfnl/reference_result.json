@@ -1,0 +1,1265 @@
+{
+  "resultType": "vector",
+  "result": [
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2055787609"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "47965"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "11663764"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2036876757"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R2",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R2",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.12.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "164940893"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "12057"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "11614766"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "163192323"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R4",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R4",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.0.14.2:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "163642376"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1967169"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2036883327"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "6410"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2212948953"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "41932"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R3",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R3",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R3",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.2.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifAdminStatus",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "5337315574"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "47999"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCInOctets",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "12057"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "12480177"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "2054039629"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHCOutOctets",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "163821061"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifHighSpeed",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "10000"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInDiscards",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifInErrors",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOperStatus",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutDiscards",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R1",
+        "ifIndex": "2",
+        "ifName": "eth0",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R1",
+        "ifIndex": "3",
+        "ifName": "eth1",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ifOutErrors",
+        "device": "R1",
+        "ifIndex": "4",
+        "ifName": "eth2",
+        "instance": "10.10.1.1:161",
+        "job": "nl_lab"
+      },
+      "value": [
+        1796617999.066,
+        "0"
+      ]
+    }
+  ]
+}

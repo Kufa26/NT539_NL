@@ -1,0 +1,320 @@
+{
+  "capture_id": "datasetfnl",
+  "capture_format": 2,
+  "status": "complete",
+  "checks_passed": true,
+  "created_at": "2026-12-07T04:33:29.083178+00:00",
+  "start_time": 1796613173.6974425,
+  "end_time": 1796617999.0658598,
+  "eval_time": 1796617999.0658598,
+  "history_seconds": 4825.368417263031,
+  "one_hour_history_available": true,
+  "source_sha256": {
+    ".dockerignore": "ce3757ddb5a0397bb163b3d43114e4b6912d86a1323bd454f2aeedf5a7ed8724",
+    ".gitignore": "7d652be37b862bea733ed4f92a3f52da39f504b4b2907dc3f6957c54ed33bb47",
+    "README.md": "911524e65047a79b1e88af84ea6a6d145f46192d5690751d5ca3b962e66feb87",
+    "catalog/metrics.json": "8c6f390e74d633054a0e2a044e75d40d023f946924e292a6c916632f5c1d341d",
+    "catalog/questions.examples.json": "d309f85c16de7f7cddf8dc5f9e0aa4ff61ac24d427f4a1b365ec31edb24f56d9",
+    "collect_dataset.sh": "70e2335bd5ddbcec50ad2723349d7ff91aad660e84b7fe2dd584d95d48fe7a47",
+    "collection.py": "4d57f31eeafdc6742172cb4d23b12dd2edd371f7b830666cb4c7e8d1c68659fd",
+    "compose.replay.yml": "87a98cd792e755ab56af3a6c959fab27b4b041682a991a429a104fc547444c0e",
+    "compose.yml": "67812fe83bcda08d10f2e9cfdf4f4dc1c27a0a19875a71986800d4379d69f914",
+    "config/prometheus.yml": "267e72301dcabb7cf7bc15a1593e76ab4c9058d38ac83cddb2903af50dbadea2",
+    "config/replay.yml": "4976928e33d092dcc86d454e604fccd9e99ee7af5bdf31c3d7034a8864215267",
+    "config/snmp.yml": "617271dced2eb76379e050e4c63e8eb8012f697909e8aa369a037871184f1b0f",
+    "config/topology.json": "d28052ee7783ea483f6d45c83dc7c06afee7496600e17f4cdaf685c32029f983",
+    "docs/SCHEMA_PLAN.md": "3aeef994bf4065636d725ab6dbb50dd7addc135bd7efbad8f6c5ba51b8f874c9",
+    "host/Dockerfile": "e49de7aae9e1d6594d90c249b8cf517f02af41daff0b6e0dca28787d7081823e",
+    "host/entrypoint.sh": "e3ed0b0237511c7c6adea16621349969d174ce31658f773ff21f6c0c8c261a3e",
+    "labctl.py": "d72b46ea342819d71e4afc579e25980fdde4b3691208bb7d6e286155bdc7fac4",
+    "router/Dockerfile": "522ba0201123b9633c7ad45477899236e2da0834f53b405c6ca9ef6f1113c4bb",
+    "router/entrypoint.sh": "abfc6aad32fddf9d4b36b09a5fb51c8b3e91807697a82ba4e9393c1fff933437",
+    "router/snmpd.conf": "97a899969bcd30550f27ec274bcfcae32b390766e3acabf34e0e74b081a0d68a",
+    "run_lab.sh": "cf42ff806b190cdb1fe32f1ba5bca07f4022eef82425dc067ea7ab85797d092a",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/support.py": "9be228baa715ce21ddded0ca11810c526f15a85c10a2288a0cb3700dec9e95d1",
+    "tests/test_capture_quality.py": "b6819f9fc54286b74a970812372c3cb33cf1729c8e474ce01d10b3db825f48de",
+    "tests/test_collection.py": "19c26c97030757de98dfe716834657cc4f12edd2dc6a6359dcf3d483bb47d872",
+    "tests/test_query_checks.py": "ecb178bad88652013f3780581cddb7f821071eb10ac2953d1b6f0864e516f7d5"
+  },
+  "notes": "Review schema and gold queries against the frozen snapshot.",
+  "history_coverage_seconds": 4819.999,
+  "history_metric_coverage": {
+    "ifHCInOctets": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifHCOutOctets": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifInErrors": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifOutErrors": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifInDiscards": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifOutDiscards": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifOperStatus": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifAdminStatus": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    },
+    "ifHighSpeed": {
+      "passed": true,
+      "interfaces_with_one_hour": {
+        "R1": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R2": [
+          "eth0",
+          "eth1"
+        ],
+        "R3": [
+          "eth0",
+          "eth1",
+          "eth2"
+        ],
+        "R4": [
+          "eth0",
+          "eth1"
+        ]
+      },
+      "rejected": []
+    }
+  },
+  "sample_count": 347400,
+  "series_count": 194,
+  "official_metric_count": 12,
+  "schema_source": "Exported native samples + Prometheus /metadata",
+  "prometheus_build": {
+    "version": "3.5.0",
+    "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+    "branch": "HEAD",
+    "buildUser": "root@4451b64cb451",
+    "buildDate": "20250714-16:15:23",
+    "goVersion": "go1.24.5"
+  },
+  "snapshot": {
+    "name": "20261207T043331Z-2c977a5f26050634",
+    "includes_head": true,
+    "copied_size_bytes": 1852948
+  },
+  "files_sha256": {
+    "checks.json": "bf5d23c92ba32ac0fa511e7b5e4ec045a6248a6ace24d299ab3941f2f0e39f2e",
+    "collection/backup.iperf.json": "451b8d4311752492c1f427b0c75d291932453010043a37d96f6a76c27a999cf0",
+    "collection/backup.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/delay.iperf.json": "98d7da05c3ccd8d8e7a0547b00eafd31f74d317cb09815267e3c474dd4e574f6",
+    "collection/delay.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/events.jsonl": "3a6814948aba84b989b0ca2b79b442ad9c54f2218109527b0d710c46d7023fa2",
+    "collection/high_load.iperf.json": "2cdd1252d14a61297da32b2cdb3aaf6eabc1ea4419bab8cfd8b5b98f05aace98",
+    "collection/high_load.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/link_down.iperf.json": "00876f65ceda1aa94334fd0a8924bca380007ead00a63f16f8bc18723bbedd0b",
+    "collection/link_down.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/loss.iperf.json": "c1f1e23b4cb3d72c8ba25872074100c09fc0151ef4e35fca1ade54f243af014b",
+    "collection/loss.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/normal.iperf.json": "9d2b9e005e9defef04c48aace3e9c02817e47959ce0e06b243365451f3d79ed3",
+    "collection/normal.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/preflight.json": "68c4f67f2f8a56400b3ced689203b6444c81d94c482b46441611c38c9597a3cd",
+    "collection/recovery.iperf.json": "0eb1cfdf1bae7dd8eb6a28036a97bbe300bcf9afa8f585d17e000c3390b4353b",
+    "collection/recovery.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/run.json": "3f61b3c5c90e3d9b128b9dd0b0c335293d44401f407578b22afd45c2ce6c88f2",
+    "collection/warmup.iperf.json": "993366dd3880eed9998d05aa222ec91050f08483051b9d2a92dea141ac66b315",
+    "collection/warmup.iperf.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "config/prometheus.yml": "267e72301dcabb7cf7bc15a1593e76ab4c9058d38ac83cddb2903af50dbadea2",
+    "config/replay.yml": "4976928e33d092dcc86d454e604fccd9e99ee7af5bdf31c3d7034a8864215267",
+    "config/snmp.yml": "617271dced2eb76379e050e4c63e8eb8012f697909e8aa369a037871184f1b0f",
+    "config/topology.json": "d28052ee7783ea483f6d45c83dc7c06afee7496600e17f4cdaf685c32029f983",
+    "coverage.json": "5f9dc104a249bfd6a156a01a05167c2d1d64f46ca6d934a226a380e8f4071978",
+    "prometheus_metadata.json": "8c7d09b35e724b0af6ee1ef788aa30419e4d5b560772371c48c7df6ae6c757ca",
+    "reference_result.json": "d263cfc2fe57941963e1328a12a588e74a9a091ca02171b976f5f98c2d48e5f8",
+    "schema.json": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+    "series.jsonl": "c17379dbda3e3fc4d8ade8b23c3952b2f4c73b15e3471d09f2115bbba43a9c43",
+    "snapshot/01M971F0DDQGWJ62Y94K9D004C/chunks/000001": "4b93f6cfb0f2280305df8c3cdf1096ec84417220d01a1ba3995c53e136223da4",
+    "snapshot/01M971F0DDQGWJ62Y94K9D004C/index": "4d100f77bed43b8628fc3eb51d213e7a2de4000fe221a9d75cd755d1492bf3e1",
+    "snapshot/01M971F0DDQGWJ62Y94K9D004C/meta.json": "f62935f68423360a4a0199f6bcead1a62213e89c99b7bb93203e983d80d3b259",
+    "snapshot/01M971F0DDQGWJ62Y94K9D004C/tombstones": "abef5b6f54ecd8bf74c648edd3fd3f3044587f7f4539ad7eb283571b209914fb",
+    "snapshot/01M978AR1Q10V3S12M33GX3YJT/chunks/000001": "81decc25b3638f42dcfe05b91605e9ed8b89b42c4d6cbf904469457d3cca048a",
+    "snapshot/01M978AR1Q10V3S12M33GX3YJT/index": "ed4554e46d6099da51a87c9317a076df22867e3ef6ba5f79d84097d0624e932a",
+    "snapshot/01M978AR1Q10V3S12M33GX3YJT/meta.json": "3a7aa74427039de8fe150b2bad61e88382c6eab084930d3d2de6920d6d7f3451",
+    "snapshot/01M978AR1Q10V3S12M33GX3YJT/tombstones": "abef5b6f54ecd8bf74c648edd3fd3f3044587f7f4539ad7eb283571b209914fb",
+    "snapshot/01M97CEH6QB0TRV7WFKM1G9398/chunks/000001": "b97f1f04d4fd23ddb9c724d47037cfc8f99cd0eede0f31b083c694f095f43af2",
+    "snapshot/01M97CEH6QB0TRV7WFKM1G9398/index": "8420db8bbc239f40b34ab12c02c388ac2d515b31a56d5b3e51efe05f62b00245",
+    "snapshot/01M97CEH6QB0TRV7WFKM1G9398/meta.json": "cf9755d8d23b55f61c0f98f319503308b3c12d7b45a776de791a7166c63a09bb",
+    "snapshot/01M97CEH6QB0TRV7WFKM1G9398/tombstones": "abef5b6f54ecd8bf74c648edd3fd3f3044587f7f4539ad7eb283571b209914fb"
+  }
+}

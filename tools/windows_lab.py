@@ -1,6 +1,6 @@
 """Run the application on Windows; Linux is used only to collect captures.
 
-Downloads, replay copies, temporary files and logs stay inside runtime on E:.
+Downloads, replay copies, temporary files and logs stay inside the selected runtime directory.
 The original capture is verified and is never opened by Prometheus for writing.
 Only child processes recorded with their Windows creation identity can be stopped.
 """
@@ -66,8 +66,6 @@ def runtime_paths(runtime, capture=None):
         capture = Path(capture).expanduser().resolve()
         if runtime == capture or runtime.is_relative_to(capture):
             raise ValueError("Runtime must be outside the original capture; choose a sibling directory on E:")
-    if os.name == "nt" and runtime.drive.upper() == "C:":
-        raise ValueError("Runtime must be on E: or another data drive; C: is reserved for the operating system")
     for name in ("downloads", "temp", "logs", "replay", "models"):
         (runtime / name).mkdir(parents=True, exist_ok=True)
     return runtime
