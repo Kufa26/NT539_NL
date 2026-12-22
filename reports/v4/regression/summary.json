@@ -1,0 +1,62 @@
+{
+  "total": 80,
+  "answerable": {
+    "count": 80,
+    "exact_match": 80,
+    "exact_match_and_unit": 80
+  },
+  "nonempty_nonzero": {
+    "count": 62,
+    "exact_match": 62,
+    "exact_match_and_unit": 62
+  },
+  "semantic_slots_assessed": 0,
+  "semantic_slots_correct": 0,
+  "semantic_slots_on_answerable": {
+    "assessed": 0,
+    "correct": 0
+  },
+  "semantic_slots_on_guards": {
+    "assessed": 0,
+    "correct": 0
+  },
+  "clarification_count": 0,
+  "correct_clarifications": 0,
+  "correct_decisions": 80,
+  "status_counts": {
+    "success": 80
+  },
+  "model_calls": 0,
+  "median_latency_seconds": 0.016652100002829684,
+  "by_level": {
+    "L1": {
+      "count": 16,
+      "exact_match": 16,
+      "exact_match_and_unit": 16
+    },
+    "L2": {
+      "count": 16,
+      "exact_match": 16,
+      "exact_match_and_unit": 16
+    },
+    "L3": {
+      "count": 16,
+      "exact_match": 16,
+      "exact_match_and_unit": 16
+    },
+    "L4": {
+      "count": 16,
+      "exact_match": 16,
+      "exact_match_and_unit": 16
+    },
+    "L5": {
+      "count": 16,
+      "exact_match": 16,
+      "exact_match_and_unit": 16
+    }
+  },
+  "errors": [],
+  "official": false,
+  "evaluation_kind": "exposed_regression",
+  "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+}

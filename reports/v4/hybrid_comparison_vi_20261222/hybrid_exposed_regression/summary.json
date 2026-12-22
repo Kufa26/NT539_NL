@@ -1,0 +1,207 @@
+{
+  "total": 250,
+  "answerable": {
+    "count": 214,
+    "exact_match": 207,
+    "exact_match_and_unit": 207
+  },
+  "nonempty_nonzero": {
+    "count": 164,
+    "exact_match": 159,
+    "exact_match_and_unit": 159
+  },
+  "semantic_slots_assessed": 118,
+  "semantic_slots_correct": 107,
+  "semantic_slots_on_answerable": {
+    "assessed": 114,
+    "correct": 107
+  },
+  "semantic_slots_on_guards": {
+    "assessed": 4,
+    "correct": 0
+  },
+  "clarification_count": 36,
+  "correct_clarifications": 36,
+  "correct_decisions": 243,
+  "status_counts": {
+    "success": 207,
+    "needs_clarification": 43
+  },
+  "model_calls": 20,
+  "median_latency_seconds": 0.011389900000267517,
+  "by_level": {
+    "L1": {
+      "count": 28,
+      "exact_match": 28,
+      "exact_match_and_unit": 28
+    },
+    "L2": {
+      "count": 28,
+      "exact_match": 28,
+      "exact_match_and_unit": 28
+    },
+    "L3": {
+      "count": 28,
+      "exact_match": 28,
+      "exact_match_and_unit": 28
+    },
+    "L4": {
+      "count": 28,
+      "exact_match": 28,
+      "exact_match_and_unit": 28
+    },
+    "L5": {
+      "count": 28,
+      "exact_match": 28,
+      "exact_match_and_unit": 28
+    },
+    "operators": {
+      "count": 26,
+      "exact_match": 26,
+      "exact_match_and_unit": 26
+    },
+    "resources": {
+      "count": 12,
+      "exact_match": 12,
+      "exact_match_and_unit": 12
+    },
+    "robustness": {
+      "count": 20,
+      "exact_match": 20,
+      "exact_match_and_unit": 20
+    },
+    "v4_vi_fallback": {
+      "count": 16,
+      "exact_match": 9,
+      "exact_match_and_unit": 9
+    }
+  },
+  "errors": [
+    {
+      "id": "VI_FALLBACK_STORAGE_01",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "storage",
+          "actual": "unknown"
+        },
+        "operation": {
+          "expected": "ratio",
+          "actual": "instant"
+        },
+        "storage_descr": {
+          "expected": "/dev",
+          "actual": ""
+        },
+        "unit": {
+          "expected": "percent",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "unsupported_phrasing"
+    },
+    {
+      "id": "VI_FALLBACK_STORAGE_02",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "storage",
+          "actual": "unknown"
+        },
+        "operation": {
+          "expected": "ratio",
+          "actual": "instant"
+        },
+        "storage_descr": {
+          "expected": "/etc/hosts",
+          "actual": ""
+        },
+        "unit": {
+          "expected": "percent",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "unsupported_phrasing"
+    },
+    {
+      "id": "VI_FALLBACK_OPER_01",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "oper_status",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "unsupported_phrasing"
+    },
+    {
+      "id": "VI_FALLBACK_OPER_02",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "oper_status",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "unsupported_phrasing"
+    },
+    {
+      "id": "VI_FALLBACK_ADMIN_01",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "admin_status",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "unsupported_phrasing"
+    },
+    {
+      "id": "VI_FALLBACK_CAPACITY_02",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "capacity",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "model_evidence_conflict"
+    },
+    {
+      "id": "VI_FALLBACK_ERRORS_01",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "family": {
+          "expected": "errors",
+          "actual": "unknown"
+        },
+        "direction": {
+          "expected": "in",
+          "actual": ""
+        },
+        "operation": {
+          "expected": "increase",
+          "actual": "instant"
+        }
+      },
+      "intent_reason": "model_evidence_conflict"
+    }
+  ],
+  "official": false,
+  "evaluation_kind": "exposed_regression",
+  "code_sha256": "7b53279a5ae7f3b717b50c71ce9d4835095fbbbb25d81eb6eb42aea94bdc6b01"
+}

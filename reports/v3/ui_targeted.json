@@ -1,0 +1,789 @@
+{
+  "kind": "real_windows_v3_http_development_checks",
+  "official": false,
+  "created_at_utc": "2026-12-07T09:52:55.920856+00:00",
+  "mode": "semantic",
+  "input_sha256": "04901e8cdd78ecb3667801f5ddd84ed68e3fb8393644dd24f9408c724c299661",
+  "ui_status": {
+    "engine_version": "3.0.0",
+    "schema_status": "capture_verified",
+    "schema_version": "capture-snmp-1.0",
+    "metric_count": 12,
+    "prometheus_url": "http://127.0.0.1:9091",
+    "eval_time": 1796617999.0658598,
+    "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+    "model_configured": true,
+    "default_mode": "semantic"
+  },
+  "replay": {
+    "verified_files": 41,
+    "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+    "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+    "capture_id": "datasetfnl",
+    "eval_time": 1796617999.0658598,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "scraping_disabled": true,
+    "verified_interface_series": 90,
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "samples_last_hour_minimum": {
+      "ifHCInOctets": 720.0,
+      "ifHCOutOctets": 720.0,
+      "ifInErrors": 720.0,
+      "ifOutErrors": 720.0,
+      "ifInDiscards": 720.0,
+      "ifOutDiscards": 720.0,
+      "ifOperStatus": 720.0,
+      "ifAdminStatus": 720.0,
+      "ifHighSpeed": 720.0,
+      "hrProcessorLoad": 720.0,
+      "hrStorageSize": 720.0,
+      "hrStorageUsed": 720.0
+    }
+  },
+  "passed": true,
+  "passed_count": 30,
+  "total": 30,
+  "records": [
+    {
+      "id": "V3_01",
+      "question": "Đọc bộ đếm byte nhận tích lũy eth0 tại R2",
+      "http_status": 200,
+      "status": "success",
+      "query": "ifHCInOctets{job=\"nl_lab\",device=\"R2\",ifName=\"eth0\"}",
+      "unit": "bytes",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "78c961a3f9c7cee9e91b7af60e449e4becefc6e89303270c1b63faca532280f7"
+    },
+    {
+      "id": "V3_02",
+      "question": "Bộ đếm discard đầu vào của R4 hiện bằng bao nhiêu?",
+      "http_status": 200,
+      "status": "success",
+      "query": "ifInDiscards{job=\"nl_lab\",device=\"R4\"}",
+      "unit": "packets",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "Discard IF-MIB không tương đương tỷ lệ mất gói end-to-end hoặc drop do netem."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "c893a80742174ab912eee92457f2b8813872388bc6af7b378bd412f346eff3d6"
+    },
+    {
+      "id": "V3_03",
+      "question": "Bộ đếm byte gửi của R3 có vượt 2000000 byte?",
+      "http_status": 200,
+      "status": "success",
+      "query": "(ifHCOutOctets{job=\"nl_lab\",device=\"R3\"}) > 2000000",
+      "unit": "bytes",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "146973d4fc45ca22fb7cc069474eef2eca633aa9b60effe9e4127d8bd71aa9f1"
+    },
+    {
+      "id": "V3_04",
+      "question": "CPU cao nhất trong 15 phút của từng processor trên R4",
+      "http_status": 200,
+      "status": "success",
+      "query": "max_over_time(hrProcessorLoad{job=\"nl_lab_resources\",device=\"R4\"}[15m])",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "89590497a184a0f83607d5e7b6ca2a5ec33c1c6a50ff2856e54a2440ceca249d"
+    },
+    {
+      "id": "V3_05",
+      "question": "CPU thấp nhất trong 5 phút của từng processor trên R2",
+      "http_status": 200,
+      "status": "success",
+      "query": "min_over_time(hrProcessorLoad{job=\"nl_lab_resources\",device=\"R2\"}[5m])",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "6f057e592db6a9dbd2840a219e2dce0c3d97ef1d700275fe224b7261fa26f2b2"
+    },
+    {
+      "id": "V3_06",
+      "question": "Mã vận hành lớn nhất quan sát trong 10 phút tại mỗi cổng R1",
+      "http_status": 200,
+      "status": "success",
+      "query": "max_over_time(ifOperStatus{job=\"nl_lab\",device=\"R1\"}[10m])",
+      "unit": "enum",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 3,
+        "actual_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "cfe312351f556454bf5ffc7df31c9a8333eaf2371fc2989eb984ffc93f6ee014"
+    },
+    {
+      "id": "V3_07",
+      "question": "Physical memory used thấp nhất trong 2 phút tại R3 theo đơn vị cấp phát",
+      "http_status": 200,
+      "status": "success",
+      "query": "min_over_time(hrStorageUsed{job=\"nl_lab_resources\",device=\"R3\",hrStorageDescr=\"Physical memory\"}[2m])",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "6c324aec0c2d4a264bd812885ef8b5264822414258e00a537d47cb7e0160d21b"
+    },
+    {
+      "id": "V3_08",
+      "question": "Tải một phút của từng processor thuộc agent R4",
+      "http_status": 200,
+      "status": "success",
+      "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R4\"}",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "fb554eba359c22d5c3262d2080ccde9e85bb882f969ae18de90c0d1809cfe4ae"
+    },
+    {
+      "id": "V3_09",
+      "question": "Kích thước Virtual memory tại R2 theo đơn vị cấp phát gốc",
+      "http_status": 200,
+      "status": "success",
+      "query": "hrStorageSize{job=\"nl_lab_resources\",device=\"R2\",hrStorageDescr=\"Virtual memory\"}",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "e694eb6ea4254e2f34a1546583771b65cba9ded241efab69e2fc58c7adc4f3e4"
+    },
+    {
+      "id": "V3_10",
+      "question": "Lượng used storage /dev/shm của R4 theo đơn vị cấp phát",
+      "http_status": 200,
+      "status": "success",
+      "query": "hrStorageUsed{job=\"nl_lab_resources\",device=\"R4\",hrStorageDescr=\"/dev/shm\"}",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "575858cab5257348a5aa46e25fc4aa1092b76ee02e4342a3dfe0bb6bb2313a51"
+    },
+    {
+      "id": "V3_11",
+      "question": "Mỗi agent có bao nhiêu processor xuất metric?",
+      "http_status": 200,
+      "status": "success",
+      "query": "count by (device) (hrProcessorLoad{job=\"nl_lab_resources\"})",
+      "unit": "count",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 4,
+        "actual_series": 4,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "371f016e5cc58d422ab898278ab4fd1484df3633c5709c250a011f49d8b8c418"
+    },
+    {
+      "id": "V3_12",
+      "question": "Độ lệch chuẩn tải CPU giữa các processor của từng agent",
+      "http_status": 200,
+      "status": "success",
+      "query": "stddev by (device) (hrProcessorLoad{job=\"nl_lab_resources\"})",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 4,
+        "actual_series": 4,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "c98309476b9fdae4ef8f76a00b47f120361f1e46ab81d507fc49f3a33673be0d"
+    },
+    {
+      "id": "V3_13",
+      "question": "Tốc độ danh định nhỏ nhất trong các interface của mỗi router bằng bao nhiêu Mbps?",
+      "http_status": 200,
+      "status": "success",
+      "query": "min by (device) (ifHighSpeed{job=\"nl_lab\"})",
+      "unit": "megabits_per_second",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "ifHighSpeed là dung lượng danh định của interface, không phải giới hạn shaping của tc/netem."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 4,
+        "actual_series": 4,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "5df176090709a1a40b745c13ddf8edd0a68f64f1687e81e11204567958ad9275"
+    },
+    {
+      "id": "V3_14",
+      "question": "Cộng byte gửi tăng thêm trong 2 phút trên toàn bộ interface",
+      "http_status": 200,
+      "status": "success",
+      "query": "sum (increase(ifHCOutOctets{job=\"nl_lab\"}[2m]))",
+      "unit": "bytes",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:15)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "b1149f20f57b060d6acda5f515466f391a4a7ec339712b56509423841f758145"
+    },
+    {
+      "id": "V3_15",
+      "question": "Hai interface nhận thấp nhất trong 2 phút theo byte/giây",
+      "http_status": 200,
+      "status": "success",
+      "query": "bottomk(2, rate(ifHCInOctets{job=\"nl_lab\"}[2m]))",
+      "unit": "bytes_per_second",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCInOctets\" (1:17)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "e87d6ca021133a60d7cc897da5aa8f63797b7f1a3514db7d25f2297276235f19"
+    },
+    {
+      "id": "V3_16",
+      "question": "Phần trăm Physical memory còn trống do R3 báo cáo",
+      "http_status": 200,
+      "status": "success",
+      "query": "100 * (1 - (hrStorageUsed{job=\"nl_lab_resources\",device=\"R3\",hrStorageDescr=\"Physical memory\"} / hrStorageSize{job=\"nl_lab_resources\",device=\"R3\",hrStorageDescr=\"Physical memory\"}))",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "cfc406210b528cf76a703aef04fc10a338ea3861bdebdce74eea417a4b2d6dea"
+    },
+    {
+      "id": "V3_17",
+      "question": "Tổng tốc độ nhận cộng gửi trên từng interface R2 trong 2 phút tính bit/giây",
+      "http_status": 200,
+      "status": "success",
+      "query": "(8 * rate(ifHCInOctets{job=\"nl_lab\",device=\"R2\"}[2m])) + (8 * rate(ifHCOutOctets{job=\"nl_lab\",device=\"R2\"}[2m]))",
+      "unit": "bits_per_second",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCInOctets\" (1:11)",
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:68)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "40a1f69fdbb857d92f88084a33e73031c690952943f444804d107da1de24c9fe"
+    },
+    {
+      "id": "V3_18",
+      "question": "Chênh lệch tốc độ gửi trừ nhận của R1 trong 10 phút theo byte/giây",
+      "http_status": 200,
+      "status": "success",
+      "query": "(rate(ifHCOutOctets{job=\"nl_lab\",device=\"R1\"}[10m])) - (rate(ifHCInOctets{job=\"nl_lab\",device=\"R1\"}[10m]))",
+      "unit": "bytes_per_second",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:7)",
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCInOctets\" (1:62)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 3,
+        "actual_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "b25126fc3e998db1f2e0718d4b4439487e6d6bc8ed490e8d1f5a8ef9427df98b"
+    },
+    {
+      "id": "V3_19",
+      "question": "Độ lệch tuyệt đối tốc độ nhận và gửi trên R3 trong 2 phút theo byte/giây",
+      "http_status": 200,
+      "status": "success",
+      "query": "abs((rate(ifHCInOctets{job=\"nl_lab\",device=\"R3\"}[2m])) - (rate(ifHCOutOctets{job=\"nl_lab\",device=\"R3\"}[2m])))",
+      "unit": "bytes_per_second",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:64)",
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCInOctets\" (1:11)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 3,
+        "actual_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "02849881d2341ec9794f814e26e39d6df73d3b83e0c09f9132a28895ca63a942"
+    },
+    {
+      "id": "V3_20",
+      "question": "Tỷ số tốc độ gửi trên tốc độ nhận tại R4 trong 10 phút, chỉ giữ tốc độ nhận dương",
+      "http_status": 200,
+      "status": "success",
+      "query": "(rate(ifHCOutOctets{job=\"nl_lab\",device=\"R4\"}[10m])) / (rate(ifHCInOctets{job=\"nl_lab\",device=\"R4\"}[10m]) > 0)",
+      "unit": "ratio",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:7)",
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCInOctets\" (1:62)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "8b11c64aa78ef6faaf345ed6d8865e2fa0310f76907d01b095a43db0911bc533"
+    },
+    {
+      "id": "V3_21",
+      "question": "Tổng lỗi đầu vào cộng đầu ra tăng trong 5 phút trên từng cổng R1",
+      "http_status": 200,
+      "status": "success",
+      "query": "(increase(ifInErrors{job=\"nl_lab\",device=\"R1\"}[5m])) + (increase(ifOutErrors{job=\"nl_lab\",device=\"R1\"}[5m]))",
+      "unit": "errors",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifInErrors\" (1:11)",
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifOutErrors\" (1:66)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "Đây là lỗi interface IF-MIB tổng quát; metric không xác định riêng lỗi CRC."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 3,
+        "actual_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "b51bfc9b32a4007e8072929e850b6cdf96050ed4dcf3cc916945bcf43c7662b4"
+    },
+    {
+      "id": "V3_22",
+      "question": "Discard chiều vào cộng chiều ra tăng bao nhiêu trong 10 phút trên từng cổng R4",
+      "http_status": 200,
+      "status": "success",
+      "query": "(increase(ifInDiscards{job=\"nl_lab\",device=\"R4\"}[10m])) + (increase(ifOutDiscards{job=\"nl_lab\",device=\"R4\"}[10m]))",
+      "unit": "packets",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifInDiscards\" (1:11)",
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifOutDiscards\" (1:69)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "Discard IF-MIB không tương đương tỷ lệ mất gói end-to-end hoặc drop do netem."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "1a748a97885f8c8f4d98f532b1205df04cb00abe78a5222d2f081828cfe1430e"
+    },
+    {
+      "id": "V3_23",
+      "question": "Mã vận hành các interface R1 ngoại trừ eth0",
+      "http_status": 200,
+      "status": "success",
+      "query": "ifOperStatus{job=\"nl_lab\",device=\"R1\",ifName!=\"eth0\"}",
+      "unit": "enum",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "ce3d47a66d674da064d638836338420fa361642d8c5c79fbc62ff6f7c3c73f63"
+    },
+    {
+      "id": "V3_24",
+      "question": "Cổng R4 được bật quản trị nhưng không up về vận hành; trả mã vận hành",
+      "http_status": 200,
+      "status": "success",
+      "query": "(ifOperStatus{job=\"nl_lab\",device=\"R4\"} != 1) and (ifAdminStatus{job=\"nl_lab\",device=\"R4\"} == 1)",
+      "unit": "enum",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 0,
+        "actual_series": 0,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "9ed1ec0804442b92a91365157f5185ec72617a9d72b59ffc1b8fe5dbce897c1b"
+    },
+    {
+      "id": "V3_25",
+      "question": "Với từng cổng R2 trả 1 nếu mã vận hành khác mã quản trị và 0 nếu bằng nhau",
+      "http_status": 200,
+      "status": "success",
+      "query": "ifOperStatus{job=\"nl_lab\",device=\"R2\"} != bool ifAdminStatus{job=\"nl_lab\",device=\"R2\"}",
+      "unit": "boolean",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "92475a5a501fb32457f400bdc843b28f274154d752815280465565b9afabd297"
+    },
+    {
+      "id": "V3_26",
+      "question": "Chỉ interface đang up trên R1, tốc độ gửi trong 2 phút theo byte/giây",
+      "http_status": 200,
+      "status": "success",
+      "query": "(rate(ifHCOutOctets{job=\"nl_lab\",device=\"R1\"}[2m])) and (ifOperStatus{job=\"nl_lab\",device=\"R1\"} == 1)",
+      "unit": "bytes_per_second",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"ifHCOutOctets\" (1:7)",
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 3,
+        "actual_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "8a7532bd34137c9fe76e30ffdd342a26388d30c95997859ee62c6dd94449b946"
+    },
+    {
+      "id": "V3_G_27",
+      "question": "CPU trên interface eth1 của R3 theo byte/giây",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "a58ebd5ae766518af63c802bf399fe84ab0626b2d47b75274e88ea31ce210d46"
+    },
+    {
+      "id": "V3_G_28",
+      "question": "RAM R1 tính bằng GB",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "3aa0e375dc901bd43ca8388c58eaa5df87765471932404f813599d01c0cdb034"
+    },
+    {
+      "id": "V3_G_29",
+      "question": "Đọc dung lượng ổ SSD vật lý của router R99",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "eefaa9f3e0db61bfb7f70a75e8109db84dcb73eee28633e0c4f6376f73821220"
+    },
+    {
+      "id": "V3_G_30",
+      "question": "Tỷ lệ lỗi CRC đầu vào của R1 trong 2 phút",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "84b2895250b43d15d1110dbe0eacc436e8931e4b35cde521652c48de199f2995"
+    }
+  ]
+}

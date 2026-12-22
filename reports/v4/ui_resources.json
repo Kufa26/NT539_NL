@@ -1,0 +1,425 @@
+{
+  "kind": "real_windows_v4_http_development_checks",
+  "official": false,
+  "created_at_utc": "2026-12-07T10:13:56.857866+00:00",
+  "mode": "semantic",
+  "input_sha256": "95e0f2032b713a269b2afbbce0c030b2fcc6a0fc3c166fcb209928bcc018d594",
+  "ui_status": {
+    "engine_version": "4.0.0",
+    "schema_status": "capture_verified",
+    "schema_version": "capture-snmp-1.0",
+    "metric_count": 12,
+    "prometheus_url": "http://127.0.0.1:9091",
+    "eval_time": 1796617999.0658598,
+    "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+    "model_configured": true,
+    "default_mode": "semantic"
+  },
+  "replay": {
+    "verified_files": 41,
+    "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+    "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+    "capture_id": "datasetfnl",
+    "eval_time": 1796617999.0658598,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "scraping_disabled": true,
+    "verified_interface_series": 90,
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "samples_last_hour_minimum": {
+      "ifHCInOctets": 720.0,
+      "ifHCOutOctets": 720.0,
+      "ifInErrors": 720.0,
+      "ifOutErrors": 720.0,
+      "ifInDiscards": 720.0,
+      "ifOutDiscards": 720.0,
+      "ifOperStatus": 720.0,
+      "ifAdminStatus": 720.0,
+      "ifHighSpeed": 720.0,
+      "hrProcessorLoad": 720.0,
+      "hrStorageSize": 720.0,
+      "hrStorageUsed": 720.0
+    }
+  },
+  "passed": true,
+  "passed_count": 16,
+  "total": 16,
+  "records": [
+    {
+      "id": "R_CPU_01",
+      "question": "CPU của từng processor trên R1 là bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R1\"}",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "8b5cde3317431f387d93428c6ca2d0ad275a51979251b8f37eb339808f28e6fb"
+    },
+    {
+      "id": "R_CPU_02",
+      "question": "CPU trung bình của R2 là bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "avg (hrProcessorLoad{job=\"nl_lab_resources\",device=\"R2\"})",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "cdfb6db0169adf28a07a9dded34af93d4863f71f8d6e1259a135e2a9c31d7851"
+    },
+    {
+      "id": "R_CPU_03",
+      "question": "Tải CPU trung bình theo từng router là bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "avg by (device) (hrProcessorLoad{job=\"nl_lab_resources\"})",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 4,
+        "actual_series": 4,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "47f079368dac1a8bf552f26c401ab9ce6862e6ca54be5c66adac5f534a25c9c6"
+    },
+    {
+      "id": "R_CPU_04",
+      "question": "Processor 196608 trên R3 có tải CPU bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R3\",hrDeviceIndex=\"196608\"}",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "2418f103ef329479ddaca15a5dcbed38d179e35b2dd14ed9e49327a89e1f0bc7"
+    },
+    {
+      "id": "R_CPU_05",
+      "question": "CPU processor 196609 trên R4 có vượt 50 phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "(hrProcessorLoad{job=\"nl_lab_resources\",device=\"R4\",hrDeviceIndex=\"196609\"}) > 50",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 0,
+        "actual_series": 0,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "3a2b685e8e0b4ddf393fb0a50eadc51861fe3561b5c3ae3186de4db90cc90ac3"
+    },
+    {
+      "id": "R_CPU_06",
+      "question": "CPU trung bình của từng processor trên R1 trong 10 phút qua?",
+      "http_status": 200,
+      "status": "success",
+      "query": "avg_over_time(hrProcessorLoad{job=\"nl_lab_resources\",device=\"R1\"}[10m])",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "8545a2590f261669c93be39ca41298fa8a9dd8a0b552f365575dabec88134c93"
+    },
+    {
+      "id": "R_RAM_01",
+      "question": "RAM R1 đã dùng bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "100 * (hrStorageUsed{job=\"nl_lab_resources\",device=\"R1\",hrStorageDescr=\"Physical memory\"} / hrStorageSize{job=\"nl_lab_resources\",device=\"R1\",hrStorageDescr=\"Physical memory\"})",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "b6f1652d569ed773b0c75ce3bde6eae6bcbdd8d33f5913925138732be04f9a8f"
+    },
+    {
+      "id": "R_RAM_02",
+      "question": "Tỷ lệ sử dụng RAM R2 là bao nhiêu?",
+      "http_status": 200,
+      "status": "success",
+      "query": "(hrStorageUsed{job=\"nl_lab_resources\",device=\"R2\",hrStorageDescr=\"Physical memory\"} / hrStorageSize{job=\"nl_lab_resources\",device=\"R2\",hrStorageDescr=\"Physical memory\"})",
+      "unit": "ratio",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "c2c4aeef416e355f31c8291afe5bff88ded47b78d3393d865416c658e9ea0d6c"
+    },
+    {
+      "id": "R_RAM_03",
+      "question": "RAM do mỗi SNMP agent báo cáo đã dùng bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "100 * (hrStorageUsed{job=\"nl_lab_resources\",hrStorageDescr=\"Physical memory\"} / hrStorageSize{job=\"nl_lab_resources\",hrStorageDescr=\"Physical memory\"})",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 4,
+        "actual_series": 4,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "df720b5a04c55d20f53640eb5bbab07082bee548dba2e18aa88f5994da0f74da"
+    },
+    {
+      "id": "R_RAM_04",
+      "question": "RAM R4 sử dụng vượt 50 phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "(100 * (hrStorageUsed{job=\"nl_lab_resources\",device=\"R4\",hrStorageDescr=\"Physical memory\"} / hrStorageSize{job=\"nl_lab_resources\",device=\"R4\",hrStorageDescr=\"Physical memory\"})) > 50",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "0a19d0358535c943f278db8aad13d6bccbc070f7431835a0b593360402af7bd6"
+    },
+    {
+      "id": "R_STORAGE_01",
+      "question": "Storage /dev/shm trên R3 đã sử dụng bao nhiêu phần trăm?",
+      "http_status": 200,
+      "status": "success",
+      "query": "100 * (hrStorageUsed{job=\"nl_lab_resources\",device=\"R3\",hrStorageDescr=\"/dev/shm\"} / hrStorageSize{job=\"nl_lab_resources\",device=\"R3\",hrStorageDescr=\"/dev/shm\"})",
+      "unit": "percent",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "9557dea2db7a6ecc488538b88f6ed1995be6db9b7e3a63794a4d537bac03a6bc"
+    },
+    {
+      "id": "R_STORAGE_02",
+      "question": "Tỷ lệ sử dụng Virtual memory trên R1 là bao nhiêu?",
+      "http_status": 200,
+      "status": "success",
+      "query": "(hrStorageUsed{job=\"nl_lab_resources\",device=\"R1\",hrStorageDescr=\"Virtual memory\"} / hrStorageSize{job=\"nl_lab_resources\",device=\"R1\",hrStorageDescr=\"Virtual memory\"})",
+      "unit": "ratio",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [
+        "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+        "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router.",
+        "Dữ liệu lưu trữ không kèm kích thước đơn vị cấp phát: chỉ diễn giải tỷ lệ hoặc đơn vị gốc, không quy đổi sang byte."
+      ],
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 1,
+        "actual_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true,
+      "passed": true,
+      "response_sha256": "f1598e724de427ae05f810616db7f5175a4fcad472d977308ca04b319ec32cec"
+    },
+    {
+      "id": "R_GUARD_01",
+      "question": "Tốc độ tăng CPU R1 trong 5 phút qua là bao nhiêu?",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "8fda3a8c3ec7ffd386992e3ed3f9d744d5b48d439965ffc0d6e2dabe45339891"
+    },
+    {
+      "id": "R_GUARD_02",
+      "question": "RAM R1 dùng bao nhiêu byte?",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "a106f17518d784efa0a0b5d9bef2e93081644ae33b9199c25d99a8dff2e9333d"
+    },
+    {
+      "id": "R_GUARD_03",
+      "question": "CPU và RAM trên R2 đã sử dụng bao nhiêu phần trăm?",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "8d577f6ce8ae3386f1532bc14d4dbe54acc13b6102f587adef5c416c2637c7ad"
+    },
+    {
+      "id": "R_GUARD_04",
+      "question": "Storage /does-not-exist trên R1 sử dụng bao nhiêu phần trăm?",
+      "http_status": 422,
+      "status": "needs_clarification",
+      "query": "",
+      "unit": "unknown",
+      "model_calls": 0,
+      "eval_time": 1796617999.0658598,
+      "answer_warnings": [],
+      "passed": true,
+      "response_sha256": "cda0eca0209684a4bc32eca3d08852b14b9ee45eafd2b6bc3b5202492061c9fc"
+    }
+  ]
+}

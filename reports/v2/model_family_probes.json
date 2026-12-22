@@ -1,0 +1,660 @@
+{
+  "kind": "development_family_assist_probe",
+  "not_benchmark": true,
+  "review_status": "authored_expected_interpretations; not_independent_human_gold",
+  "rows": [
+    {
+      "question": "Mức bận của bộ xử lí trên R1?",
+      "gold_query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R1\"}",
+      "expected_unit": "percent",
+      "prediction": {
+        "engine_version": "2.0.0",
+        "question": "Mức bận của bộ xử lí trên R1?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "hybrid",
+        "source": "model_intent",
+        "status": "success",
+        "answer": {
+          "message": "• device=R1, hrDeviceIndex=196608, instance=10.10.1.1:161, job=nl_lab_resources: 14 %\n• device=R1, hrDeviceIndex=196609, instance=10.10.1.1:161, job=nl_lab_resources: 11 %",
+          "eval_time": "2026-12-07T04:33:19.065860+00:00",
+          "warnings": [
+            "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+            "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+          ]
+        },
+        "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R1\"}",
+        "unit": "percent",
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "window_seconds": 0,
+        "intent": {
+          "family": "cpu",
+          "direction": "",
+          "operation": "instant",
+          "devices": [
+            "R1"
+          ],
+          "interfaces": [],
+          "window_seconds": 0,
+          "aggregation": "",
+          "group_by": [],
+          "operator": "",
+          "threshold": null,
+          "compare_direction": "",
+          "rank": "",
+          "k": 0,
+          "unit": "percent",
+          "storage_descr": "",
+          "resource_index": "",
+          "time_aggregation": "",
+          "needs_clarification": false,
+          "reason": "",
+          "message": "",
+          "evidence": {
+            "normalized_question": "muc ban cua bo xu li tren r1?",
+            "parser": "model-family-assist-v2",
+            "assumptions": [],
+            "messages_sha256": "49871131c40c3198533652c109ef670fb20c53b03bb05551772ef77d1dbf83d7",
+            "model_family": "cpu",
+            "evidence_span": "Mức bận của bộ xử lí trên R1?",
+            "model_supplied_executable_slots": false
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "stage": "interpret",
+            "source": "semantic",
+            "intent": {
+              "family": "unknown",
+              "direction": "",
+              "operation": "instant",
+              "devices": [
+                "R1"
+              ],
+              "interfaces": [],
+              "window_seconds": 0,
+              "aggregation": "",
+              "group_by": [],
+              "operator": "",
+              "threshold": null,
+              "compare_direction": "",
+              "rank": "",
+              "k": 0,
+              "unit": "unknown",
+              "storage_descr": "",
+              "resource_index": "",
+              "time_aggregation": "",
+              "needs_clarification": true,
+              "reason": "unsupported_phrasing",
+              "message": "Chưa nhận diện chắc chắn metric. Hãy nêu trạng thái, chiều gửi/nhận, CPU hoặc bộ nhớ và khoảng thời gian nếu cần.",
+              "evidence": {
+                "normalized_question": "muc ban cua bo xu li tren r1?",
+                "parser": "semantic-v2",
+                "assumptions": []
+              }
+            },
+            "status": "needs_clarification"
+          },
+          {
+            "attempt": 2,
+            "stage": "interpret",
+            "source": "model_intent",
+            "model_call_attempted": true,
+            "intent": {
+              "family": "cpu",
+              "direction": "",
+              "operation": "instant",
+              "devices": [
+                "R1"
+              ],
+              "interfaces": [],
+              "window_seconds": 0,
+              "aggregation": "",
+              "group_by": [],
+              "operator": "",
+              "threshold": null,
+              "compare_direction": "",
+              "rank": "",
+              "k": 0,
+              "unit": "percent",
+              "storage_descr": "",
+              "resource_index": "",
+              "time_aggregation": "",
+              "needs_clarification": false,
+              "reason": "",
+              "message": "",
+              "evidence": {
+                "normalized_question": "muc ban cua bo xu li tren r1?",
+                "parser": "model-family-assist-v2",
+                "assumptions": [],
+                "messages_sha256": "49871131c40c3198533652c109ef670fb20c53b03bb05551772ef77d1dbf83d7",
+                "model_family": "cpu",
+                "evidence_span": "Mức bận của bộ xử lí trên R1?",
+                "model_supplied_executable_slots": false
+              }
+            },
+            "model_response": {
+              "content": "{\"family\": \"cpu\", \"evidence_span\": \"Mức bận của bộ xử lí trên R1?\", \"needs_clarification\": false, \"message\": \"\"}",
+              "model": "qwen2.5:3b-instruct-q4_k_m",
+              "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+              "prompt_tokens": 171,
+              "completion_tokens": 39,
+              "latency_seconds": 1.8157522000001336,
+              "messages_sha256": "49871131c40c3198533652c109ef670fb20c53b03bb05551772ef77d1dbf83d7",
+              "options": {
+                "temperature": 0,
+                "seed": 7,
+                "num_predict": 1024,
+                "num_ctx": 16384
+              },
+              "output_contract": "typed_intent_json_schema"
+            },
+            "status": "interpreted"
+          },
+          {
+            "attempt": 3,
+            "stage": "compile",
+            "source": "trusted_compiler",
+            "generation": {
+              "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R1\"}",
+              "unit": "percent",
+              "metrics": [
+                "hrProcessorLoad"
+              ],
+              "window_seconds": 0,
+              "needs_clarification": false,
+              "message": "Semantic intent compiler v2"
+            },
+            "status": "validated",
+            "schema_validation": "passed"
+          },
+          {
+            "attempt": 4,
+            "stage": "execute",
+            "source": "prometheus",
+            "status": "executed",
+            "result_type": "vector",
+            "result_count": 2,
+            "warnings": [
+              "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+              "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+            ]
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "execution_result": {
+          "resultType": "vector",
+          "result": [
+            {
+              "metric": {
+                "__name__": "hrProcessorLoad",
+                "device": "R1",
+                "hrDeviceIndex": "196608",
+                "instance": "10.10.1.1:161",
+                "job": "nl_lab_resources"
+              },
+              "value": [
+                1796617999.066,
+                "14"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "hrProcessorLoad",
+                "device": "R1",
+                "hrDeviceIndex": "196609",
+                "instance": "10.10.1.1:161",
+                "job": "nl_lab_resources"
+              },
+              "value": [
+                1796617999.066,
+                "11"
+              ]
+            }
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b-instruct-q4_k_m",
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "options": {
+            "temperature": 0,
+            "seed": 7,
+            "num_predict": 1024,
+            "num_ctx": 16384
+          },
+          "server_version": "0.40.16",
+          "output_contract": "json_schema"
+        },
+        "model_calls": 1,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "latency_seconds": 1.8720495000015944
+      },
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true
+    },
+    {
+      "question": "Processing load on R2?",
+      "gold_query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R2\"}",
+      "expected_unit": "percent",
+      "prediction": {
+        "engine_version": "2.0.0",
+        "question": "Processing load on R2?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "hybrid",
+        "source": "model_intent",
+        "status": "success",
+        "answer": {
+          "message": "• device=R2, hrDeviceIndex=196608, instance=10.0.12.2:161, job=nl_lab_resources: 13 %\n• device=R2, hrDeviceIndex=196609, instance=10.0.12.2:161, job=nl_lab_resources: 11 %",
+          "eval_time": "2026-12-07T04:33:19.065860+00:00",
+          "warnings": [
+            "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+            "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+          ]
+        },
+        "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R2\"}",
+        "unit": "percent",
+        "metrics": [
+          "hrProcessorLoad"
+        ],
+        "window_seconds": 0,
+        "intent": {
+          "family": "cpu",
+          "direction": "",
+          "operation": "instant",
+          "devices": [
+            "R2"
+          ],
+          "interfaces": [],
+          "window_seconds": 0,
+          "aggregation": "",
+          "group_by": [],
+          "operator": "",
+          "threshold": null,
+          "compare_direction": "",
+          "rank": "",
+          "k": 0,
+          "unit": "percent",
+          "storage_descr": "",
+          "resource_index": "",
+          "time_aggregation": "",
+          "needs_clarification": false,
+          "reason": "",
+          "message": "",
+          "evidence": {
+            "normalized_question": "processing load on r2?",
+            "parser": "model-family-assist-v2",
+            "assumptions": [],
+            "messages_sha256": "f488e71b18deafb3cf0beac55d5db3fc4f3e56dec37268c438e6774efcfc3f41",
+            "model_family": "cpu",
+            "evidence_span": "Processing load on R2?",
+            "model_supplied_executable_slots": false
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "stage": "interpret",
+            "source": "semantic",
+            "intent": {
+              "family": "unknown",
+              "direction": "",
+              "operation": "instant",
+              "devices": [
+                "R2"
+              ],
+              "interfaces": [],
+              "window_seconds": 0,
+              "aggregation": "",
+              "group_by": [],
+              "operator": "",
+              "threshold": null,
+              "compare_direction": "",
+              "rank": "",
+              "k": 0,
+              "unit": "unknown",
+              "storage_descr": "",
+              "resource_index": "",
+              "time_aggregation": "",
+              "needs_clarification": true,
+              "reason": "unsupported_phrasing",
+              "message": "Chưa nhận diện chắc chắn metric. Hãy nêu trạng thái, chiều gửi/nhận, CPU hoặc bộ nhớ và khoảng thời gian nếu cần.",
+              "evidence": {
+                "normalized_question": "processing load on r2?",
+                "parser": "semantic-v2",
+                "assumptions": []
+              }
+            },
+            "status": "needs_clarification"
+          },
+          {
+            "attempt": 2,
+            "stage": "interpret",
+            "source": "model_intent",
+            "model_call_attempted": true,
+            "intent": {
+              "family": "cpu",
+              "direction": "",
+              "operation": "instant",
+              "devices": [
+                "R2"
+              ],
+              "interfaces": [],
+              "window_seconds": 0,
+              "aggregation": "",
+              "group_by": [],
+              "operator": "",
+              "threshold": null,
+              "compare_direction": "",
+              "rank": "",
+              "k": 0,
+              "unit": "percent",
+              "storage_descr": "",
+              "resource_index": "",
+              "time_aggregation": "",
+              "needs_clarification": false,
+              "reason": "",
+              "message": "",
+              "evidence": {
+                "normalized_question": "processing load on r2?",
+                "parser": "model-family-assist-v2",
+                "assumptions": [],
+                "messages_sha256": "f488e71b18deafb3cf0beac55d5db3fc4f3e56dec37268c438e6774efcfc3f41",
+                "model_family": "cpu",
+                "evidence_span": "Processing load on R2?",
+                "model_supplied_executable_slots": false
+              }
+            },
+            "model_response": {
+              "content": "{\"family\": \"cpu\", \"evidence_span\": \"Processing load on R2?\", \"needs_clarification\": false, \"message\": \"\"}",
+              "model": "qwen2.5:3b-instruct-q4_k_m",
+              "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+              "prompt_tokens": 165,
+              "completion_tokens": 33,
+              "latency_seconds": 0.9247728000009374,
+              "messages_sha256": "f488e71b18deafb3cf0beac55d5db3fc4f3e56dec37268c438e6774efcfc3f41",
+              "options": {
+                "temperature": 0,
+                "seed": 7,
+                "num_predict": 1024,
+                "num_ctx": 16384
+              },
+              "output_contract": "typed_intent_json_schema"
+            },
+            "status": "interpreted"
+          },
+          {
+            "attempt": 3,
+            "stage": "compile",
+            "source": "trusted_compiler",
+            "generation": {
+              "query": "hrProcessorLoad{job=\"nl_lab_resources\",device=\"R2\"}",
+              "unit": "percent",
+              "metrics": [
+                "hrProcessorLoad"
+              ],
+              "window_seconds": 0,
+              "needs_clarification": false,
+              "message": "Semantic intent compiler v2"
+            },
+            "status": "validated",
+            "schema_validation": "passed"
+          },
+          {
+            "attempt": 4,
+            "stage": "execute",
+            "source": "prometheus",
+            "status": "executed",
+            "result_type": "vector",
+            "result_count": 2,
+            "warnings": [
+              "Kết quả phản ánh snapshot tại 2026-12-07T04:33:19.065860+00:00, không phải trạng thái mạng đang chạy hiện tại.",
+              "CPU/storage là dữ liệu HOST-RESOURCES-MIB của SNMP agent, có thể dùng chung tài nguyên host; không phải phần cứng độc lập của từng router."
+            ]
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "execution_result": {
+          "resultType": "vector",
+          "result": [
+            {
+              "metric": {
+                "__name__": "hrProcessorLoad",
+                "device": "R2",
+                "hrDeviceIndex": "196608",
+                "instance": "10.0.12.2:161",
+                "job": "nl_lab_resources"
+              },
+              "value": [
+                1796617999.066,
+                "13"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "hrProcessorLoad",
+                "device": "R2",
+                "hrDeviceIndex": "196609",
+                "instance": "10.0.12.2:161",
+                "job": "nl_lab_resources"
+              },
+              "value": [
+                1796617999.066,
+                "11"
+              ]
+            }
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b-instruct-q4_k_m",
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "options": {
+            "temperature": 0,
+            "seed": 7,
+            "num_predict": 1024,
+            "num_ctx": 16384
+          },
+          "server_version": "0.40.16",
+          "output_contract": "json_schema"
+        },
+        "model_calls": 1,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "latency_seconds": 0.9282882000006794
+      },
+      "comparison": {
+        "matched": true,
+        "reason": "exact_match",
+        "expected_series": 2,
+        "actual_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "value_mismatches": []
+      },
+      "unit_correct": true
+    },
+    {
+      "question": "Is R3 eth1 alive?",
+      "gold_query": "ifOperStatus{job=\"nl_lab\",device=\"R3\",ifName=\"eth1\"}",
+      "expected_unit": "enum",
+      "prediction": {
+        "engine_version": "2.0.0",
+        "question": "Is R3 eth1 alive?",
+        "eval_time": 1796617999.0658598,
+        "eval_time_utc": "2026-12-07T04:33:19.065860+00:00",
+        "mode": "hybrid",
+        "source": "model_intent",
+        "status": "needs_clarification",
+        "answer": {
+          "message": "The question does not provide clear evidence span that matches any of the given families."
+        },
+        "query": "",
+        "unit": "unknown",
+        "metrics": [],
+        "window_seconds": 0,
+        "intent": {
+          "family": "unknown",
+          "direction": "",
+          "operation": "instant",
+          "devices": [
+            "R3"
+          ],
+          "interfaces": [
+            "eth1"
+          ],
+          "window_seconds": 0,
+          "aggregation": "",
+          "group_by": [],
+          "operator": "",
+          "threshold": null,
+          "compare_direction": "",
+          "rank": "",
+          "k": 0,
+          "unit": "unknown",
+          "storage_descr": "",
+          "resource_index": "",
+          "time_aggregation": "",
+          "needs_clarification": true,
+          "reason": "unsupported_phrasing",
+          "message": "The question does not provide clear evidence span that matches any of the given families.",
+          "evidence": {
+            "normalized_question": "is r3 eth1 alive?",
+            "parser": "semantic-v2",
+            "assumptions": []
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "stage": "interpret",
+            "source": "semantic",
+            "intent": {
+              "family": "unknown",
+              "direction": "",
+              "operation": "instant",
+              "devices": [
+                "R3"
+              ],
+              "interfaces": [
+                "eth1"
+              ],
+              "window_seconds": 0,
+              "aggregation": "",
+              "group_by": [],
+              "operator": "",
+              "threshold": null,
+              "compare_direction": "",
+              "rank": "",
+              "k": 0,
+              "unit": "unknown",
+              "storage_descr": "",
+              "resource_index": "",
+              "time_aggregation": "",
+              "needs_clarification": true,
+              "reason": "unsupported_phrasing",
+              "message": "Chưa nhận diện chắc chắn metric. Hãy nêu trạng thái, chiều gửi/nhận, CPU hoặc bộ nhớ và khoảng thời gian nếu cần.",
+              "evidence": {
+                "normalized_question": "is r3 eth1 alive?",
+                "parser": "semantic-v2",
+                "assumptions": []
+              }
+            },
+            "status": "needs_clarification"
+          },
+          {
+            "attempt": 2,
+            "stage": "interpret",
+            "source": "model_intent",
+            "model_call_attempted": true,
+            "intent": {
+              "family": "unknown",
+              "direction": "",
+              "operation": "instant",
+              "devices": [
+                "R3"
+              ],
+              "interfaces": [
+                "eth1"
+              ],
+              "window_seconds": 0,
+              "aggregation": "",
+              "group_by": [],
+              "operator": "",
+              "threshold": null,
+              "compare_direction": "",
+              "rank": "",
+              "k": 0,
+              "unit": "unknown",
+              "storage_descr": "",
+              "resource_index": "",
+              "time_aggregation": "",
+              "needs_clarification": true,
+              "reason": "unsupported_phrasing",
+              "message": "The question does not provide clear evidence span that matches any of the given families.",
+              "evidence": {
+                "normalized_question": "is r3 eth1 alive?",
+                "parser": "semantic-v2",
+                "assumptions": []
+              }
+            },
+            "model_response": {
+              "content": "{\"family\": \"oper_status\", \"evidence_span\": \"R3 eth1 alive?\", \"needs_clarification\": true, \"message\": \"The question does not provide clear evidence span that matches any of the given families.\"}",
+              "model": "qwen2.5:3b-instruct-q4_k_m",
+              "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+              "prompt_tokens": 166,
+              "completion_tokens": 50,
+              "latency_seconds": 1.2451877999992575,
+              "messages_sha256": "44ede77ad5caf2c92820e8ac0e8a0b17b5b472a5f7daf4027c49eacaaed30d9f",
+              "options": {
+                "temperature": 0,
+                "seed": 7,
+                "num_predict": 1024,
+                "num_ctx": 16384
+              },
+              "output_contract": "typed_intent_json_schema"
+            },
+            "status": "needs_clarification"
+          }
+        ],
+        "repairs": 0,
+        "error": null,
+        "execution_result": null,
+        "model": {
+          "provider": "ollama",
+          "model": "qwen2.5:3b-instruct-q4_k_m",
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "options": {
+            "temperature": 0,
+            "seed": 7,
+            "num_predict": 1024,
+            "num_ctx": 16384
+          },
+          "server_version": "0.40.16",
+          "output_contract": "json_schema"
+        },
+        "model_calls": 1,
+        "schema_version": "capture-snmp-1.0",
+        "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+        "latency_seconds": 1.2463088000004063
+      },
+      "comparison": null,
+      "unit_correct": false
+    }
+  ]
+}

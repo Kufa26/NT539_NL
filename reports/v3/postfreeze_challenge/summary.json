@@ -1,0 +1,182 @@
+{
+  "total": 24,
+  "answerable": {
+    "count": 20,
+    "exact_match": 10,
+    "exact_match_and_unit": 9
+  },
+  "nonempty_nonzero": {
+    "count": 14,
+    "exact_match": 7,
+    "exact_match_and_unit": 7
+  },
+  "semantic_slots_assessed": 24,
+  "semantic_slots_correct": 10,
+  "clarification_count": 4,
+  "correct_clarifications": 4,
+  "correct_decisions": 13,
+  "status_counts": {
+    "needs_clarification": 7,
+    "success": 17
+  },
+  "model_calls": 0,
+  "median_latency_seconds": 0.01719204999972135,
+  "by_level": {
+    "robustness": {
+      "count": 20,
+      "exact_match": 10,
+      "exact_match_and_unit": 9
+    }
+  },
+  "errors": [
+    {
+      "id": "pf01",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "unit": {
+          "expected": "bytes",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "ambiguous_negation"
+    },
+    {
+      "id": "pf02",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "unit": {
+          "expected": "megabits_per_second",
+          "actual": "bytes_per_second"
+        }
+      },
+      "intent_reason": ""
+    },
+    {
+      "id": "pf04",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "unit": {
+          "expected": "errors",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "ambiguous_negation"
+    },
+    {
+      "id": "pf06",
+      "reason": "needs_clarification",
+      "unit_correct": false,
+      "status": "needs_clarification",
+      "intent_slot_mismatches": {
+        "unit": {
+          "expected": "packets",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": "unsupported_unit"
+    },
+    {
+      "id": "pf08",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "unit": {
+          "expected": "enum",
+          "actual": "interfaces"
+        }
+      },
+      "intent_reason": ""
+    },
+    {
+      "id": "pf09",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": {},
+      "intent_reason": ""
+    },
+    {
+      "id": "pf13",
+      "reason": "exact_match",
+      "unit_correct": false,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "unit": {
+          "expected": "ratio",
+          "actual": "unknown"
+        }
+      },
+      "intent_reason": ""
+    },
+    {
+      "id": "pf14",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "k": {
+          "expected": 2,
+          "actual": 1
+        }
+      },
+      "intent_reason": ""
+    },
+    {
+      "id": "pf15",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "group_by": {
+          "expected": [
+            "device"
+          ],
+          "actual": []
+        }
+      },
+      "intent_reason": ""
+    },
+    {
+      "id": "pf17",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "group_by": {
+          "expected": [
+            "device"
+          ],
+          "actual": []
+        }
+      },
+      "intent_reason": ""
+    },
+    {
+      "id": "pf18",
+      "reason": "vector_contents_mismatch",
+      "unit_correct": true,
+      "status": "success",
+      "intent_slot_mismatches": {
+        "operator": {
+          "expected": ">",
+          "actual": ""
+        },
+        "threshold": {
+          "expected": 0,
+          "actual": null
+        }
+      },
+      "intent_reason": ""
+    }
+  ],
+  "official": false,
+  "evaluation_kind": "development",
+  "code_sha256": "9658c51419915a28d6d939d4a30370efb07840cbb034f76b56723865c7c130c3"
+}
