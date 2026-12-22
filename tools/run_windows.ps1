@@ -5,7 +5,7 @@
     [string]$CaptureDir = 'nl_lab/runtime/datasetfnl',
     [int]$Port = 8765,
     [int]$ReplayPort = 9091,
-    [string]$Model = 'qwen2.5:3b-instruct-q4_K_M',
+    [string]$Model = 'qwen2.5:3b-instruct-q4_k_m',
     [string]$RuntimeDir = 'nl_lab/runtime/windows',
     [string]$OllamaExe,
     [switch]$WithModel,

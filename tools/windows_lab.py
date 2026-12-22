@@ -30,7 +30,7 @@ EXECUTABLE_SHA256 = "972d8b0085b18226c8438cd6c577dabc3311b6196114a561723d8148e92
 RELEASE_URL = "https://github.com/prometheus/prometheus/releases/download/v" + VERSION + "/" + ARCHIVE
 DEFAULT_CAPTURE = ROOT / "nl_lab/runtime/datasetfnl"
 DEFAULT_RUNTIME = ROOT / "nl_lab/runtime/windows"
-DEFAULT_MODEL = "qwen2.5:3b-instruct-q4_K_M"
+DEFAULT_MODEL = "qwen2.5:3b-instruct-q4_k_m"
 APPLICATION_MODULE = "nl2promql_v4.web"
 APPLICATION_VERSION_PREFIX = "4."
 

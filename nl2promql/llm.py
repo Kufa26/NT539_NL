@@ -56,11 +56,15 @@ class OllamaClient:
             return {"provider": "ollama", "model": self.model, "digest": self.digest, "options": self.options,
                     "server_version": self.server_version, "output_contract": "json_schema"}
         data = self._request("/api/tags")
-        candidates = {self.model, self.model + ":latest"}
-        matches = [item for item in data.get("models", []) if item.get("name") in candidates or item.get("model") in candidates]
+        candidates = {self.model.casefold(), (self.model + ":latest").casefold()}
+        matches = [item for item in data.get("models", [])
+                   if any(str(item.get(key, "")).casefold() in candidates for key in ("name", "model"))]
         if not matches:
             raise ModelError("Configured model is not installed in Ollama: " + self.model)
-        self.digest = matches[0].get("digest") if matches else None
+        canonical_name = matches[0].get("name") or matches[0].get("model")
+        if isinstance(canonical_name, str) and canonical_name:
+            self.model = canonical_name
+        self.digest = matches[0].get("digest")
         self.server_version = self._request("/api/version").get("version")
         return {"provider": "ollama", "model": self.model, "digest": self.digest, "options": self.options,
                 "server_version": self.server_version, "output_contract": "json_schema"}
