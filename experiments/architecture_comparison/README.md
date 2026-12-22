@@ -33,6 +33,26 @@ Repo hiện có 20 câu development và 80 câu test lịch sử. Gold vẫn ch�
 5. Đánh giá hai model trên cùng câu hỏi và snapshot. Báo EX kèm đơn vị, tính đúng query/format, guard làm rõ, lỗi parse/thực thi, latency và tài nguyên. Báo nhiều seed nếu ngân sách cho phép.
 6. Đặt model semantic/compiler v4 thành baseline thứ ba. Đây là hệ thống xác định theo luật, không phải model đã train.
 
+## Xuất dữ liệu SFT
+
+Sau khi gold development được review độc lập, tạo dữ liệu ở đường dẫn runtime chưa tồn tại:
+
+```powershell
+python -B -X utf8 tools/prepare_architecture_data.py
+```
+
+Đối với pilot trước review, cần chọn rõ ghi đè provisional và dùng output riêng:
+
+```powershell
+python -B -X utf8 tools/prepare_architecture_data.py `
+  --allow-provisional-gold `
+  --output-dir nl_lab/runtime/architecture_comparison/pilot_data_01
+```
+
+Công cụ mặc định từ chối ghi đè, chỉ nhận `split=development`, kiểm hash schema và schema-check mọi gold query trước khi xuất. Đầu ra là `qwen2_5_3b_chat_sft.jsonl`, `mt5_base_text2text_sft.jsonl` cùng manifest SHA-256. Hiện có 20 câu. Kết quả pilot này quá nhỏ để đại diện năng lực tổng quát hoặc tự động chia train/validation/test; nên bổ sung dữ liệu và giữ nhóm câu tương tự trong cùng split trước khi fine-tune nghiêm túc.
+
+Với Qwen causal fine-tuning, trainer phải tính loss trên phần assistant target, mask system/user prompt và dùng chat template đúng tokenizer. Không tối ưu loss của prompt. Ghi rõ exact HF checkpoint, revision, tokenizer và cấu hình LoRA/full fine-tune trong provenance của lần chạy. mT5 dùng `input` làm encoder source và `target` làm decoder target.
+
 ## Trạng thái hiện tại
 
 Đây mới là protocol và bộ chuẩn bị dữ liệu. Chưa fine-tune, chưa tạo checkpoint, chưa chạy benchmark model. Không cần cài thư viện huấn luyện để chạy các kiểm tra của repo. Artifact huấn luyện và checkpoint nên nằm dưới `nl_lab/runtime/architecture_comparison/` hoặc kho riêng, không commit lên Git.
