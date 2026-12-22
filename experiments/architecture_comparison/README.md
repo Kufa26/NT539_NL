@@ -53,6 +53,29 @@ Công cụ mặc định từ chối ghi đè, chỉ nhận `split=development`,
 
 Với Qwen causal fine-tuning, trainer phải tính loss trên phần assistant target, mask system/user prompt và dùng chat template đúng tokenizer. Không tối ưu loss của prompt. Ghi rõ exact HF checkpoint, revision, tokenizer và cấu hình LoRA/full fine-tune trong provenance của lần chạy. mT5 dùng `input` làm encoder source và `target` làm decoder target.
 
+## Chấm điểm chung
+
+Mỗi model xuất một JSONL theo đúng thứ tự ID của dataset dùng chung:
+
+```json
+{"id":"L1_01","predicted_query":"ifOperStatus{job=\"nl_lab\",device=\"R3\",ifName=\"eth1\"}","unit":"enum","latency_seconds":0.12,"model_calls":1,"prompt_tokens":350,"completion_tokens":28}
+```
+
+`unit`, `latency_seconds`, `model_calls`, `prompt_tokens` và `completion_tokens` là trường tùy chọn. Nếu bỏ đơn vị thì báo riêng số prediction có unit được chấm. Latency phải được đo cùng quy ước trên cùng phần cứng và model đã warm-up; nếu không có số đo thì không so latency. Khi fine-tune trên đúng 20 câu development này, chạy chúng qua evaluator chỉ là smoke test in-sample, không phải bằng chứng so sánh hiệu năng.
+
+Chạy cả hai qua cùng capture replay và output path mới:
+
+```powershell
+python -B -X utf8 tools/evaluate_architecture_predictions.py `
+  --input data/questions/development.jsonl `
+  --capture-dir nl_lab/runtime/datasetfnl `
+  --predictions qwen25_3b=nl_lab/runtime/architecture_comparison/pilot_data_01/qwen.predictions.jsonl `
+  --predictions mt5_base=nl_lab/runtime/architecture_comparison/pilot_data_01/mt5.predictions.jsonl `
+  --output-dir nl_lab/runtime/architecture_comparison/pilot_score_01
+```
+
+Evaluator xác minh capture và replay Prometheus 3.5.0 trước khi chạy, đòi schema, `capture_id` và `eval_time` khớp dataset; replay phải không có scrape đang bật và khớp giá trị tham chiếu. Sau đó nó kiểm query theo schema, chạy gold/prediction tại cùng thời điểm, dùng comparator EX của repo và báo riêng schema rejection, lỗi truy vấn, câu không sinh query, đơn vị, độ trễ và token nếu file dự đoán cung cấp. Query hợp schema vẫn có thể sai ngữ nghĩa. Tập development được gắn nhãn kết quả phát triển, không phải test độc lập.
+
 ## Trạng thái hiện tại
 
 Đây mới là protocol và bộ chuẩn bị dữ liệu. Chưa fine-tune, chưa tạo checkpoint, chưa chạy benchmark model. Không cần cài thư viện huấn luyện để chạy các kiểm tra của repo. Artifact huấn luyện và checkpoint nên nằm dưới `nl_lab/runtime/architecture_comparison/` hoặc kho riêng, không commit lên Git.

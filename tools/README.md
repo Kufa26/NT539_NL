@@ -21,6 +21,7 @@ powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1 check
 | `check_question_set.py` | Kiểm offline câu hỏi với schema versioned và hợp đồng thí nghiệm v1 |
 | `prepare_gold_review.py` | Xuất hai phiếu trống không gold/dự đoán để người thật viết query độc lập |
 | `prepare_architecture_data.py` | Kiểm tra gold development theo schema quan sát và xuất cùng 20 câu sang định dạng SFT Qwen causal và mT5 text-to-text; không xuất test |
+| `evaluate_architecture_predictions.py` | Kiểm capture/replay Prometheus cố định rồi chấm hai file dự đoán trên cùng câu hỏi bằng EX và đơn vị; tách riêng lỗi schema, lỗi query và câu cần làm rõ |
 | `preflight_model.py` | Sinh JSON thật để kiểm/nạp model trước vòng dài, không cộng điểm benchmark |
 | `lock_experiment.py create/check` | Khóa v1 code/prompt/câu hỏi/model; không ghi đè khóa lịch sử khi cải tiến |
 | `audit_benchmark.py` | Tính lại EX v1 từ log, đối chiếu summary/hash và ứng viên B3/Full |
