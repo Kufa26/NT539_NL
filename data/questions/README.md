@@ -23,3 +23,13 @@ python -B -X utf8 tools/check_gold.py --capture-dir nl_lab/runtime/datasetfnl `
   --input data/questions/development.jsonl data/questions/test.jsonl `
   --output-dir nl_lab/runtime/gold_check_01
 ```
+
+## Challenge fallback tiếng Việt v4
+
+[`v4_hybrid_fallback_challenge.jsonl`](v4_hybrid_fallback_challenge.jsonl)
+có 20 câu tiếng Việt: 16 câu trả lời được và bốn guard. Cả 16 câu trả lời được
+đều khiến parser semantic hiện tại dừng ở `unsupported_phrasing`; tập này dùng
+để đo phần hybrid fallback phân loại họ metric. Đây là challenge chẩn đoán đã
+được mở, không phải test độc lập. Kết quả được ghi tại mục 16 trong
+[Process.md](../../Process.md); prediction, summary và manifest giữ trong
+`reports/datasetfnl/v4/hybrid_comparison_vi_20261222/` để truy nguyên từng run.
