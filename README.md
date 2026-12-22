@@ -7,11 +7,12 @@
 ### Cần có trước
 
 - Windows 10/11 x64 và Windows PowerShell 5.1.
-- Git và Internet để clone repository. Lần chạy đầu cũng cần Internet nếu launcher phải tải phần mềm hoặc model còn thiếu.
+- Git và Internet để clone repository. Lần chạy đầu cần Internet nếu launcher phải tải Python, Prometheus hoặc model còn thiếu.
+- Cài Ollama trước nếu muốn dùng `hybrid`; launcher không cài Ollama.
 - Capture `datasetfnl` tại `nl_lab/runtime/datasetfnl`. Capture này cần có trong repository được clone.
-- Khoảng 2 GB trống cho model Ollama, cộng dung lượng bản sao snapshot Prometheus và 512 MB dự phòng.
+- Khoảng 2 GB trống nếu cần tải model Ollama, cộng dung lượng bản sao snapshot Prometheus và 512 MB dự phòng.
 
-Không cần cài Python, Docker, Prometheus, Ollama hay model trước. Launcher tự chuẩn bị các thành phần còn thiếu. Nếu chọn `-NoModel`, launcher bỏ qua Ollama và model.
+Không cần cài Python, Docker hoặc Prometheus trước; launcher tự chuẩn bị các thành phần còn thiếu. Ollama phải được cài sẵn để dùng `hybrid`. Launcher có thể khởi động Ollama nếu tìm thấy chương trình; model mặc định sẽ được tải nếu chưa có. `semantic` không cần Ollama.
 
 Chạy từ thư mục gốc dự án:
 
@@ -19,7 +20,7 @@ Chạy từ thư mục gốc dự án:
 powershell -ExecutionPolicy Bypass -File tools/run_windows.ps1
 ```
 
-Launcher dùng Python 3.10+ có sẵn hoặc tải Python portable 3.15.3; chuẩn bị Prometheus replay; cài Ollama và tải model `qwen2.5:3b-instruct-q4_K_M` nếu chưa có. Model tải khoảng 1.9 GB. Sau đó UI mở tại **http://127.0.0.1:8765/** và Prometheus replay ở **http://127.0.0.1:9091**.
+Launcher dùng Python 3.10+ có sẵn hoặc tải Python portable 3.15.3; chuẩn bị Prometheus replay; khởi động Ollama đã cài sẵn và tải model `qwen2.5:3b-instruct-q4_k_m` nếu chưa có. Model tải khoảng 1.9 GB và được lưu theo cấu hình lưu trữ của Ollama. Sau đó UI mở tại **http://127.0.0.1:8765/** và Prometheus replay ở **http://127.0.0.1:9091**.
 
 Trong UI, chọn một trong hai cách hiểu câu hỏi:
 

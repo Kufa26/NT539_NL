@@ -101,36 +101,12 @@ function Find-OllamaExecutable {
     if ($env:LOCALAPPDATA) {
         $Candidates += (Join-Path $env:LOCALAPPDATA 'Programs/Ollama/ollama.exe')
     }
-    $Candidates += 'E:/Tool/Ollama/ollama.exe'
     foreach ($Candidate in $Candidates) {
         if ($Candidate -and (Test-Path -LiteralPath $Candidate -PathType Leaf)) {
             return [IO.Path]::GetFullPath($Candidate)
         }
     }
     return $null
-}
-
-function Install-OllamaIfMissing {
-    $Executable = Find-OllamaExecutable
-    if (-not $Executable) {
-        Write-Host 'Đang cài Ollama bằng trình cài chính thức...'
-        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $InstallResponse = Invoke-WebRequest -Uri 'https://ollama.com/install.ps1' -UseBasicParsing
-        $InstallScript = [string]$InstallResponse.Content
-        if ([string]::IsNullOrWhiteSpace($InstallScript)) {
-            throw 'Không tải được script cài Ollama từ ollama.com.'
-        }
-        Invoke-Expression $InstallScript | Out-Host
-        $Executable = Find-OllamaExecutable
-    }
-    if (-not $Executable) {
-        throw 'Không tìm thấy ollama.exe sau khi cài. Hãy kiểm tra Ollama rồi chạy lại launcher.'
-    }
-    $OllamaDirectory = Split-Path -Parent $Executable
-    if (($env:PATH -split ';') -notcontains $OllamaDirectory) {
-        $env:PATH = "$OllamaDirectory;$env:PATH"
-    }
-    return $Executable
 }
 
 if ([IO.Path]::IsPathRooted($RuntimeDir)) {
@@ -154,17 +130,7 @@ $PythonExecutable = Resolve-PythonExecutable -RuntimePath $RuntimePath
 $UseModel = ($Action -eq 'start' -and -not $NoModel)
 $ResolvedOllamaExe = $null
 if ($UseModel) {
-    $ModelDirectory = if ($env:OLLAMA_MODELS) {
-        [IO.Path]::GetFullPath($env:OLLAMA_MODELS)
-    } else {
-        Join-Path $RuntimePath 'models'
-    }
-    if ([IO.Path]::GetPathRoot($ModelDirectory) -ieq 'C:\') {
-        $ModelDirectory = Join-Path $RuntimePath 'models'
-    }
-    New-Item -ItemType Directory -Force -Path $ModelDirectory | Out-Null
-    $env:OLLAMA_MODELS = $ModelDirectory
-    $ResolvedOllamaExe = Install-OllamaIfMissing
+    $ResolvedOllamaExe = Find-OllamaExecutable
 }
 
 $LabArgs = @('-B', '-X', 'utf8', 'tools/windows_lab.py', $Action,

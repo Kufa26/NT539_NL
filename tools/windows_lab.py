@@ -65,8 +65,8 @@ def runtime_paths(runtime, capture=None):
     if capture is not None:
         capture = Path(capture).expanduser().resolve()
         if runtime == capture or runtime.is_relative_to(capture):
-            raise ValueError("Runtime must be outside the original capture; choose a sibling directory on E:")
-    for name in ("downloads", "temp", "logs", "replay", "models"):
+            raise ValueError("Runtime must be outside the original capture directory")
+    for name in ("downloads", "temp", "logs", "replay"):
         (runtime / name).mkdir(parents=True, exist_ok=True)
     return runtime
 
@@ -74,10 +74,6 @@ def runtime_paths(runtime, capture=None):
 def child_environment(runtime):
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     env.update(TEMP=str(runtime / "temp"), TMP=str(runtime / "temp"), TMPDIR=str(runtime / "temp"))
-    models = Path(env.get("OLLAMA_MODELS", str(runtime / "models"))).expanduser().resolve()
-    if os.name == "nt" and models.drive.upper() == "C:":
-        models = runtime / "models"
-    env["OLLAMA_MODELS"] = str(models)
     env["OLLAMA_HOST"] = "127.0.0.1:11434"
     return env
 
@@ -257,10 +253,10 @@ def start_replay(args, runtime, state, binary):
 def start_ollama(args, runtime, state):
     base = "http://127.0.0.1:11434"
     if not port_in_use(11434):
-        candidates = [args.ollama_exe, shutil.which("ollama"), "E:/Tool/Ollama/ollama.exe"]
+        candidates = [args.ollama_exe, shutil.which("ollama")]
         binary = next((Path(p).resolve() for p in candidates if p and Path(p).is_file()), None)
         if binary is None:
-            raise RuntimeError("Ollama is not running; install it on E: and pass --ollama-exe. No download was attempted")
+            raise RuntimeError("Ollama is not running and its executable was not found. Install or start Ollama, or pass --ollama-exe. The launcher does not install Ollama.")
         state["ollama"] = launch(runtime, "ollama", [str(binary), "serve"], child_environment(runtime))
         write_json(runtime / "services.json", state)
     version = wait_ready(lambda: api(base, "/api/version"), 30, "Ollama")
