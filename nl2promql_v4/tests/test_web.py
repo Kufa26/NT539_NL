@@ -46,6 +46,14 @@ class WebContractTests(unittest.TestCase):
         self.assertEqual(body["default_mode"], "semantic")
         self.assertFalse(body["model_configured"])
 
+    def test_index_serves_expected_controls(self):
+        with urlopen(self.base + "/", timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            html = response.read().decode("utf-8")
+        self.assertIn("Ctrl+Enter", html)
+        self.assertIn("nguồn:", html)
+        self.assertIn('value="hybrid_ft"', html)
+
     def test_clarification_is_valid_json_without_execution_result(self):
         status, body = self.request("/api/ask", {"question": "Độ trễ ping từ R1 tới R3 là bao nhiêu ms?"})
         self.assertEqual(status, 422)

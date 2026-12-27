@@ -17,10 +17,10 @@
 <form id="ask">
 <label for="question">Bạn muốn biết điều gì?</label>
 <textarea id="question" maxlength="4000" required spellcheck="false" placeholder="Tốc độ gửi của eth2 trên R1 trong 5 phút qua là bao nhiêu bit mỗi giây?"></textarea>
-<div class="examples"><button type="button" data-example="Trạng thái vận hành của eth1 trên R3 là gì?">Trạng thái interface</button><button type="button" data-example="Ba interface có tốc độ gửi cao nhất trong 5 phút qua là những interface nào?">Top tốc độ gửi</button><button type="button" data-example="Mỗi router có bao nhiêu interface không ở trạng thái up?">Đếm interface down</button></div>
+<div class="examples"><button type="button" data-example="Trạng thái vận hành của eth1 trên R3 là gì?">Trạng thái interface</button><button type="button" data-example="Ba interface có tốc độ gửi cao nhất trong 5 phút qua là những interface nào?">Top tốc độ gửi</button><button type="button" data-example="Mỗi router có bao nhiêu interface không ở trạng thái up?">Đếm interface down</button><button type="button" data-example="Phân vùng /dev trên R1 đã tiêu thụ bao nhiêu phần trăm?">Ngoài luật (fallback)</button><button type="button" data-example="Độ trễ ping và jitter giữa R1 và R4 trong 5 phút là bao nhiêu?">Ngoài schema (từ chối)</button></div>
 <div class="form-row"><div><label for="mode">Cách hiểu câu hỏi</label><select id="mode"><option value="semantic">Hiểu theo schema — chạy ngay, không cần model</option><option value="hybrid">Mở rộng cách diễn đạt bằng model Ollama</option><option value="hybrid_ft">Model fine-tune QLoRA qua Ollama</option></select></div><div class="submit-row"><button id="submit" type="submit">Truy vấn</button><span id="busy" class="muted" role="status"></span></div></div>
 </form>
-<p class="hint muted">Có thể hỏi bằng tiếng Việt có dấu, không dấu hoặc thuật ngữ mạng tiếng Anh. Ghi rõ router, interface, chiều nhận/gửi và khoảng thời gian khi cần.</p>
+<p class="hint muted">Có thể hỏi bằng tiếng Việt có dấu, không dấu hoặc thuật ngữ mạng tiếng Anh. Ghi rõ router, interface, chiều nhận/gửi và khoảng thời gian khi cần. Nhấn Ctrl+Enter để gửi nhanh.</p>
 </section>
 <section id="result" hidden aria-live="polite">
 <div class="result-head"><h2>Kết quả</h2><span id="state" class="badge"></span></div>
@@ -112,8 +112,9 @@ function renderResult(data){
   }
   if(!execution&&data.status==='needs_clarification')$('chips').append(makeChip('Chưa thực thi truy vấn'));
   $('query').textContent=data.query||'Chưa tạo truy vấn';$('copy').classList.toggle('hidden',!data.query);
+  const sourceLabel=data.source?` · nguồn: ${data.source}`:'';
   const modelLabel=data.model?.model?` · model: ${data.model.model}`:'';
-  $('meta').textContent=`Đơn vị: ${displayUnit(unit)||'—'} · ${Number(data.latency_seconds||0).toFixed(3)} giây · gọi model: ${data.model_calls||0}${modelLabel}`;
+  $('meta').textContent=`Đơn vị: ${displayUnit(unit)||'—'} · ${Number(data.latency_seconds||0).toFixed(3)} giây${sourceLabel} · gọi model: ${data.model_calls||0}${modelLabel}`;
   $('intent').textContent=JSON.stringify(data.intent||{},null,2);$('attempts').textContent=JSON.stringify(data.attempts||[],null,2);$('execution').textContent=JSON.stringify(execution||null,null,2);
   const hasEvalTime=typeof data.eval_time==='number'&&Number.isFinite(data.eval_time);
   const evalTimeText=hasEvalTime?String(data.eval_time):'—';
@@ -127,6 +128,7 @@ function renderResult(data){
 async function initialize(){try{const response=await fetch('/api/status');const status=await response.json();fixedEvalTime=status.eval_time;$('source').textContent=`${status.metric_count} metric · schema ${status.schema_version}`;$('mode').options[1].disabled=!status.model_configured;$('mode').options[2].disabled=!(status.model_ft_configured??status.model_configured);if(status.model_configured&&status.model_name)$('mode').options[1].text+=` (${status.model_name})`;if((status.model_ft_configured??status.model_configured)&&(status.model_ft_name??status.model_name))$('mode').options[2].text+=` (${status.model_ft_name??status.model_name})`;for(const option of $('mode').options)if(option.disabled)option.text+=` (chưa cấu hình model)`;}catch(error){$('source').textContent='Không kết nối được dịch vụ: '+error;}}
 
 document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.example;$('question').focus();}));
+$('question').addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();$('ask').requestSubmit();}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('query').textContent);$('copy').textContent='Đã sao chép';setTimeout(()=>$('copy').textContent='Sao chép',1200);}catch{$('copy').textContent='Không sao chép được';setTimeout(()=>$('copy').textContent='Sao chép',1600);}});
 $('ask').addEventListener('submit',async event=>{event.preventDefault();$('submit').disabled=true;$('busy').textContent='Đang truy vấn…';$('result').hidden=true;try{const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value,mode:$('mode').value,eval_time:fixedEvalTime})});const data=await response.json();if(!response.ok&&!data.status)throw new Error(data.error||`HTTP ${response.status}`);renderResult(data);}catch(error){renderResult({status:'failed',error:{message:String(error)},answer:{message:'Không thể kết nối để thực hiện truy vấn.'}});}finally{$('submit').disabled=false;$('busy').textContent='';}});
 initialize();
