@@ -50,6 +50,7 @@
 - Offline suite gồm discovery của `nl_lab/tests`, `nl2promql/tests`, `evaluation/tests`, `tools/tests`, `nl2promql_v2/tests`, `nl2promql_v3/tests` và `nl2promql_v4/tests` đã pass trên Python 3.14.5, tổng cộng 296 test. Regression v4 đạt 78/78.
 - GitHub workflow `Offline checks` gần nhất là [run 12 ngày 22/12/2026](https://github.com/Kufa26/NT539_NL/actions/runs/50994826090). Jobs Python 3.12 và 3.14 fail ở bước Python suites, 3.10 bị hủy, Linux collection pass. Tải log chi tiết bị GitHub API từ chối 403 trong phiên này. Cây local hiện đã chạy pass toàn bộ bảy suite trên Python 3.14.5; chưa có run CI mới vì không push.
 - Cả bốn kiểm tra freeze lịch sử v1/v2/v3/v4 đều báo code khác lock. Không cập nhật lock lịch sử; công cụ yêu cầu tạo lock phiên bản mới và chạy lại development trước khi đóng băng.
+- GitHub Actions đặt riêng bước `Frozen experiment code` thành `continue-on-error: true` vì `data/experiment.lock.json` là lock lịch sử v1 từ `48c450b` (2026-12-07), trước bản vá so khớp hoa/thường Ollama tag trong `nl2promql/llm.py` ở `064b97c` (2026-12-22). Các bước test, contract và cú pháp khác vẫn bắt buộc.
 - Git Bash `bash -n` đã pass cho `nl_lab/run_lab.sh`, `nl_lab/collect_dataset.sh`, `nl_lab/router/entrypoint.sh` và `nl_lab/host/entrypoint.sh`.
 - `eval/run_benchmark.py --blind eval/blind_test_pending_review.json --no-execute` dừng đúng ở `PENDING_HUMAN_DUAL_REVIEW`, 0/60 đã review. Không có kết quả blind được tạo.
 
