@@ -1,0 +1,5 @@
+﻿mode,status,Valid JSON Rate,Metric/Family Acc,Slot Acc,EX,EX + unit,Guard Accuracy,model_calls,latency_mean_seconds
+v1 Full,PENDING,,,,,,,,
+v4 semantic,PENDING,,,,,,,,
+v4 hybrid,PENDING,,,,,,,,
+v4 hybrid_ft,PENDING,,,,,,,,

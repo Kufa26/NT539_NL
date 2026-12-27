@@ -1,0 +1,550 @@
+{
+  "model": "qwen2.5:3b-instruct-q4_k_m",
+  "source": "nl_lab/runtime/development_v1/summary.json and mode JSONL files",
+  "scope": "development-only historical records",
+  "modes": {
+    "B1": {
+      "status": "PENDING",
+      "reason": "No per-mode log found in repository",
+      "test_n": 80,
+      "test_parse_error_rate_before": 0.0,
+      "test_parse_error_rate_after": 0.0,
+      "test_repairs_mean": 0.0,
+      "test_latency_mean_seconds": 1.5361577512499025,
+      "test_repair_rescued_ex": 0,
+      "test_final_ex_count": 0,
+      "test_unit_correct_count": 0,
+      "test_structural_signals_not_human_labels": {
+        "metric_family": 65,
+        "selector_labels_scope": 65,
+        "functions_windows": 91,
+        "aggregation_grouping": 52
+      },
+      "test_pipeline_errors": {
+        "unknown_metric_claim": 69
+      }
+    },
+    "B2": {
+      "status": "MEASURED_SUMMARY",
+      "n": 20,
+      "parse_error_rate_before": 0.0,
+      "parse_error_rate_after": 0.0,
+      "repairs_mean": 0.0,
+      "latency_mean_seconds": 0.009081605000028503,
+      "repair_success_rate": null,
+      "repair_success_rate_note": "PENDING: existing aggregate does not distinguish syntactic repair success from EX rescue; inspect raw attempt records.",
+      "initial_syntax_unassessed": 9,
+      "final_syntax_unassessed": 9,
+      "error_categories": {},
+      "test_n": 80,
+      "test_parse_error_rate_before": 0.0,
+      "test_parse_error_rate_after": 0.0,
+      "test_repairs_mean": 0.0,
+      "test_latency_mean_seconds": 0.005603040000050896,
+      "test_repair_rescued_ex": 0,
+      "test_final_ex_count": 13,
+      "test_unit_correct_count": 12,
+      "test_structural_signals_not_human_labels": {
+        "metric_family": 8,
+        "selector_labels_scope": 9,
+        "functions_windows": 8,
+        "aggregation_grouping": 3
+      },
+      "test_pipeline_errors": {}
+    },
+    "B3": {
+      "status": "MEASURED_SUMMARY",
+      "n": 20,
+      "parse_error_rate_before": 0.1,
+      "parse_error_rate_after": 0.1,
+      "repairs_mean": 0.0,
+      "latency_mean_seconds": 8.19255284999981,
+      "repair_success_rate": null,
+      "repair_success_rate_note": "PENDING: existing aggregate does not distinguish syntactic repair success from EX rescue; inspect raw attempt records.",
+      "initial_syntax_unassessed": 10,
+      "final_syntax_unassessed": 10,
+      "error_categories": {
+        "unsupported_query": 8,
+        "counter_required": 1,
+        "unknown_metric": 1,
+        "parse_error": 2
+      },
+      "test_n": 80,
+      "test_parse_error_rate_before": 0.15,
+      "test_parse_error_rate_after": 0.15,
+      "test_repairs_mean": 0.0,
+      "test_latency_mean_seconds": 5.720900101249981,
+      "test_repair_rescued_ex": 0,
+      "test_final_ex_count": 16,
+      "test_unit_correct_count": 15,
+      "test_structural_signals_not_human_labels": {
+        "metric_family": 16,
+        "selector_labels_scope": 42,
+        "functions_windows": 36,
+        "aggregation_grouping": 44
+      },
+      "test_pipeline_errors": {
+        "parse_error": 12,
+        "counter_required": 1,
+        "unknown_label_value": 8,
+        "unknown_label": 2,
+        "unknown_metric_claim": 1,
+        "unknown_label_combination": 1,
+        "unknown_metric": 2,
+        "selector_error": 1
+      }
+    },
+    "B4a": {
+      "status": "PENDING",
+      "reason": "No per-mode log found in repository",
+      "test_n": 80,
+      "test_parse_error_rate_before": 0.1625,
+      "test_parse_error_rate_after": 0.15,
+      "test_repairs_mean": 1.275,
+      "test_latency_mean_seconds": 10.791863937500011,
+      "test_repair_rescued_ex": 0,
+      "test_final_ex_count": 5,
+      "test_unit_correct_count": 2,
+      "test_structural_signals_not_human_labels": {
+        "metric_family": 30,
+        "selector_labels_scope": 70,
+        "functions_windows": 55,
+        "aggregation_grouping": 89
+      },
+      "test_pipeline_errors": {
+        "unknown_metric_claim": 3,
+        "unknown_metric": 5,
+        "parse_error": 12,
+        "unknown_label": 5,
+        "unknown_label_combination": 2,
+        "counter_required": 3,
+        "unsupported_query": 1,
+        "generation_output_error": 1
+      }
+    },
+    "B4b": {
+      "status": "PENDING",
+      "reason": "No per-mode log found in repository",
+      "test_n": 80,
+      "test_parse_error_rate_before": 0.175,
+      "test_parse_error_rate_after": 0.15,
+      "test_repairs_mean": 1.3125,
+      "test_latency_mean_seconds": 37.88192942499986,
+      "test_repair_rescued_ex": 3,
+      "test_final_ex_count": 19,
+      "test_unit_correct_count": 18,
+      "test_structural_signals_not_human_labels": {
+        "metric_family": 18,
+        "selector_labels_scope": 44,
+        "functions_windows": 43,
+        "aggregation_grouping": 42
+      },
+      "test_pipeline_errors": {
+        "parse_error": 12,
+        "counter_required": 2,
+        "unknown_label_value": 13,
+        "unknown_label": 4,
+        "model_unavailable": 1
+      }
+    },
+    "Full": {
+      "status": "MEASURED_SUMMARY",
+      "n": 20,
+      "parse_error_rate_before": 0.1,
+      "parse_error_rate_after": 0.05,
+      "repairs_mean": 0.6,
+      "latency_mean_seconds": 11.347838230000525,
+      "repair_success_rate": null,
+      "repair_success_rate_note": "PENDING: existing aggregate does not distinguish syntactic repair success from EX rescue; inspect raw attempt records.",
+      "initial_syntax_unassessed": 10,
+      "final_syntax_unassessed": 11,
+      "error_categories": {
+        "unsupported_query": 8,
+        "counter_required": 1,
+        "unknown_metric": 1,
+        "parse_error": 1,
+        "unknown_metric_claim": 1
+      },
+      "test_n": 80,
+      "test_parse_error_rate_before": 0.15,
+      "test_parse_error_rate_after": 0.1375,
+      "test_repairs_mean": 0.8875,
+      "test_latency_mean_seconds": 9.270500597499723,
+      "test_repair_rescued_ex": 0,
+      "test_final_ex_count": 16,
+      "test_unit_correct_count": 15,
+      "test_structural_signals_not_human_labels": {
+        "metric_family": 16,
+        "selector_labels_scope": 43,
+        "functions_windows": 40,
+        "aggregation_grouping": 47
+      },
+      "test_pipeline_errors": {
+        "parse_error": 11,
+        "counter_required": 1,
+        "unknown_label_value": 4,
+        "unknown_label": 3,
+        "unknown_metric": 1
+      }
+    }
+  },
+  "mode_definitions": {
+    "B1": "LLM zero-shot, no schema or examples",
+    "B2": "deterministic template, no LLM",
+    "B3": "LLM with selected schema and few-shot, no repair",
+    "B4a": "selected schema, no few-shot, repair enabled",
+    "B4b": "full schema and few-shot, repair enabled",
+    "Full": "selected schema plus few-shot and repair"
+  },
+  "test_scope": "80 test cases per mode from reports/test/summary.json",
+  "test_modes": {
+    "Full": {
+      "repair_syntactic_success_rate": "PENDING: attempt-level parse transition is not captured",
+      "repair_rescued_EX": 0,
+      "per_level_EX": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 3,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 2,
+          "needs_clarification": 1,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 8,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 3,
+          "matched": 3,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.1875,
+          "ex": 0.1875
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 3,
+          "needs_clarification": 1,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "latency_mean_seconds": 9.270500597499723,
+      "parse_error_rate_before": 0.15,
+      "EX_unit_count": 15,
+      "parse_error_rate_after": 0.1375,
+      "EX_count": 16,
+      "n": 80,
+      "repairs_mean": 0.8875
+    },
+    "B1": {
+      "repair_syntactic_success_rate": "PENDING: attempt-level parse transition is not captured",
+      "repair_rescued_EX": 0,
+      "per_level_EX": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 13,
+          "needs_clarification": 3,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 12,
+          "needs_clarification": 4,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 16,
+          "needs_clarification": 0,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 13,
+          "needs_clarification": 3,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 15,
+          "needs_clarification": 1,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "latency_mean_seconds": 1.5361577512499025,
+      "parse_error_rate_before": 0.0,
+      "EX_unit_count": 0,
+      "parse_error_rate_after": 0.0,
+      "EX_count": 0,
+      "n": 80,
+      "repairs_mean": 0.0
+    },
+    "B2": {
+      "repair_syntactic_success_rate": "PENDING: attempt-level parse transition is not captured",
+      "repair_rescued_EX": 0,
+      "per_level_EX": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 0,
+          "needs_clarification": 14,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 0,
+          "needs_clarification": 12,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 8,
+          "matched": 8,
+          "query_errors": 0,
+          "needs_clarification": 5,
+          "initial_ex": 0.5,
+          "ex": 0.5
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 0,
+          "needs_clarification": 13,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 0,
+          "needs_clarification": 9,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        }
+      },
+      "latency_mean_seconds": 0.005603040000050896,
+      "parse_error_rate_before": 0.0,
+      "EX_unit_count": 12,
+      "parse_error_rate_after": 0.0,
+      "EX_count": 13,
+      "n": 80,
+      "repairs_mean": 0.0
+    },
+    "B4b": {
+      "repair_syntactic_success_rate": "PENDING: attempt-level parse transition is not captured",
+      "repair_rescued_EX": 3,
+      "per_level_EX": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 4,
+          "matched": 7,
+          "query_errors": 4,
+          "needs_clarification": 1,
+          "initial_ex": 0.25,
+          "ex": 0.4375
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 4,
+          "matched": 4,
+          "query_errors": 7,
+          "needs_clarification": 1,
+          "initial_ex": 0.25,
+          "ex": 0.25
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 7,
+          "needs_clarification": 0,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 10,
+          "needs_clarification": 0,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "latency_mean_seconds": 37.88192942499986,
+      "parse_error_rate_before": 0.175,
+      "EX_unit_count": 18,
+      "parse_error_rate_after": 0.15,
+      "EX_count": 19,
+      "n": 80,
+      "repairs_mean": 1.3125
+    },
+    "B3": {
+      "repair_syntactic_success_rate": "PENDING: attempt-level parse transition is not captured",
+      "repair_rescued_EX": 0,
+      "per_level_EX": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 6,
+          "matched": 6,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.375,
+          "ex": 0.375
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 9,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 3,
+          "matched": 3,
+          "query_errors": 4,
+          "needs_clarification": 0,
+          "initial_ex": 0.1875,
+          "ex": 0.1875
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 7,
+          "needs_clarification": 0,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "latency_mean_seconds": 5.720900101249981,
+      "parse_error_rate_before": 0.15,
+      "EX_unit_count": 15,
+      "parse_error_rate_after": 0.15,
+      "EX_count": 16,
+      "n": 80,
+      "repairs_mean": 0.0
+    },
+    "B4a": {
+      "repair_syntactic_success_rate": "PENDING: attempt-level parse transition is not captured",
+      "repair_rescued_EX": 0,
+      "per_level_EX": {
+        "L1": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 5,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L2": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 5,
+          "needs_clarification": 3,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L3": {
+          "total": 16,
+          "initial_matched": 2,
+          "matched": 2,
+          "query_errors": 9,
+          "needs_clarification": 0,
+          "initial_ex": 0.125,
+          "ex": 0.125
+        },
+        "L4": {
+          "total": 16,
+          "initial_matched": 1,
+          "matched": 1,
+          "query_errors": 7,
+          "needs_clarification": 0,
+          "initial_ex": 0.0625,
+          "ex": 0.0625
+        },
+        "L5": {
+          "total": 16,
+          "initial_matched": 0,
+          "matched": 0,
+          "query_errors": 6,
+          "needs_clarification": 2,
+          "initial_ex": 0.0,
+          "ex": 0.0
+        }
+      },
+      "latency_mean_seconds": 10.791863937500011,
+      "parse_error_rate_before": 0.1625,
+      "EX_unit_count": 2,
+      "parse_error_rate_after": 0.15,
+      "EX_count": 5,
+      "n": 80,
+      "repairs_mean": 1.275
+    }
+  }
+}

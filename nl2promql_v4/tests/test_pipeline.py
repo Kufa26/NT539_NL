@@ -87,6 +87,20 @@ class SemanticPipelineTests(unittest.TestCase):
         self.assertFalse(result["intent"]["evidence"]["model_supplied_executable_slots"])
         self.assertEqual(set(model.last_schema["required"]), {"family", "evidence_span", "needs_clarification", "message"})
 
+    def test_hybrid_ft_uses_intent_model_and_returns_auditable_trace(self):
+        class FamilyModel:
+            def identity(self):
+                return {"provider": "test", "model": "fine-tuned"}
+            def generate_intent(self, messages, schema):
+                return {"content": json.dumps({"family": "cpu", "evidence_span": "Processing load",
+                    "needs_clarification": False, "message": ""})}
+        client = RecordingPrometheus()
+        result = ask("Processing load on R1?", self.eval_time, self.registry, mode="hybrid_ft",
+                     model=FamilyModel(), prometheus=client)
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["model_calls"], 1)
+        self.assertEqual(result["answer"]["trace"]["promql"], result["query"])
+        self.assertIn("metric hrProcessorLoad", result["answer"]["message"])
     def test_hybrid_extra_query_field_cannot_bypass_compiler(self):
         class QueryInjectingModel:
             def identity(self):

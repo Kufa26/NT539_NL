@@ -41,7 +41,8 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name=None
                 return self.reply({"engine_version": __version__, "schema_status": "capture_verified" if captured else "catalog_unverified",
                                    "schema_version": registry.version, "metric_count": len(registry.available()),
                                    "prometheus_url": prometheus_url, "eval_time": fixed_time, "eval_time_utc": utc(fixed_time),
-                                   "model_configured": bool(model_name), "default_mode": "semantic"})
+                                   "model_configured": bool(model_name), "model_name": model_name,
+                                   "default_mode": "semantic"})
             return self.reply({"error": "Not found"}, 404)
 
         def do_POST(self):
@@ -70,7 +71,7 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name=None
                 if not isinstance(body, dict):
                     raise ValueError("Request must be a JSON object")
                 mode = body.get("mode", "semantic")
-                model = IntentOllamaClient(model_name, os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")) if mode == "hybrid" and model_name else None
+                model = IntentOllamaClient(model_name, os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")) if mode in {"hybrid", "hybrid_ft"} and model_name else None
                 # A client per request avoids sharing mutable warning state between browser requests.
                 result = ask(body.get("question"), evaluation_time(body.get("eval_time"), manifest), registry,
                              mode=mode, model=model, prometheus=PrometheusClient(prometheus_url))

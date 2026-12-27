@@ -33,6 +33,11 @@ def run(args):
     status_code, status = request(args.ui_url, "/api/status")
     if status_code != 200 or not str(status.get("engine_version", "")).startswith("4.") or status.get("eval_time") != manifest["eval_time"]:
         raise ValueError("The HTTP endpoint must be v4 using this capture's fixed time")
+    if args.mode in {"hybrid", "hybrid_ft"}:
+        if not args.model:
+            raise ValueError("Hybrid UI checks require --model matching the model configured when the UI was started")
+        if str(status.get("model_name") or "").casefold() != args.model.casefold():
+            raise ValueError("The UI model does not match --model. Restart the UI with tools/run_windows.ps1 -Model " + args.model)
     records = []
     for line in source.read_text(encoding="utf-8-sig").splitlines():
         if not line.strip():
@@ -71,7 +76,9 @@ def main():
     parser.add_argument("--capture-dir", default="nl_lab/runtime/datasetfnl")
     parser.add_argument("--ui-url", default="http://127.0.0.1:8765")
     parser.add_argument("--prometheus-url", default="http://127.0.0.1:9091")
-    parser.add_argument("--mode", choices=("semantic", "hybrid"), default="semantic")
+    parser.add_argument("--mode", choices=("semantic", "hybrid", "hybrid_ft"), default="semantic")
+    parser.add_argument("--model", default="qwen2.5:3b-instruct-q4_k_m",
+                        help="Model configured in the running UI for hybrid/hybrid_ft checks")
     parser.add_argument("--output", default="nl_lab/runtime/windows/ui_check.json")
     args = parser.parse_args()
     try:

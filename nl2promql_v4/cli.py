@@ -59,7 +59,7 @@ def main(argv=None):
             result = {"source": "capture" if captured else "catalog_unverified", "capture_id": manifest.get("capture_id"),
                       "eval_time": manifest.get("eval_time"), **registry.context()}
         else:
-            model = IntentOllamaClient(args.model, args.ollama_url) if args.mode == "hybrid" and args.model else None
+            model = IntentOllamaClient(args.model, args.ollama_url) if args.mode in {"hybrid", "hybrid_ft"} and args.model else None
             client = None if args.no_execute else PrometheusClient(args.prometheus_url)
             result = ask(args.question, evaluation_time(args.eval_time, manifest), registry,
                          mode=args.mode, model=model, prometheus=client, execute=not args.no_execute)

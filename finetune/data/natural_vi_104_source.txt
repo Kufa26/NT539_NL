@@ -1,0 +1,104 @@
+1. Cổng eth1 bên con R4 nãy giờ 5p bơm ra ngoài tầm mấy Mbps?
+2. Lưu lượng đổ vào eth0 của R2 trong 10 phút gần nhất đang chạy cỡ nào?
+3. Con R1 đang đẩy sang nhánh R2 (eth1) nhanh hay chậm, đo tốc độ 5p xem.
+4. Tính giùm tổng số byte mà eth2 trên R1 nuốt vào suốt 1 tiếng vừa rồi.
+5. R3:eth0 nhận từ R4 về được bao nhiêu Mb mỗi giây tính trong 15p?
+6. Check nhanh lưu lượng ra của eth1 trên H2 hiện tại theo đơn vị Kbps.
+7. Đầu eth0 con H1 nãy giờ 30 phút kéo dữ liệu về tổng cộng mấy MB?
+8. Bên R4 hướng về R1 (eth0), lượng gói dữ liệu đổ vào tính theo bps trong 5p qua.
+9. 1 tiếng nay cổng eth1 của R2 có xả thêm dữ liệu nào không?
+10. Tốc độ tải xuống trung bình ở eth0 trên R4 trong vòng 20 phút gần đây là bn?
+11. Cho xem tốc độ truyền đi ở eth2 của R1 (quy đổi sang Mbps, cửa sổ 5p).
+12. Trong 15p vừa qua, eth0 của R3 hút về tổng cộng bao nhiêu octet?
+13. R4 đang bắn lưu lượng qua eth1 bao nhiêu byte/s trong 5p?
+14. Soi xem chiều gửi của R1:eth1 30p nay tăng thêm bao nhiêu GB dữ liệu.
+15. Cổng eth0 trên H1 đang bắn ra ngoài với tốc độ bao nhiêu Mbps (lấy mẫu 5p)?
+16. Coi giùm băng thông tiêu thụ chiều vào của eth1 trên R4 hiện tại (tính trong 1p–5p nếu có, mặc định 5p).
+17. Tổng dữ liệu cả vào lẫn ra trên eth0 của R2 trong 1h vừa rồi là bn MB?
+18. R2:eth0 và R1:eth1 nãy giờ 5p đang trao đổi qua lại ở mức tốc độ bao nhiêu Mbps?
+19. eth0 con R3 trong 1 tiếng qua có dính thêm frame hỏng nào không?
+20. Đếm xem R4:eth1 bắn ra bị lỗi CRC bao nhiêu cái trong 30p gần đây.
+21. Cổng eth2 của R1 có đang bị lỗi nhận gói tăng lên trong 15p vừa rồi ko?
+22. Check bộ đếm lỗi chiều gửi trên toàn bộ cổng của con R2 ngay lúc này.
+23. 1h nay mấy cái router R1 đến R4 có cổng nào phát sinh lỗi chiều nhận > 0 không?
+24. Soi giùm con R4 coi eth0 có nhảy số lỗi gói khi nhận trong 20p vừa qua không.
+25. Liệt kê các cổng đang dính lỗi phát ra (tx errors) tính tới hiện tại.
+26. Nhánh R2 nối xuống R3 (R2:eth1, R3:eth2) hiện tại đang ghi nhận tổng cộng bao nhiêu lỗi nhận?
+27. Trong 10p qua, tỉ lệ lỗi chiều gửi (gói lỗi/giây) trên eth1 của R1 có tăng không?
+28. Tính cộng dồn số lỗi gửi của con H1 ở eth0 trong 1 tiếng qua.
+29. Con R3 có cổng nào đang dính lỗi chiều nhận cao hơn 5 lỗi trong 1h không?
+30. Cho biết tổng số lỗi cả vào lẫn ra trên eth0 của R4 trong 15p vừa rồi.
+31. Trong 30p qua, cổng eth0 con R3 có vứt bỏ gói nào khi nhận vào không?
+32. R1:eth2 hiện đang đánh rơi tích lũy bao nhiêu gói đầu vào?
+33. Kiểm tra coi con R4 có interface nào bị discard chiều nhận trong 1h gần đây > 0 không.
+34. Tốc độ rớt gói do nghẽn buffer (in discards/s) trên eth0 của R2 trong 5p qua.
+35. Nãy giờ 15p con H2 ở eth1 có bị loại bỏ gói tin đi ra nào không?
+36. Check giùm tổng số gói bị bỏ chiều ra của R1 trong 1 tiếng vừa rồi.
+37. Có con router nào đang âm thầm hủy gói ở chiều nhận trong vòng 10p nay ko?
+38. eth1 trên R4 trong 5p qua bị vứt mất mấy gói lúc gửi đi?
+39. Đem so R4:eth0 với R2:eth0, bên nào đang tăng số gói discard nhận vào nhiều hơn trong 1h?
+40. Cho xem tất cả cổng bị bỏ gói khi nhận (lọc những cái > 0) tại thời điểm hiện tại.
+41. Đường eth2 trên con R3 bây giờ còn sống hay ngỏm rồi?
+42. Con R2 còn cái cổng nào đang bị sập không?
+43. R2:eth1 có đang bị tắt bằng tay (admin down) hay do đứt link?
+44. Liệt kê hết các interface trên R1–R4 đang hoạt động bình thường lúc này.
+45. Xem giúp có cổng nào đang được bật cấu hình nhưng thực tế lại rớt không (admin up mà oper down)?
+46. Trạng thái bật/tắt quản trị của eth1 bên R2 hiện tại ra sao?
+47. Trong dàn router (R1, R2, R3, R4), máy nào có cổng đang mất kết nối?
+48. Cổng eth0 trên H1 và eth1 trên H2 có cả hai đều đang chạy ổn không?
+49. eth0 của R4 có đang bị khóa admin không vậy?
+50. Có tất cả bao nhiêu cổng trong mạng đang ở trạng thái down lúc này?
+51. Đối chiếu trạng thái vận hành của hai đầu nối R1:eth2 với R4:eth0.
+52. Check tình trạng up/down hiện tại của toàn bộ cổng trên R3.
+53. Cổng eth1 trên R1 có tốc độ danh định bao nhiêu Mbps vậy?
+54. Đường link R4:eth1 chịu tải trần tối đa được mấy Gbps?
+55. Cho biết băng thông thiết kế của tất cả các cổng trên con R2.
+56. Soi giúp eth2 trên R3 có thông số dung lượng cổng là bn?
+57. Router nào có cổng nối với tốc độ thiết kế lớn nhất (hoặc kiểm tra các cổng đạt 1 Gbps trở lên)?
+58. Cổng eth0 trên con H1 được cấu hình speed tối đa bao nhiêu?
+59. Mức băng thông thiết kế của toàn bộ cổng thuộc R4 hiện tại là gì?
+60. Trong 5p qua, chiều gửi eth1 của R4 đang ăn hết bao nhiêu % trần băng thông cổng?
+61. Chiều nhận trên eth0 của R3 đang chạy tới mấy % công suất link trong 10p gần đây?
+62. Cổng nào đang có mức sử dụng lưu lượng gửi so với tốc độ cổng cao nhất trong 5p?
+63. Mấy con router R1 tới R4 hiện tại con nào đang gồng CPU căng nhất?
+64. Xem giùm tải CPU lúc này trên con R4 bao nhiêu phần trăm.
+65. Con R2 đang ngốn bao nhiêu % CPU, có chạm ngưỡng 80% chưa?
+66. Tính mức dùng CPU bình quân trên cả 4 con router ngay lúc này.
+67. Cho xem thông số CPU hiện thời của R1 và R3 để đối chiếu.
+68. Có thiết bị nào CPU đang rảnh dưới 10% (hoặc tải thấp nhất) không?
+69. Ổ lưu trữ trên con R1 còn lại bao nhiêu GB / đang dùng mất bao nhiêu?
+70. Kiểm tra xem dung lượng storage trên con R3 đã gần đầy chưa (mấy %)?
+71. Trong 4 router, máy nào đang chiếm nhiều dung lượng ổ đĩa nhất lúc này?
+72. Tổng dung lượng lưu trữ được cấp trên R4 là bao nhiêu?
+73. Xem giúp phân vùng đĩa trên H1 đang dùng hết bao nhiêu phần trăm rồi.
+74. Liệt kê mức sử dụng ổ cứng của toàn bộ 4 router R1–R4.
+75. Router nào có mức dùng storage vượt quá 70%?
+76. Dung lượng đĩa trống trên R2 hiện tại là bn GB?
+77. Top 2 cổng bơm dữ liệu đi nhanh nhất toàn mạng trong 5p qua (Mbps).
+78. Gom tổng lưu lượng nhận vào theo từng router (R1–R4) trong 10p gần đây.
+79. Xếp hạng 3 router đang có tổng lỗi nhận + gửi nhiều nhất trong 1h vừa rồi.
+80. So sánh tổng băng thông gửi đi qua nhánh trên (R1:eth1) với nhánh dưới (R1:eth2) trong 5p.
+81. Lấy tỉ lệ gói lỗi nhận so với tổng gói/byte nhận (hoặc so sánh in errors / out errors) trên R3:eth0 trong 30p.
+82. Router nào đang có nhiều gói bị loại (discard) nhất cộng dồn tất cả các cổng trong 1h?
+83. Đếm số cổng đang hoạt động (up) của từng con router R1, R2, R3, R4.
+84. Tỉ lệ % cổng đang chạy bình thường trên toàn bộ hệ thống mạng lúc này.
+85. Bên nào giữa R4:eth0 và R2:eth0 có tốc độ nhận 5p cao hơn và chênh bao nhiêu Mbps?
+86. Liệt kê top 3 interface bị tăng lỗi gửi mạnh nhất trong 15p vừa qua.
+87. So sánh lượng lưu lượng gửi ra và nhận vào trên eth1 của R4 trong 5p xem chiều nào lớn hơn.
+88. Tính tổng băng thông đi ra của toàn bộ các cổng trên con R1 trong 5p qua.
+89. Nhiệt độ board mạch của con R2 bây giờ lên mấy độ C rồi?
+90. Cho xem bảng định tuyến OSPF/BGP trên router R1 đi.
+91. Độ trễ ping (RTT) và jitter từ H1 tới H2 nãy giờ 5p là bao nhiêu ms?
+92. Tại sao hồi nãy nhánh R2:eth1–R3:eth2 lại bị rớt mạng vậy?
+93. Cấu hình lại tốc độ giới hạn trên eth0 của R4 xuống 50 Mbps giúp tôi.
+94. Cho hỏi mật khẩu SSH và địa chỉ IP gateway của con R3 là gì?
+95. Dự đoán giúp ngày mai giờ cao điểm băng thông R1:eth1 có bị nghẽn không.
+96. Số gói TCP retransmission trên con R4 trong 10p qua là bao nhiêu?
+97. Xem trạng thái nguồn điện PSU và tốc độ quạt tản nhiệt của R1.
+98. Check lưu lượng của cổng eth9 trên con R5 trong 5 phút qua.
+99. Xem giúp lưu lượng nhanh đi. (mơ hồ — thiếu thiết bị/cổng/chiều/cửa sổ)
+100. Cho hỏi hôm nay mạng có ổn không? (mơ hồ — không ánh xạ metric cụ thể)
+101. Con R4 bị tăng mạnh trong 5p qua là do gì? (mơ hồ — thiếu metric)
+102. Xem lượng lỗi ở cổng bên trái của con R1. (cổng không xác định được trong schema)
+103. Tính số phần trăm loss ICMP giữa R1 và R4 trong 15p gần đây.
+104. Kiểm tra số lượng container Docker đang chạy lỗi trên server backend.

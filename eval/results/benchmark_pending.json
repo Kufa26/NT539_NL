@@ -1,0 +1,50 @@
+{
+  "status": "PENDING_HUMAN_DUAL_REVIEW",
+  "blind_items": 60,
+  "reviewed_items": 0,
+  "modes": {
+    "v4 semantic": {
+      "status": "PENDING",
+      "cases": 0,
+      "Valid JSON Rate": null,
+      "Metric/Family Acc": null,
+      "Slot Acc": null,
+      "EX": null,
+      "EX + unit": null,
+      "Guard Accuracy": null,
+      "model_calls": 0,
+      "latency_mean_seconds": null
+    },
+    "v4 hybrid": {
+      "status": "PENDING",
+      "cases": 0,
+      "Valid JSON Rate": null,
+      "Metric/Family Acc": null,
+      "Slot Acc": null,
+      "EX": null,
+      "EX + unit": null,
+      "Guard Accuracy": null,
+      "model_calls": 0,
+      "latency_mean_seconds": null
+    },
+    "v4 hybrid_ft": {
+      "status": "PENDING",
+      "cases": 0,
+      "Valid JSON Rate": null,
+      "Metric/Family Acc": null,
+      "Slot Acc": null,
+      "EX": null,
+      "EX + unit": null,
+      "Guard Accuracy": null,
+      "model_calls": 0,
+      "latency_mean_seconds": null
+    },
+    "v1 Full": {
+      "status": "PENDING",
+      "note": "Use the locked v1 evaluator. This runner does not regenerate or relabel historical v1 outputs."
+    }
+  },
+  "model": "qwen2.5:3b-instruct-q4_k_m",
+  "model_ft": "nt539-intent-qwen25-3b-ft",
+  "note": "No blind scores are computed before both reviewers complete the independent gold review."
+}

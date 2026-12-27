@@ -1,0 +1,12 @@
+{
+  "source_question_count": 250,
+  "source_groups_with_valid_paraphrases": 249,
+  "train_count": 672,
+  "val_count": 178,
+  "train_groups": 196,
+  "val_groups": 53,
+  "train_val_group_overlap": false,
+  "base_question_text_overlap": false,
+  "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+  "note": "Generated paraphrases are retained only when semantic-v4 interpretation exactly matches the source intent and compiler plus validator accept them. Review linguistic quality before training."
+}

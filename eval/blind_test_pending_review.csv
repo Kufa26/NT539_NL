@@ -1,0 +1,61 @@
+﻿id,level,question,expected_decision,gold_query,gold_intent,expected_unit,needs_human_review,reviewer_1,reviewer_2,source
+BLIND_L1_01,L1,R3 eth1 hiện báo mã IF-MIB nào cho trạng thái link?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_02,L1,"Trên eth2 của R1, bộ đếm octet RX đang tích lũy tới đâu?",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_03,L1,Đọc tốc độ danh nghĩa từng cổng mà R4 quảng bá trong SNMP.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_04,L1,Mỗi processor được agent R2 báo mức tải phần trăm ra sao?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_05,L1,R2 hiện có bao nhiêu interface với trạng thái admin SNMP?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_06,L1,Giá trị hrStorageUsed của vùng Swap space ở R1 là bao nhiêu?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_07,L1,R4 ghi nhận bao nhiêu lỗi IF-MIB chiều vào trên từng port?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_08,L1,Các discard TX đang nằm ở giá trị nào trên eth0 của R3?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_09,L1,"Cho biết counter octet chiều phát của R2 eth1, chưa tính theo thời gian.",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_10,L1,Mã ifAdminStatus của liên kết R1 eth0 đang là gì?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_11,L1,Đọc tỷ lệ used/size của Physical memory trên agent R3.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L1_12,L1,Dữ liệu nào cho thời gian phản hồi SNMP giữa R1 và R4?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_01,L2,Lọc các cổng của R2 mà mã oper không phải 1.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_02,L2,Cổng nào của R1 được quản trị ở trạng thái disabled?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_03,L2,Tìm interface R3 có ifHighSpeed tối thiểu 10 Mbps.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_04,L2,Eth0 R4 có bộ đếm lỗi gửi lớn hơn 2 không?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_05,L2,Chỉ giữ nhóm router có số processor dương.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_06,L2,Xác định các cổng R2 có discard RX bằng 0.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_07,L2,Liệt kê interface trên R1 có trạng thái vận hành testing.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_08,L2,RAM vật lý của R2 đã dùng quá 70 phần trăm chưa?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_09,L2,Những port nào R3 đang administratively enabled?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_10,L2,Tìm dung lượng danh định cổng eth2 của R1 nhỏ hơn 100 Mbps.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_11,L2,Cổng R1 nào có MTU nhỏ hơn 1400 byte?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L2_12,L2,R4 có bao nhiêu lỗi CRC riêng biệt trên eth1?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_01,L3,Tính tốc độ octet đầu vào trung bình trong 5 phút cho từng interface của R2.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_02,L3,"Trong 10 phút gần nhất, eth0 R1 tăng bao nhiêu byte bộ đếm phát?",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_03,L3,Tổng discard đầu ra theo từng router trong cửa sổ 2 phút là bao nhiêu?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_04,L3,Lấy mức CPU bình quân 15 phút trên mỗi processor của R4.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_05,L3,Tỷ lệ used so với size của Swap space theo từng agent R3 là bao nhiêu?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_06,L3,"Trong 30 phút, cổng nào của R1 tăng counter error RX?",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_07,L3,Tính trung bình trạng thái operational của eth2 R3 trong 10 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_08,L3,Tốc độ nhận Mbps của mọi cổng R4 trên cửa sổ 3 phút là bao nhiêu?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_09,L3,Tìm processor có mức tải cao nhất của R2 ở thời điểm capture.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_10,L3,Ước lượng tỷ lệ packet loss do netem trên tuyến R1 sang R3.,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_11,L3,Jitter trung bình của kết nối R2–R4 trong 10 phút là bao nhiêu?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L3_12,L3,Dự đoán interface nào sắp mất kết nối dựa trên xu hướng metric?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_01,L4,Xếp ba interface R1 có tốc độ phát cao nhất trong 5 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_02,L4,"Nhóm theo router rồi cộng số cổng đang up, chỉ hiển thị nhóm có ít nhất một cổng.",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_03,L4,"Trong 10 phút, tìm processor có mức tải trung bình thấp nhất của R3.",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_04,L4,Tổng errors/s RX và TX theo từng interface R4 trong 2 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_05,L4,So tỷ lệ used/size từng phân vùng của R2 và sắp giảm dần.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_06,L4,Đếm port của mỗi router mà ifAdminStatus đang enabled.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_07,L4,Tính chênh lệch tốc độ RX trừ TX trên eth1 R1 trong 5 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_08,L4,Lấy cực đại CPU từng processor của R4 trong 20 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_09,L4,Xếp hạng router theo tổng số discard đầu vào trong 5 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_10,L4,Bộ nhớ nào ở R3 có tỷ lệ sử dụng cao nhất?,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_11,L4,Tính mức traffic utilization chiều phát theo dung lượng danh định mỗi cổng R2.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L4_12,L4,Độ trễ đầu-cuối giữa R1 và R4 khi tải iperf3 là bao nhiêu?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_01,L5,Chỉ trả các router mà ít nhất một interface vượt ngưỡng 40 Mbps ở chiều TX trong 3 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_02,L5,"Từ H1 tới H2, băng thông end-to-end hiện đo bằng iperf3 là bao nhiêu?",OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_03,L5,Tuyến nào là nguyên nhân làm nghẽn traffic giữa R1 và R4?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_04,L5,Trạng thái phiên BGP của R3 với upstream hiện thế nào?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_05,L5,Gộp errors và discards theo router rồi xếp ba nhóm lớn nhất trong 2 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_06,L5,Liệt kê storage description có used/size trên 0.8 của các agent.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_07,L5,"So trạng thái admin với oper, trả cờ boolean cho các cổng khác nhau.",PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_08,L5,Lọc cổng đang up và có tốc độ danh định tối thiểu 1 Gbps ở R4.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_09,L5,Tính chênh lệch tuyệt đối tốc độ RX và TX cho từng port R2.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_10,L5,Tìm router có nhiều interface lỗi RX hơn lỗi TX trong 5 phút.,PENDING_REVIEW,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_11,L5,Tốc độ mạng thực tế giữa H1 và H2 hiện đang bao nhiêu?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning
+BLIND_L5_12,L5,Mức RTT và jitter trên đường R1 tới R4 trong 5 phút là gì?,OUT_OF_SCHEMA,,{},,True,,,new blind set; not for training or prompt/parser tuning

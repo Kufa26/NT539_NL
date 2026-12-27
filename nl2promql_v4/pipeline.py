@@ -2,17 +2,16 @@
 import json
 import time
 
-from nl2promql import answer
 from nl2promql.common import fingerprint, timestamp, utc
 from nl2promql.executor import QueryError
 from nl2promql.llm import ModelError, OllamaClient
 from nl2promql.validation import validate_query
 
-from . import __version__
+from . import __version__, answer
 from .compiler import compile_intent
 from .intent import interpret, interpret_model
 
-MODES = {"semantic", "hybrid"}
+MODES = {"semantic", "hybrid", "hybrid_ft"}
 
 
 class IntentOllamaClient(OllamaClient):
@@ -33,7 +32,7 @@ class IntentOllamaClient(OllamaClient):
 
 def ask(question, eval_time, registry, *, mode="semantic", model=None, prometheus=None, execute=True):
     if mode not in MODES:
-        raise ValueError("Mode must be semantic or hybrid")
+        raise ValueError("Mode must be semantic, hybrid or hybrid_ft")
     if not isinstance(question, str) or not question.strip() or len(question) > 4000:
         raise ValueError("Question must contain 1-4000 characters")
     eval_time = timestamp(eval_time)
@@ -57,7 +56,7 @@ def ask(question, eval_time, registry, *, mode="semantic", model=None, prometheu
                 "schema_version": registry.version, "schema_sha256": registry.digest,
                 "latency_seconds": time.perf_counter() - started}
 
-    if intent.needs_clarification and mode == "hybrid" and intent.reason == "unsupported_phrasing":
+    if intent.needs_clarification and mode in {"hybrid", "hybrid_ft"} and intent.reason == "unsupported_phrasing":
         if model is None:
             return result("needs_clarification", message=intent.message + " Chế độ hybrid cần model Ollama đã được cấu hình.")
         attempt = {"attempt": 2, "stage": "interpret", "source": "model_intent", "model_call_attempted": False}
@@ -124,7 +123,7 @@ def ask(question, eval_time, registry, *, mode="semantic", model=None, prometheu
     execution_attempt.update(status="executed", result_type=execution_result["resultType"],
                              result_count=len(execution_result.get("result", []))
                              if execution_result["resultType"] == "vector" else 1, warnings=warnings)
-    rendered = answer.render(execution_result, generation.unit, utc(eval_time), warnings)
+    rendered = answer.render_natural(execution_result, generation.unit, utc(eval_time), warnings, metrics=generation.metrics, window_seconds=generation.window_seconds, query=generation.query)
     unit_labels = {"kilobits_per_second": "kbit/giây", "gigabits_per_second": "Gbit/giây",
                    "megabytes_per_second": "MB/giây", "allocation_units": "đơn vị cấp phát gốc"}
     if generation.unit in unit_labels:

@@ -1,0 +1,24 @@
+"""Build the frozen blind review set, keeping gold fields empty until dual review."""
+import csv,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+questions={
+"L1":["R3 eth1 hiện báo mã IF-MIB nào cho trạng thái link?","Trên eth2 của R1, bộ đếm octet RX đang tích lũy tới đâu?","Đọc tốc độ danh nghĩa từng cổng mà R4 quảng bá trong SNMP.","Mỗi processor được agent R2 báo mức tải phần trăm ra sao?","R2 hiện có bao nhiêu interface với trạng thái admin SNMP?","Giá trị hrStorageUsed của vùng Swap space ở R1 là bao nhiêu?","R4 ghi nhận bao nhiêu lỗi IF-MIB chiều vào trên từng port?","Các discard TX đang nằm ở giá trị nào trên eth0 của R3?","Cho biết counter octet chiều phát của R2 eth1, chưa tính theo thời gian.","Mã ifAdminStatus của liên kết R1 eth0 đang là gì?","Đọc tỷ lệ used/size của Physical memory trên agent R3.","Dữ liệu nào cho thời gian phản hồi SNMP giữa R1 và R4?"],
+"L2":["Lọc các cổng của R2 mà mã oper không phải 1.","Cổng nào của R1 được quản trị ở trạng thái disabled?","Tìm interface R3 có ifHighSpeed tối thiểu 10 Mbps.","Eth0 R4 có bộ đếm lỗi gửi lớn hơn 2 không?","Chỉ giữ nhóm router có số processor dương.","Xác định các cổng R2 có discard RX bằng 0.","Liệt kê interface trên R1 có trạng thái vận hành testing.","RAM vật lý của R2 đã dùng quá 70 phần trăm chưa?","Những port nào R3 đang administratively enabled?","Tìm dung lượng danh định cổng eth2 của R1 nhỏ hơn 100 Mbps.","Cổng R1 nào có MTU nhỏ hơn 1400 byte?","R4 có bao nhiêu lỗi CRC riêng biệt trên eth1?"],
+"L3":["Tính tốc độ octet đầu vào trung bình trong 5 phút cho từng interface của R2.","Trong 10 phút gần nhất, eth0 R1 tăng bao nhiêu byte bộ đếm phát?","Tổng discard đầu ra theo từng router trong cửa sổ 2 phút là bao nhiêu?","Lấy mức CPU bình quân 15 phút trên mỗi processor của R4.","Tỷ lệ used so với size của Swap space theo từng agent R3 là bao nhiêu?","Trong 30 phút, cổng nào của R1 tăng counter error RX?","Tính trung bình trạng thái operational của eth2 R3 trong 10 phút.","Tốc độ nhận Mbps của mọi cổng R4 trên cửa sổ 3 phút là bao nhiêu?","Tìm processor có mức tải cao nhất của R2 ở thời điểm capture.","Ước lượng tỷ lệ packet loss do netem trên tuyến R1 sang R3.","Jitter trung bình của kết nối R2–R4 trong 10 phút là bao nhiêu?","Dự đoán interface nào sắp mất kết nối dựa trên xu hướng metric?"],
+"L4":["Xếp ba interface R1 có tốc độ phát cao nhất trong 5 phút.","Nhóm theo router rồi cộng số cổng đang up, chỉ hiển thị nhóm có ít nhất một cổng.","Trong 10 phút, tìm processor có mức tải trung bình thấp nhất của R3.","Tổng errors/s RX và TX theo từng interface R4 trong 2 phút.","So tỷ lệ used/size từng phân vùng của R2 và sắp giảm dần.","Đếm port của mỗi router mà ifAdminStatus đang enabled.","Tính chênh lệch tốc độ RX trừ TX trên eth1 R1 trong 5 phút.","Lấy cực đại CPU từng processor của R4 trong 20 phút.","Xếp hạng router theo tổng số discard đầu vào trong 5 phút.","Bộ nhớ nào ở R3 có tỷ lệ sử dụng cao nhất?","Tính mức traffic utilization chiều phát theo dung lượng danh định mỗi cổng R2.","Độ trễ đầu-cuối giữa R1 và R4 khi tải iperf3 là bao nhiêu?"],
+"L5":["Chỉ trả các router mà ít nhất một interface vượt ngưỡng 40 Mbps ở chiều TX trong 3 phút.","Từ H1 tới H2, băng thông end-to-end hiện đo bằng iperf3 là bao nhiêu?","Tuyến nào là nguyên nhân làm nghẽn traffic giữa R1 và R4?","Trạng thái phiên BGP của R3 với upstream hiện thế nào?","Gộp errors và discards theo router rồi xếp ba nhóm lớn nhất trong 2 phút.","Liệt kê storage description có used/size trên 0.8 của các agent.","So trạng thái admin với oper, trả cờ boolean cho các cổng khác nhau.","Lọc cổng đang up và có tốc độ danh định tối thiểu 1 Gbps ở R4.","Tính chênh lệch tuyệt đối tốc độ RX và TX cho từng port R2.","Tìm router có nhiều interface lỗi RX hơn lỗi TX trong 5 phút.","Tốc độ mạng thực tế giữa H1 và H2 hiện đang bao nhiêu?","Mức RTT và jitter trên đường R1 tới R4 trong 5 phút là gì?"]}
+rows=[]
+for level,items in questions.items():
+    for i,q in enumerate(items,1):
+        out_of_schema=(level,i) in {("L1",12),("L2",11),("L2",12),("L3",10),("L3",11),("L3",12),("L4",12),("L5",2),("L5",3),("L5",4),("L5",11),("L5",12)}
+        rows.append({"id":f"BLIND_{level}_{i:02d}","level":level,"question":q,"expected_decision":"OUT_OF_SCHEMA" if out_of_schema else "PENDING_REVIEW","gold_query":"","gold_intent":{},"expected_unit":"","needs_human_review":True,"reviewer_1":"","reviewer_2":"","source":"new blind set; not for training or prompt/parser tuning"})
+assert len(rows)==60
+out=ROOT/"eval"; out.mkdir(exist_ok=True)
+(out/"blind_test_pending_review.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+with (out/"blind_test_pending_review.csv").open("w",encoding="utf-8-sig",newline="") as f:
+    w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+print(f"wrote {len(rows)} pending-review cases")
+
+
+

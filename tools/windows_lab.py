@@ -261,7 +261,13 @@ def start_ollama(args, runtime, state):
         write_json(runtime / "services.json", state)
     version = wait_ready(lambda: api(base, "/api/version"), 30, "Ollama")
     models = api(base, "/api/tags").get("models", [])
-    if args.model.casefold() not in {str(row.get("name", "")).casefold() for row in models}:
+    normalized_model = args.model.casefold()
+    if ":" not in normalized_model:
+        normalized_model += ":latest"
+    installed_models = {str(row.get("name", "")).casefold() for row in models}
+    if normalized_model not in installed_models:
+        if args.model.casefold() != DEFAULT_MODEL.casefold():
+            raise RuntimeError("Ollama model '" + args.model + "' is not imported. For a fine-tuned model, place its GGUF beside the Modelfile and run: ollama create " + args.model + " -f finetune/output/gguf/Modelfile. The launcher does not pull custom models.")
         print("Ollama: downloading " + args.model + " if it is not already cached...", flush=True)
         request = Request(base + "/api/pull", data=json.dumps({"model": args.model, "stream": True}).encode("utf-8"),
                           headers={"Content-Type": "application/json"}, method="POST")
@@ -284,7 +290,8 @@ def start_ollama(args, runtime, state):
         if pull_succeeded:
             print("Ollama model is ready: " + args.model, flush=True)
         models = api(base, "/api/tags").get("models", [])
-        if args.model.casefold() not in {str(row.get("name", "")).casefold() for row in models}:
+        installed_models = {str(row.get("name", "")).casefold() for row in models}
+        if normalized_model not in installed_models:
             raise RuntimeError("Ollama did not report the model after download: " + args.model)
     return {"url": base, "version": version.get("version"), "model": args.model}
 
@@ -298,6 +305,9 @@ def start_web(args, runtime, state):
         record = state.get("web")
         if not managed_alive(record):
             raise RuntimeError("Web port is occupied by an unmanaged process. Stop that specific application or select --port; no process was stopped")
+        previous_module = record.get("settings", {}).get("application_module")
+        if previous_module != APPLICATION_MODULE:
+            raise RuntimeError("Web port is managed by a different application version. Stop the previous service before starting " + APPLICATION_MODULE + "; no process was stopped")
         if record.get("settings") == settings:
             status = api(base, "/api/status")
             return {"url": base, "status": status, "reused_existing_service": True}

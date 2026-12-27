@@ -9,7 +9,7 @@
 <section><form id="ask"><label for="question">Bạn muốn biết điều gì?</label>
 <textarea id="question" maxlength="4000" required placeholder="Tốc độ gửi của eth2 trên R1 trong 5 phút qua là bao nhiêu bit mỗi giây?"></textarea>
 <div class="examples"><button type="button" data-example="Trạng thái vận hành của eth1 trên R3 là gì?">Trạng thái interface</button><button type="button" data-example="Ba interface có tốc độ gửi cao nhất trong 5 phút qua là những interface nào?">Top tốc độ gửi</button><button type="button" data-example="Mỗi router có bao nhiêu interface không ở trạng thái up?">Đếm interface down</button></div>
-<label for="mode">Cách hiểu câu hỏi</label><select id="mode"><option value="semantic">Hiểu theo schema — chạy ngay, không cần model</option><option value="hybrid">Mở rộng cách diễn đạt bằng model Ollama</option></select>
+<label for="mode">Cách hiểu câu hỏi</label><select id="mode"><option value="semantic">Hiểu theo schema — chạy ngay, không cần model</option><option value="hybrid">Mở rộng cách diễn đạt bằng model Ollama</option><option value="hybrid_ft">Model fine-tune QLoRA qua Ollama</option></select>
 <details><summary class="muted">Thời điểm dữ liệu đã lưu</summary><label for="time">Snapshot dùng thời điểm cố định của dataset</label><input id="time" readonly></details>
 <button id="submit" type="submit">Truy vấn</button><span id="busy" class="muted"></span>
 </form><p class="hint muted">Có thể hỏi bằng tiếng Việt có dấu, không dấu hoặc thuật ngữ mạng tiếng Anh. Ghi rõ router, interface, chiều nhận/gửi và khoảng thời gian khi cần. Dữ liệu phản ánh thời điểm đã lưu trong dataset.</p></section>

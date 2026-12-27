@@ -10,3 +10,10 @@ runtime/
 .pytest_cache/
 .ruff_cache/
 Process.md
+*.gguf
+finetune/output/adapter/
+finetune/output/checkpoints/
+finetune/output/merged-hf/
+finetune/llama.cpp/
+.vscode/
+nl_lab/runtime/windows/

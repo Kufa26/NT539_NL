@@ -109,6 +109,15 @@ class ProcessTests(unittest.TestCase):
                 lab.start_web(args, Path(directory), state)
         launch.assert_not_called()
 
+    def test_custom_ollama_model_is_never_pulled_when_missing(self):
+        args = argparse.Namespace(model="nt539-intent-qwen25-3b-ft", ollama_exe=None)
+        def response(url, path, timeout=15):
+            return {"version": "0.0.test"} if path == "/api/version" else {"models": []}
+        with temporary_directory() as directory, patch.object(lab, "port_in_use", return_value=True), patch.object(lab, "api", side_effect=response), patch.object(lab, "urlopen") as pull:
+            with self.assertRaisesRegex(RuntimeError, "ollama create nt539-intent-qwen25-3b-ft"):
+                lab.start_ollama(args, Path(directory), {})
+        pull.assert_not_called()
+
     def test_replay_reuses_only_after_frozen_values_are_verified(self):
         args = argparse.Namespace(replay_port=9091, capture_dir=Path("capture"))
         with temporary_directory() as directory, patch.object(lab, "port_in_use", return_value=True), patch.object(lab, "verify_replay", side_effect=ValueError("different capture")), patch.object(lab, "launch") as launch:
