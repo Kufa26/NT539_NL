@@ -112,15 +112,19 @@ function renderResult(data){
   }
   if(!execution&&data.status==='needs_clarification')$('chips').append(makeChip('Chưa thực thi truy vấn'));
   $('query').textContent=data.query||'Chưa tạo truy vấn';$('copy').classList.toggle('hidden',!data.query);
-  $('meta').textContent=`Đơn vị: ${displayUnit(unit)||'—'} · ${Number(data.latency_seconds||0).toFixed(3)} giây · gọi model: ${data.model_calls||0}`;
+  const modelLabel=data.model?.model?` · model: ${data.model.model}`:'';
+  $('meta').textContent=`Đơn vị: ${displayUnit(unit)||'—'} · ${Number(data.latency_seconds||0).toFixed(3)} giây · gọi model: ${data.model_calls||0}${modelLabel}`;
   $('intent').textContent=JSON.stringify(data.intent||{},null,2);$('attempts').textContent=JSON.stringify(data.attempts||[],null,2);$('execution').textContent=JSON.stringify(execution||null,null,2);
-  $('technical-time').textContent=`Thời điểm UTC: ${data.eval_time_utc||'—'}`;
+  const hasEvalTime=typeof data.eval_time==='number'&&Number.isFinite(data.eval_time);
+  const evalTimeText=hasEvalTime?String(data.eval_time):'—';
+  $('technical-time').textContent=`Thời điểm UTC: ${data.eval_time_utc||'—'} · eval_time (Unix): ${evalTimeText}`;
   $('warnings').replaceChildren(...(data.answer?.warnings||[]).map(message=>{const p=document.createElement('p');p.className='hint muted';p.textContent=message;return p;}));
   const snapshot=data.eval_time_utc?new Date(data.eval_time_utc):null;
-  $('snapshot').textContent=snapshot&&!Number.isNaN(snapshot.valueOf())?`Snapshot: ${new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(snapshot)} (+07) — không phải mạng đang chạy hiện tại`:'';
+  const evalSuffix=hasEvalTime?` · eval_time: ${data.eval_time}`:'';
+  $('snapshot').textContent=snapshot&&!Number.isNaN(snapshot.valueOf())?`Snapshot: ${new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(snapshot)} (+07)${evalSuffix} — không phải mạng đang chạy hiện tại`:'';
 }
 
-async function initialize(){try{const response=await fetch('/api/status');const status=await response.json();fixedEvalTime=status.eval_time;$('source').textContent=`${status.metric_count} metric · schema ${status.schema_version}`;$('mode').options[1].disabled=!status.model_configured;$('mode').options[2].disabled=!status.model_configured;for(const option of $('mode').options)if(option.disabled)option.text+=` (chưa cấu hình model)`;}catch(error){$('source').textContent='Không kết nối được dịch vụ: '+error;}}
+async function initialize(){try{const response=await fetch('/api/status');const status=await response.json();fixedEvalTime=status.eval_time;$('source').textContent=`${status.metric_count} metric · schema ${status.schema_version}`;$('mode').options[1].disabled=!status.model_configured;$('mode').options[2].disabled=!(status.model_ft_configured??status.model_configured);if(status.model_configured&&status.model_name)$('mode').options[1].text+=` (${status.model_name})`;if((status.model_ft_configured??status.model_configured)&&(status.model_ft_name??status.model_name))$('mode').options[2].text+=` (${status.model_ft_name??status.model_name})`;for(const option of $('mode').options)if(option.disabled)option.text+=` (chưa cấu hình model)`;}catch(error){$('source').textContent='Không kết nối được dịch vụ: '+error;}}
 
 document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.example;$('question').focus();}));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('query').textContent);$('copy').textContent='Đã sao chép';setTimeout(()=>$('copy').textContent='Sao chép',1200);}catch{$('copy').textContent='Không sao chép được';setTimeout(()=>$('copy').textContent='Sao chép',1600);}});

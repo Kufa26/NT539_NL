@@ -15,8 +15,9 @@ from .cli import evaluation_time, load_context
 from .pipeline import IntentOllamaClient, ask
 
 
-def create_handler(registry, manifest, captured, prometheus_url, model_name=None):
+def create_handler(registry, manifest, captured, prometheus_url, model_name=None, model_ft_name=None):
     fixed_time = evaluation_time(None, manifest)
+    effective_ft_model = model_ft_name if model_ft_name is not None else model_name
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "nl-promql-v4/" + __version__
@@ -42,6 +43,7 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name=None
                                    "schema_version": registry.version, "metric_count": len(registry.available()),
                                    "prometheus_url": prometheus_url, "eval_time": fixed_time, "eval_time_utc": utc(fixed_time),
                                    "model_configured": bool(model_name), "model_name": model_name,
+                                   "model_ft_configured": bool(effective_ft_model), "model_ft_name": effective_ft_model,
                                    "default_mode": "semantic"})
             return self.reply({"error": "Not found"}, 404)
 
@@ -71,7 +73,8 @@ def create_handler(registry, manifest, captured, prometheus_url, model_name=None
                 if not isinstance(body, dict):
                     raise ValueError("Request must be a JSON object")
                 mode = body.get("mode", "semantic")
-                model = IntentOllamaClient(model_name, os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")) if mode in {"hybrid", "hybrid_ft"} and model_name else None
+                selected_model = effective_ft_model if mode == "hybrid_ft" else model_name
+                model = IntentOllamaClient(selected_model, os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")) if mode in {"hybrid", "hybrid_ft"} and selected_model else None
                 # A client per request avoids sharing mutable warning state between browser requests.
                 result = ask(body.get("question"), evaluation_time(body.get("eval_time"), manifest), registry,
                              mode=mode, model=model, prometheus=PrometheusClient(prometheus_url))
@@ -96,6 +99,7 @@ def main(argv=None):
     parser.add_argument("--schema")
     parser.add_argument("--prometheus-url", default=os.environ.get("PROMETHEUS_URL", "http://127.0.0.1:9091"))
     parser.add_argument("--model", default=os.environ.get("NL_MODEL"))
+    parser.add_argument("--model-ft", default=os.environ.get("NL_MODEL_FT"))
     args = parser.parse_args(argv)
     try:
         addresses = socket.getaddrinfo(args.host, None)
@@ -104,7 +108,7 @@ def main(argv=None):
         if not 1 <= args.port <= 65535:
             parser.error("Port must be 1-65535")
         registry, manifest, captured = load_context(args.capture_dir, args.schema)
-        server = ThreadingHTTPServer((args.host, args.port), create_handler(registry, manifest, captured, args.prometheus_url, args.model))
+        server = ThreadingHTTPServer((args.host, args.port), create_handler(registry, manifest, captured, args.prometheus_url, args.model, args.model_ft))
         print("Open http://%s:%s/ - v4 semantic default (Ctrl+C to stop)." % (args.host, args.port), flush=True)
         try:
             server.serve_forever()

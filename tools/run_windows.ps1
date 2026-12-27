@@ -6,6 +6,7 @@
     [int]$Port = 8765,
     [int]$ReplayPort = 9091,
     [string]$Model = 'qwen2.5:3b-instruct-q4_k_m',
+    [string]$ModelFt,
     [string]$RuntimeDir = 'nl_lab/runtime/windows',
     [string]$OllamaExe,
     [switch]$WithModel,
@@ -137,6 +138,7 @@ $LabArgs = @('-B', '-X', 'utf8', 'tools/windows_lab.py', $Action,
     '--capture-dir', $CaptureDir, '--runtime-dir', $RuntimeDir,
     '--port', $Port, '--replay-port', $ReplayPort, '--model', $Model)
 if ($UseModel) { $LabArgs += '--with-model' } else { $LabArgs += '--no-model' }
+if ($ModelFt) { $LabArgs += @('--model-ft', $ModelFt) }
 if ($ResolvedOllamaExe) { $LabArgs += @('--ollama-exe', $ResolvedOllamaExe) }
 
 Push-Location -LiteralPath $ProjectRoot

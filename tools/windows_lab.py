@@ -250,26 +250,17 @@ def start_replay(args, runtime, state, binary):
     return result
 
 
-def start_ollama(args, runtime, state):
-    base = "http://127.0.0.1:11434"
-    if not port_in_use(11434):
-        candidates = [args.ollama_exe, shutil.which("ollama")]
-        binary = next((Path(p).resolve() for p in candidates if p and Path(p).is_file()), None)
-        if binary is None:
-            raise RuntimeError("Ollama is not running and its executable was not found. Install or start Ollama, or pass --ollama-exe. The launcher does not install Ollama.")
-        state["ollama"] = launch(runtime, "ollama", [str(binary), "serve"], child_environment(runtime))
-        write_json(runtime / "services.json", state)
-    version = wait_ready(lambda: api(base, "/api/version"), 30, "Ollama")
+def _ensure_ollama_model(base, model_name):
     models = api(base, "/api/tags").get("models", [])
-    normalized_model = args.model.casefold()
+    normalized_model = model_name.casefold()
     if ":" not in normalized_model:
         normalized_model += ":latest"
     installed_models = {str(row.get("name", "")).casefold() for row in models}
     if normalized_model not in installed_models:
-        if args.model.casefold() != DEFAULT_MODEL.casefold():
-            raise RuntimeError("Ollama model '" + args.model + "' is not imported. For a fine-tuned model, place its GGUF beside the Modelfile and run: ollama create " + args.model + " -f finetune/output/gguf/Modelfile. The launcher does not pull custom models.")
-        print("Ollama: downloading " + args.model + " if it is not already cached...", flush=True)
-        request = Request(base + "/api/pull", data=json.dumps({"model": args.model, "stream": True}).encode("utf-8"),
+        if model_name.casefold() != DEFAULT_MODEL.casefold():
+            raise RuntimeError("Ollama model '" + model_name + "' is not imported. For a fine-tuned model, place its GGUF beside the Modelfile and run: ollama create " + model_name + " -f finetune/output/gguf/Modelfile. The launcher does not pull custom models.")
+        print("Ollama: downloading " + model_name + " if it is not already cached...", flush=True)
+        request = Request(base + "/api/pull", data=json.dumps({"model": model_name, "stream": True}).encode("utf-8"),
                           headers={"Content-Type": "application/json"}, method="POST")
         pull_succeeded = False
         with urlopen(request, timeout=120) as response:
@@ -288,18 +279,39 @@ def start_ollama(args, runtime, state):
                 if status.casefold() == "success":
                     pull_succeeded = True
         if pull_succeeded:
-            print("Ollama model is ready: " + args.model, flush=True)
+            print("Ollama model is ready: " + model_name, flush=True)
         models = api(base, "/api/tags").get("models", [])
         installed_models = {str(row.get("name", "")).casefold() for row in models}
         if normalized_model not in installed_models:
-            raise RuntimeError("Ollama did not report the model after download: " + args.model)
-    return {"url": base, "version": version.get("version"), "model": args.model}
+            raise RuntimeError("Ollama did not report the model after download: " + model_name)
+
+
+def start_ollama(args, runtime, state):
+    base = "http://127.0.0.1:11434"
+    if not port_in_use(11434):
+        candidates = [args.ollama_exe, shutil.which("ollama")]
+        binary = next((Path(p).resolve() for p in candidates if p and Path(p).is_file()), None)
+        if binary is None:
+            raise RuntimeError("Ollama is not running and its executable was not found. Install or start Ollama, or pass --ollama-exe. The launcher does not install Ollama.")
+        state["ollama"] = launch(runtime, "ollama", [str(binary), "serve"], child_environment(runtime))
+        write_json(runtime / "services.json", state)
+    version = wait_ready(lambda: api(base, "/api/version"), 30, "Ollama")
+    _ensure_ollama_model(base, args.model)
+    model_ft = getattr(args, "model_ft", None)
+    if model_ft and model_ft.casefold() != args.model.casefold():
+        _ensure_ollama_model(base, model_ft)
+    result = {"url": base, "version": version.get("version"), "model": args.model}
+    if model_ft:
+        result["model_ft"] = model_ft
+    return result
 
 
 def start_web(args, runtime, state):
     base = "http://127.0.0.1:" + str(args.port)
+    model_ft = getattr(args, "model_ft", None)
     settings = {"capture_dir": str(Path(args.capture_dir).resolve()), "port": args.port,
                 "replay_port": args.replay_port, "model": None if args.no_model else args.model,
+                "model_ft": None if args.no_model else model_ft,
                 "application_module": APPLICATION_MODULE}
     if port_in_use(args.port):
         record = state.get("web")
@@ -325,6 +337,8 @@ def start_web(args, runtime, state):
                "--port", str(args.port), "--prometheus-url", "http://127.0.0.1:" + str(args.replay_port)]
     if not args.no_model:
         command += ["--model", args.model]
+        if model_ft:
+            command += ["--model-ft", model_ft]
     state["web"] = launch(runtime, "web", command, child_environment(runtime))
     state["web"]["settings"] = settings
     write_json(runtime / "services.json", state)
@@ -370,6 +384,7 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--replay-port", type=int, default=9091)
     parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model-ft", help="Optional separate fine-tuned Ollama model for hybrid_ft mode")
     model_options = parser.add_mutually_exclusive_group()
     model_options.add_argument("--with-model", action="store_true", help="Enable optional Ollama hybrid fallback; default semantic mode needs no model")
     model_options.add_argument("--no-model", action="store_true", help="Explicit alias for the default semantic mode")

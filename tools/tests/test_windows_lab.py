@@ -99,6 +99,20 @@ class ProcessTests(unittest.TestCase):
         self.assertNotIn("--model", command)
         self.assertEqual(state["web"]["settings"]["application_module"], "nl2promql_v4.web")
 
+    def test_web_passes_both_base_and_ft_models(self):
+        args = argparse.Namespace(port=8765, replay_port=9091, capture_dir=Path("capture"),
+                                  no_model=False, model="qwen2.5:3b-instruct-q4_k_m", model_ft="nt539-intent-qwen25-3b-ft")
+        state = {}
+        with temporary_directory() as directory, patch.object(lab, "port_in_use", return_value=False), patch.object(lab, "launch", return_value={"identity": {"pid": 52}}) as launch, patch.object(lab, "wait_ready", return_value={"engine_version": "4.0.0"}):
+            lab.start_web(args, Path(directory), state)
+        command = launch.call_args.args[2]
+        self.assertIn("--model", command)
+        self.assertIn("qwen2.5:3b-instruct-q4_k_m", command)
+        self.assertIn("--model-ft", command)
+        self.assertIn("nt539-intent-qwen25-3b-ft", command)
+        self.assertEqual(state["web"]["settings"]["model"], "qwen2.5:3b-instruct-q4_k_m")
+        self.assertEqual(state["web"]["settings"]["model_ft"], "nt539-intent-qwen25-3b-ft")
+
     def test_web_never_silently_reuses_previous_engine(self):
         args = argparse.Namespace(port=8765, replay_port=9091, capture_dir=Path("capture"), no_model=True, model="unused")
         state = {"web": {"identity": {"pid": 52}, "settings": {

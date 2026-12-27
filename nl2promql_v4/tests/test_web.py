@@ -2,6 +2,7 @@ from http.server import ThreadingHTTPServer
 import json
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -76,6 +77,56 @@ class WebContractTests(unittest.TestCase):
         status, body = self.request("/api/ask", {"question": "R1 status", "eval_time": 1796617900})
         self.assertEqual(status, 400)
         self.assertIn("fixed manifest", body["error"])
+
+
+class DualModelWebTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        registry = SchemaRegistry.load(ROOT / "data/schema.datasetfnl.json")
+        manifest = {"eval_time": 1796617999.0658598, "start_time": 1796610000, "end_time": 1796618000}
+        cls.server = ThreadingHTTPServer(
+            ("127.0.0.1", 0),
+            create_handler(registry, manifest, True, "http://127.0.0.1:1", "base-model", "ft-model"),
+        )
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = "http://127.0.0.1:" + str(cls.server.server_address[1])
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(timeout=2)
+
+    def test_status_and_routing_separate_base_and_ft_models(self):
+        with urlopen(self.base + "/api/status", timeout=5) as response:
+            status = json.loads(response.read())
+        self.assertTrue(status["model_configured"])
+        self.assertEqual(status["model_name"], "base-model")
+        self.assertTrue(status["model_ft_configured"])
+        self.assertEqual(status["model_ft_name"], "ft-model")
+        captured_models = []
+
+        def fake_client(model_name, _url):
+            captured_models.append(model_name)
+            return object()
+
+        with patch("nl2promql_v4.web.IntentOllamaClient", side_effect=fake_client), patch(
+            "nl2promql_v4.web.ask", return_value={"status": "needs_clarification", "answer": {"message": "ok"}}
+        ):
+            for mode in ("hybrid", "hybrid_ft", "semantic"):
+                request = Request(
+                    self.base + "/api/ask",
+                    data=json.dumps({"question": "cau hoi test", "mode": mode}).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                try:
+                    response = urlopen(request, timeout=5)
+                except HTTPError as exc:
+                    response = exc
+                with response:
+                    self.assertEqual(response.status, 422)
+        self.assertEqual(captured_models, ["base-model", "ft-model"])
 
 
 if __name__ == "__main__":
