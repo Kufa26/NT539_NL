@@ -1,0 +1,129 @@
+{
+  "status": "complete",
+  "official": false,
+  "evaluation_kind": "exposed_regression_and_dev_comparison",
+  "claim": "The 250 questions are exposed development/regression data, not an independent blind test.",
+  "input_files": [
+    {
+      "path": "data/questions/development.jsonl",
+      "sha256": "274ec1705529ba32a16d2473024de8e4d5047aa26fe7e3b18d539f156e51436e",
+      "rows": 20
+    },
+    {
+      "path": "data/questions/test.jsonl",
+      "sha256": "06fbf20619811c00df7899877ba25c6e011de981c8d1552cb9e720cc35d8168f",
+      "rows": 80
+    },
+    {
+      "path": "data/questions/v2_paraphrases.jsonl",
+      "sha256": "994c951c91ab21f3dcd4b694f3910c857e724c70902df84de9a676ce21b9a49c",
+      "rows": 60
+    },
+    {
+      "path": "data/questions/v2_resources.jsonl",
+      "sha256": "95e0f2032b713a269b2afbbce0c030b2fcc6a0fc3c166fcb209928bcc018d594",
+      "rows": 16
+    },
+    {
+      "path": "data/questions/v3_postfreeze_challenge.jsonl",
+      "sha256": "cb7e9ef03f8badc11b842d8579261aa0a251f0922e7181d8e761a70baac4cc61",
+      "rows": 24
+    },
+    {
+      "path": "data/questions/v3_targeted.jsonl",
+      "sha256": "04901e8cdd78ecb3667801f5ddd84ed68e3fb8393644dd24f9408c724c299661",
+      "rows": 30
+    },
+    {
+      "path": "data/questions/v4_hybrid_fallback_challenge.jsonl",
+      "sha256": "561288b25bf6ee7a50d3b1cdab953aa2948d95d2350ec4380d4b41d7282a2f27",
+      "rows": 20
+    }
+  ],
+  "input_rows": 250,
+  "answerable_rows": 214,
+  "guard_rows": 36,
+  "challenge_file": "data/questions/v4_hybrid_fallback_challenge.jsonl",
+  "challenge_rows": 20,
+  "capture_dir": "E:\\2026-2027\\AI_NatureLanguage\\nl_lab\\runtime\\datasetfnl",
+  "capture_id": "datasetfnl",
+  "eval_time": 1796617999.0658598,
+  "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+  "preflight": {
+    "verified_files": 41,
+    "manifest_sha256": "78e47743e3dc6bb708319e0b2b3b01ba8d92a71b9f10c23cb7f7c3ca3f43edd4",
+    "schema_file_sha256": "dbd3f29449052e42979257bbc9874ff3ac64f07eb6aad870e5515c3a2389747a",
+    "capture_id": "datasetfnl",
+    "eval_time": 1796617999.0658598,
+    "prometheus_build": {
+      "version": "3.5.0",
+      "revision": "8be3a9560fbdd18a94dedec4b747c35178177202",
+      "branch": "HEAD",
+      "buildUser": "root@a98875699604",
+      "buildDate": "20250714-16:18:19",
+      "goVersion": "go1.24.5"
+    },
+    "scraping_disabled": true,
+    "verified_interface_series": 90,
+    "schema_sha256": "8684a688d10e542ea9e0d921f595dcf8fac0f0fb17b460ed150fc8938a24eb3e",
+    "samples_last_hour_minimum": {
+      "ifHCInOctets": 720.0,
+      "ifHCOutOctets": 720.0,
+      "ifInErrors": 720.0,
+      "ifOutErrors": 720.0,
+      "ifInDiscards": 720.0,
+      "ifOutDiscards": 720.0,
+      "ifOperStatus": 720.0,
+      "ifAdminStatus": 720.0,
+      "ifHighSpeed": 720.0,
+      "hrProcessorLoad": 720.0,
+      "hrStorageSize": 720.0,
+      "hrStorageUsed": 720.0
+    }
+  },
+  "models": {
+    "hybrid_base": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_k_m",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "typed_intent_json"
+    },
+    "hybrid_ft": {
+      "provider": "ollama",
+      "model": "nt539-intent-qwen25-3b-ft:latest",
+      "digest": "3d2a3524cd9cef7e5cdc61dc6ee4c95b9736024625d32d1c66b53477a99af30b",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_predict": 1024,
+        "num_ctx": 16384
+      },
+      "server_version": "0.40.16",
+      "output_contract": "typed_intent_json"
+    }
+  },
+  "runtime_model_contract": "complete typed Intent JSON, compiler and query validator",
+  "requested_four_field_contract_available": false,
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "created_at_utc": "2026-12-27T10:04:27.291908+00:00",
+  "completed_at_utc": "2026-12-27T10:07:35.271455+00:00",
+  "output_sha256": {
+    "base_vs_qlora_chart.png": "8f59d1c4da824404184ef763e422c5594772ac57ca7f326c6ae022dc7da1cf15",
+    "COMPARISON_REPORT.md": "36287c9b442480bc971a5ea08dcc4e109c3758e9c16a4594a53ff5aad4168009",
+    "fallback_contract.json": "eb62ddd7f56973df22d3c36d0c6b80adc8affdbb9aa30a34d2f435232cd1b94f",
+    "predictions_hybrid_base.jsonl": "1300dd3231af4214ad83fac3bfc8ee8416f2dc7fbab4a04bf311368b526838c1",
+    "predictions_hybrid_ft.jsonl": "ed2e1608f5c4302dba31f6180b01063f5d0e656d3c44010f43850a5370be5b95",
+    "predictions_semantic.jsonl": "de86e9d6d37ca115bae2e43c1e5787bf85acba90e4c83519e3cf07caf4408e29",
+    "summary.json": "9ca0cbdf08037d2b297a3072f05322c1919d5632f58fa03a9470cfea8eb473e3",
+    "v4_hybrid_webui.png": "294f23cac66efc9d69aeedb8ba28f0fafa1432547aa0fbaa1210a659d2177e3e"
+  },
+  "script_sha256": "a0b15f24690c5e1b6a7260e812a95e94f268c440e7512398df34eb8b8d1f61d4"
+}

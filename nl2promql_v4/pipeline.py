@@ -17,17 +17,24 @@ MODES = {"semantic", "hybrid", "hybrid_ft"}
 class IntentOllamaClient(OllamaClient):
     """The optional model emits typed intent, never executable query text."""
 
-    def generate_intent(self, messages, schema):
+    def identity(self):
+        identity = super().identity()
+        identity["output_contract"] = "typed_intent_json"
+        return identity
+
+    def generate_intent(self, messages, _schema):
         started = time.perf_counter()
+        # The fine-tuned model was trained to emit the full typed intent. Keep
+        # JSON syntax constrained here and validate the exact fields afterward.
         payload = self._request("/api/chat", {"model": self.model, "messages": messages, "stream": False,
-                                              "format": schema, "options": self.options, "keep_alive": "30m"})
+                                              "format": "json", "options": self.options, "keep_alive": "30m"})
         content = payload.get("message", {}).get("content")
         if not isinstance(content, str):
             raise ModelError("Ollama response has no message.content")
         return {"content": content, "model": payload.get("model", self.model), "model_digest": self.digest,
                 "prompt_tokens": payload.get("prompt_eval_count"), "completion_tokens": payload.get("eval_count"),
                 "latency_seconds": time.perf_counter() - started, "messages_sha256": fingerprint(messages),
-                "options": self.options, "output_contract": "typed_intent_json_schema"}
+                "options": self.options, "output_contract": "typed_intent_json"}
 
 
 def ask(question, eval_time, registry, *, mode="semantic", model=None, prometheus=None, execute=True):

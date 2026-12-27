@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Run after training in Colab or a Linux environment with llama.cpp checked out.
-ADAPTER_DIR="${ADAPTER_DIR:-finetune/output/adapter/adapter}"
+ADAPTER_DIR="${ADAPTER_DIR:-finetune/output/adapter}"
 MERGED_DIR="${MERGED_DIR:-finetune/output/merged-hf}"
 GGUF_DIR="${GGUF_DIR:-finetune/output/gguf}"
 LLAMA_CPP_DIR="${LLAMA_CPP_DIR:-finetune/llama.cpp}"
@@ -28,6 +28,23 @@ cat > "$GGUF_DIR/Modelfile" <<EOF
 FROM ./model-Q4_K_M.gguf
 PARAMETER temperature 0
 PARAMETER num_ctx 8192
+TEMPLATE """{{- if .Messages }}
+{{- range .Messages }}
+<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{- end }}
+<|im_start|>assistant
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{- end }}
+{{- if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{- end }}
+<|im_start|>assistant
+{{- end }}{{ .Response }}"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
 SYSTEM Trich xuat Intent JSON theo schema cua v4. Khong tao PromQL. Moi truy van phai duoc compiler va validator cua ung dung kiem tra.
 EOF
 printf 'Import with: ollama create %s -f %s\n' "$MODEL_NAME" "$GGUF_DIR/Modelfile"

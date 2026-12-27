@@ -561,46 +561,36 @@ def interpret(question, registry):
     return intent
 
 
-FAMILY_SCHEMA = {"type": "object", "additionalProperties": False,
-    "required": ["family", "evidence_span", "needs_clarification", "message"],
-    "properties": {"family": {"type": "string", "enum": sorted(FAMILIES)},
-        "evidence_span": {"type": "string"}, "needs_clarification": {"type": "boolean"}, "message": {"type": "string"}}}
-FAMILY_CUES = {"cpu": "CPU", "storage": "storage", "oper_status": "ifOperStatus", "admin_status": "ifAdminStatus",
-               "capacity": "ifHighSpeed", "traffic": "traffic", "errors": "errors", "discards": "discards"}
-
-
 def interpret_model(question, registry, model):
-    """Model identifies a concept only; every executable slot stays deterministic.
+    """Accept typed model slots after schema, scope, and compiler validation.
 
-    A short family contract works better on the local 3B model than asking it to
-    generate twenty independent fields. No selector, unit, predicate or PromQL
-    supplied by a model is accepted by this path.
+    The model is trained on the full typed-intent JSON contract. This path
+    validates the full response against that contract. Known device and
+    interface labels must match the deterministic parser's reading of the
+    question. The compiler and query validator still gate every generated query.
     """
     anchor = interpret(question, registry)
     if anchor.reason != "unsupported_phrasing":
         raise ValueError("Model fallback is allowed only for unresolved phrasing")
     messages = [
-        {"role": "system", "content": "Classify the monitoring concept in a Vietnamese or English question. Output JSON only. Families: cpu=processor load/busyness, storage=RAM/memory/storage usage, oper_status=operational link state, admin_status=administrative state, capacity=nominal interface speed, traffic=sent/received data volume or rate, errors=interface errors, discards=interface discarded packets, unknown=other or ambiguous. The evidence_span must quote the exact words in the question that support the chosen family. Do not invent words. Never output a query, router, interface, unit or conditions. If unrelated, unsupported or uncertain, family=unknown and needs_clarification=true. No gold examples are supplied."},
-        {"role": "user", "content": json.dumps({"question": question}, ensure_ascii=False)}]
-    response = model.generate_intent(messages, FAMILY_SCHEMA)
+        {"role": "system", "content": "Trích xuất đúng một Intent JSON theo schema được cung cấp. Không tạo PromQL. Với yêu cầu ngoài schema, đặt needs_clarification=true và giữ lý do từ semantic guard."},
+        {"role": "user", "content": question}]
+    response = model.generate_intent(messages, INTENT_SCHEMA)
     value = json.loads(response["content"])
-    if not isinstance(value, dict) or set(value) != set(FAMILY_SCHEMA["required"]):
-        raise ValueError("Model family output must contain exactly the four documented fields")
-    if not isinstance(value["family"], str) or value["family"] not in FAMILIES:
-        raise ValueError("Invalid model family")
-    if type(value["needs_clarification"]) is not bool or not all(isinstance(value[x], str) for x in ("message", "evidence_span")):
-        raise ValueError("Invalid model classification field types")
-    if value["needs_clarification"] or value["family"] == "unknown":
-        return _reject(anchor, "unsupported_phrasing", value["message"] or anchor.message), response
-    span = normalize(value["evidence_span"]).strip()
-    if not span or span not in normalize(question):
-        return _reject(anchor, "model_evidence_conflict", "Model concept has no verbatim supporting phrase; query was not executed."), response
-    # Only a trusted, fixed concept cue is added. The original question supplies
-    # all entities, time, direction, units, comparisons, grouping and ranking.
-    intent = interpret(question + " [" + FAMILY_CUES[value["family"]] + "]", registry)
-    if intent.family != value["family"] and not intent.needs_clarification:
-        return _reject(intent, "model_family_conflict", "Model concept conflicts with the deterministic parser."), response
-    intent.evidence.update(parser="model-family-assist-v4", normalized_question=normalize(question),
-                           messages_sha256=fingerprint(messages), model_family=value["family"],
-                           evidence_span=value["evidence_span"], model_supplied_executable_slots=False)
-    return intent, response
+    if isinstance(value, dict) and value.get("unit") in {"octet", "octets"}:
+        value["unit"] = "bytes"
+    model_intent = Intent.from_json(value)
+    if model_intent.needs_clarification or model_intent.family == "unknown":
+        return _reject(anchor, "unsupported_phrasing", model_intent.message or anchor.message), response
+    if (model_intent.family == "traffic" and model_intent.unit == "bytes" and
+            model_intent.window_seconds and model_intent.operation == "instant"):
+        model_intent.operation = "increase"
+    if anchor.family != "unknown" and anchor.family != model_intent.family:
+        return _reject(anchor, "model_family_conflict", "Model concept conflicts with the deterministic parser."), response
+    if set(anchor.devices) != set(model_intent.devices):
+        return _reject(anchor, "model_scope_conflict", "Model device scope conflicts with the deterministic parser."), response
+    if set(anchor.interfaces) != set(model_intent.interfaces):
+        return _reject(anchor, "model_scope_conflict", "Model interface scope conflicts with the deterministic parser."), response
+    model_intent.evidence.update(parser="model-typed-intent-v4", normalized_question=normalize(question),
+                                 messages_sha256=fingerprint(messages), model_supplied_executable_slots=True)
+    return model_intent, response

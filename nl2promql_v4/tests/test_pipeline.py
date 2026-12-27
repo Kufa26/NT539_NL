@@ -3,7 +3,15 @@ import unittest
 
 from nl2promql.common import ROOT
 from nl2promql.executor import QueryError
+from nl2promql_v4.intent import INTENT_SCHEMA, Intent
 from nl2promql_v4.pipeline import ask
+
+
+def typed_intent(family, **updates):
+    value = Intent(family=family, **updates).as_json()
+    value.pop("reason")
+    value.pop("evidence")
+    return value
 
 
 class RecordingPrometheus:
@@ -67,47 +75,77 @@ class SemanticPipelineTests(unittest.TestCase):
         self.assertEqual(result["model_calls"], 0)
         self.assertEqual(client.calls, [])
 
-    def test_hybrid_family_assist_compiles_original_scope_and_counts_call(self):
-        class FamilyModel:
+    def test_hybrid_typed_intent_compiles_validated_model_slots_and_counts_call(self):
+        class TypedIntentModel:
             calls = 0
             def identity(self):
-                return {"provider": "test", "model": "family-only"}
+                return {"provider": "test", "model": "typed-intent"}
             def generate_intent(self, messages, schema):
                 self.calls += 1
                 self.last_schema = schema
-                return {"content": json.dumps({"family": "cpu", "evidence_span": "Processing load",
-                    "needs_clarification": False, "message": ""})}
-        model, client = FamilyModel(), RecordingPrometheus()
-        result = ask("Processing load on R1?", self.eval_time, self.registry, mode="hybrid", model=model, prometheus=client)
-        self.assertEqual(result["status"], "success")
+                return {"content": json.dumps(typed_intent("traffic", direction="out", operation="rate",
+                    devices=["R4"], interfaces=["eth1"], window_seconds=300, unit="megabits_per_second"))}
+        model = TypedIntentModel()
+        result = ask("Cổng eth1 bên con R4 nãy giờ 5p bơm ra ngoài tầm mấy Mbps?", self.eval_time,
+                     self.registry, mode="hybrid", model=model, execute=False)
+        self.assertEqual(result["status"], "generated_unexecuted")
         self.assertEqual(result["source"], "model_intent")
         self.assertEqual(result["model_calls"], 1)
         self.assertEqual(model.calls, 1)
-        self.assertEqual(result["query"], 'hrProcessorLoad{job="nl_lab_resources",device="R1"}')
-        self.assertFalse(result["intent"]["evidence"]["model_supplied_executable_slots"])
-        self.assertEqual(set(model.last_schema["required"]), {"family", "evidence_span", "needs_clarification", "message"})
+        self.assertIn("rate(ifHCOutOctets", result["query"])
+        self.assertIn('device="R4"', result["query"])
+        self.assertIn('ifName="eth1"', result["query"])
+        self.assertTrue(result["intent"]["evidence"]["model_supplied_executable_slots"])
+        self.assertEqual(set(model.last_schema["required"]), set(INTENT_SCHEMA["required"]))
 
     def test_hybrid_ft_uses_intent_model_and_returns_auditable_trace(self):
-        class FamilyModel:
+        class TypedIntentModel:
             def identity(self):
                 return {"provider": "test", "model": "fine-tuned"}
             def generate_intent(self, messages, schema):
-                return {"content": json.dumps({"family": "cpu", "evidence_span": "Processing load",
-                    "needs_clarification": False, "message": ""})}
+                return {"content": json.dumps(typed_intent("cpu", devices=["R1"], unit="percent"))}
         client = RecordingPrometheus()
         result = ask("Processing load on R1?", self.eval_time, self.registry, mode="hybrid_ft",
-                     model=FamilyModel(), prometheus=client)
+                     model=TypedIntentModel(), prometheus=client)
         self.assertEqual(result["status"], "success")
         self.assertEqual(result["model_calls"], 1)
         self.assertEqual(result["answer"]["trace"]["promql"], result["query"])
         self.assertIn("metric hrProcessorLoad", result["answer"]["message"])
+
+    def test_hybrid_normalizes_octet_window_to_byte_increase(self):
+        class TypedIntentModel:
+            def identity(self):
+                return {"provider": "test", "model": "typed-intent"}
+            def generate_intent(self, messages, schema):
+                value = typed_intent("traffic", direction="out", operation="instant", devices=["R4"],
+                                     interfaces=["eth1"], window_seconds=600, unit="bytes")
+                value["unit"] = "octets"
+                return {"content": json.dumps(value)}
+        result = ask("Eth1 máy R4 đẩy ra ngoài bao nhiêu octet trong 10 phút vừa rồi?", self.eval_time,
+                     self.registry, mode="hybrid_ft", model=TypedIntentModel(), execute=False)
+        self.assertEqual(result["status"], "generated_unexecuted")
+        self.assertIn("increase(ifHCOutOctets", result["query"])
+        self.assertEqual(result["unit"], "bytes")
+
+    def test_hybrid_rejects_model_scope_that_conflicts_with_question(self):
+        class ConflictingScopeModel:
+            def identity(self):
+                return {"provider": "test", "model": "typed-intent"}
+            def generate_intent(self, messages, schema):
+                return {"content": json.dumps(typed_intent("cpu", devices=["R2"], unit="percent"))}
+        result = ask("Processing load on R1?", self.eval_time, self.registry, mode="hybrid_ft",
+                     model=ConflictingScopeModel(), execute=False)
+        self.assertEqual(result["status"], "needs_clarification")
+        self.assertEqual(result["intent"]["reason"], "model_scope_conflict")
+        self.assertEqual(result["query"], "")
     def test_hybrid_extra_query_field_cannot_bypass_compiler(self):
         class QueryInjectingModel:
             def identity(self):
                 return {"provider": "test"}
             def generate_intent(self, messages, schema):
-                return {"content": json.dumps({"family": "cpu", "evidence_span": "Processing load",
-                    "needs_clarification": False, "message": "", "query": 'ifOperStatus{device="R99"}'})}
+                value = typed_intent("cpu")
+                value["query"] = 'ifOperStatus{device="R99"}'
+                return {"content": json.dumps(value)}
         client = RecordingPrometheus()
         result = ask("Processing load on R1?", self.eval_time, self.registry,
                      mode="hybrid", model=QueryInjectingModel(), prometheus=client)
