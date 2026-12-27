@@ -1,24 +1,131 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hỏi dữ liệu giám sát mạng</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#172535;background:#eef3f8}body{margin:0}.wrap{max-width:1040px;margin:32px auto;padding:0 20px}h1{font-size:1.8rem}h2{font-size:1.2rem}section{background:white;border:1px solid #d5dfe9;border-radius:12px;padding:20px;margin:16px 0}label{display:block;margin:12px 0 6px;font-weight:600}textarea,select,input{box-sizing:border-box;width:100%;font:inherit;padding:11px;border:1px solid #a8b8c9;border-radius:6px}textarea{min-height:94px}button{border:0;border-radius:6px;background:#1755c5;color:white;padding:11px 18px;font:inherit;margin-top:14px;cursor:pointer}button:disabled{opacity:.6}.muted,small{color:#53687b}.answer{white-space:pre-wrap;line-height:1.6}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;border-radius:6px}.error{color:#a42323}.examples{display:flex;gap:8px;flex-wrap:wrap}.examples button{color:#234d77;background:#e6eff9;font-size:.88rem;padding:8px 10px;margin-top:6px}.badge{font-size:.85rem;color:#305c83}summary{cursor:pointer}.hint{font-size:.92rem;line-height:1.5}
-</style></head><body><main class="wrap">
-<span class="badge">Truy vấn dữ liệu SNMP · v4</span><h1>Hỏi dữ liệu giám sát mạng</h1>
-<p id="source" class="muted">Đang kiểm tra nguồn dữ liệu…</p>
-<section><form id="ask"><label for="question">Bạn muốn biết điều gì?</label>
-<textarea id="question" maxlength="4000" required placeholder="Tốc độ gửi của eth2 trên R1 trong 5 phút qua là bao nhiêu bit mỗi giây?"></textarea>
+:root{font-family:system-ui,sans-serif;color:#172535;background:#eef3f8;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1020px;margin:22px auto;padding:0 18px}h1{font-size:1.65rem;margin:7px 0 4px}h2{font-size:1.05rem;margin:0 0 10px}.badge,.muted,small{color:#53687b}.badge{font-size:.84rem}.source{margin:0 0 12px;font-size:.9rem}section{background:#fff;border:1px solid #d5dfe9;border-radius:11px;padding:16px 18px;margin:12px 0}label{display:block;margin:10px 0 5px;font-weight:600}textarea,select{width:100%;font:inherit;padding:10px 11px;border:1px solid #a8b8c9;border-radius:6px;background:#fff;color:inherit}textarea{min-height:72px;resize:vertical}button{border:0;border-radius:6px;background:#1755c5;color:#fff;padding:9px 15px;font:inherit;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.examples button{color:#234d77;background:#e6eff9;font-size:.86rem;padding:7px 10px}.form-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.submit-row{display:flex;align-items:center;gap:10px;margin-top:10px}.hint{font-size:.88rem;line-height:1.45;margin:10px 0 0}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.result-head h2{margin:0}.answer-primary{font-size:1.9rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;margin:8px 0 9px;color:#142b45}.answer-table-wrap{overflow-x:auto}.answer-table{width:100%;border-collapse:collapse;font-size:.92rem}.answer-table th,.answer-table td{text-align:left;padding:7px 9px;border-bottom:1px solid #e5ebf1}.answer-table th{color:#53687b;font-size:.82rem;font-weight:600}.answer-table td.value{font-weight:650;font-variant-numeric:tabular-nums}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.chip{display:inline-flex;align-items:center;border:1px solid #dce5ed;border-radius:999px;background:#f5f8fb;color:#36516b;padding:3px 8px;font-size:.79rem}.notice{border:1px solid #e8dba9;border-radius:7px;background:#fff9e8;color:#594a1c;padding:9px 11px;line-height:1.45;margin:8px 0}.notice.error{border-color:#e5c3c3;background:#fff4f3;color:#842e2e}.notice.empty{border-color:#d5dfe9;background:#f5f8fb;color:#465b6e}details{margin-top:9px}summary{cursor:pointer;color:#355675;font-size:.88rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:10px 12px;border-radius:6px;font-size:.87rem;margin:8px 0}.query-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.query-head h2{margin:0}.copy{background:#e6eff9;color:#234d77;padding:6px 10px;font-size:.83rem;margin:0}.query-code{margin:7px 0 5px}.meta{font-size:.82rem;margin:5px 0;color:#53687b}.snapshot{font-size:.78rem;color:#708195;margin:9px 0 0}.technical-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.technical-grid pre{max-height:250px;overflow:auto}.hidden{display:none!important}@media(max-width:650px){.wrap{margin:14px auto;padding:0 12px}section{padding:13px}.form-row{grid-template-columns:1fr;gap:2px}.answer-primary{font-size:1.55rem}.technical-grid{grid-template-columns:1fr}.answer-table th,.answer-table td{padding:6px}.snapshot{line-height:1.4}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<span class="badge">Truy vấn dữ liệu SNMP · v4</span>
+<h1>Hỏi dữ liệu giám sát mạng</h1>
+<p id="source" class="source muted">Đang kiểm tra nguồn dữ liệu…</p>
+<section>
+<form id="ask">
+<label for="question">Bạn muốn biết điều gì?</label>
+<textarea id="question" maxlength="4000" required spellcheck="false" placeholder="Tốc độ gửi của eth2 trên R1 trong 5 phút qua là bao nhiêu bit mỗi giây?"></textarea>
 <div class="examples"><button type="button" data-example="Trạng thái vận hành của eth1 trên R3 là gì?">Trạng thái interface</button><button type="button" data-example="Ba interface có tốc độ gửi cao nhất trong 5 phút qua là những interface nào?">Top tốc độ gửi</button><button type="button" data-example="Mỗi router có bao nhiêu interface không ở trạng thái up?">Đếm interface down</button></div>
-<label for="mode">Cách hiểu câu hỏi</label><select id="mode"><option value="semantic">Hiểu theo schema — chạy ngay, không cần model</option><option value="hybrid">Mở rộng cách diễn đạt bằng model Ollama</option><option value="hybrid_ft">Model fine-tune QLoRA qua Ollama</option></select>
-<details><summary class="muted">Thời điểm dữ liệu đã lưu</summary><label for="time">Snapshot dùng thời điểm cố định của dataset</label><input id="time" readonly></details>
-<button id="submit" type="submit">Truy vấn</button><span id="busy" class="muted"></span>
-</form><p class="hint muted">Có thể hỏi bằng tiếng Việt có dấu, không dấu hoặc thuật ngữ mạng tiếng Anh. Ghi rõ router, interface, chiều nhận/gửi và khoảng thời gian khi cần. Dữ liệu phản ánh thời điểm đã lưu trong dataset.</p></section>
-<section id="result" hidden><span id="state" class="badge"></span><h2>Kết quả</h2><div id="answer" class="answer"></div><div id="warnings" class="hint muted"></div><h2>Truy vấn đã thực hiện</h2><pre id="query"></pre><p id="meta" class="muted"></p>
-<details><summary>Ý định và thông tin kiểm tra</summary><pre id="intent"></pre><pre id="attempts"></pre></details><p id="error" class="error"></p></section>
-<p class="hint muted">Kết quả rỗng được giữ nguyên. Dung lượng interface là danh định; CPU và storage là dữ liệu SNMP agent trên máy dùng chung. Những thông tin không có trong schema sẽ cần làm rõ.</p>
-</main><script>
+<div class="form-row"><div><label for="mode">Cách hiểu câu hỏi</label><select id="mode"><option value="semantic">Hiểu theo schema — chạy ngay, không cần model</option><option value="hybrid">Mở rộng cách diễn đạt bằng model Ollama</option><option value="hybrid_ft">Model fine-tune QLoRA qua Ollama</option></select></div><div class="submit-row"><button id="submit" type="submit">Truy vấn</button><span id="busy" class="muted" role="status"></span></div></div>
+</form>
+<p class="hint muted">Có thể hỏi bằng tiếng Việt có dấu, không dấu hoặc thuật ngữ mạng tiếng Anh. Ghi rõ router, interface, chiều nhận/gửi và khoảng thời gian khi cần.</p>
+</section>
+<section id="result" hidden aria-live="polite">
+<div class="result-head"><h2>Kết quả</h2><span id="state" class="badge"></span></div>
+<div id="answer-primary" class="answer-primary"></div>
+<div id="answer-table-wrap" class="answer-table-wrap"></div>
+<div id="notice" class="hidden" role="status"></div>
+<div id="chips" class="chips"></div>
+<div class="query-head"><h2>Truy vấn đã thực hiện</h2><button id="copy" class="copy hidden" type="button">Sao chép</button></div>
+<pre id="query" class="query-code"></pre>
+<p id="meta" class="meta"></p>
+<details><summary>Ý định và thông tin kiểm tra</summary><p id="technical-time" class="meta"></p><div id="warnings"></div><div class="technical-grid"><pre id="intent"></pre><pre id="attempts"></pre></div><pre id="execution"></pre></details>
+<p id="snapshot" class="snapshot"></p>
+</section>
+</main>
+<script>
 const $=id=>document.getElementById(id);
-async function initialize(){try{const r=await fetch('/api/status');const s=await r.json();$('source').textContent=`${s.metric_count} metric · schema ${s.schema_version} · thời điểm dữ liệu ${s.eval_time_utc}`;$('time').value=String(s.eval_time);$('mode').options[1].disabled=!s.model_configured;if(!s.model_configured)$('mode').options[1].text+=' (chưa cấu hình model)'}catch(e){$('source').textContent='Không kết nối được dịch vụ: '+e}}
-document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{$('question').value=b.dataset.example;$('question').focus()}));
-$('ask').addEventListener('submit',async e=>{e.preventDefault();$('submit').disabled=true;$('busy').textContent=' Đang truy vấn…';$('result').hidden=true;try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value,mode:$('mode').value,eval_time:$('time').value.trim()||null})});const d=await r.json();$('result').hidden=false;$('state').textContent=`${d.status||'Lỗi'} · ${d.eval_time_utc||''}`;$('answer').textContent=d.answer?.message||'';$('warnings').replaceChildren(...(d.answer?.warnings||[]).map(w=>{const p=document.createElement('p');p.textContent=w;return p}));$('query').textContent=d.query||'Chưa tạo truy vấn';$('meta').textContent=`Đơn vị: ${d.unit||'—'} · ${Number(d.latency_seconds||0).toFixed(3)} giây · gọi model: ${d.model_calls||0}`;$('intent').textContent=JSON.stringify(d.intent||{},null,2);$('attempts').textContent=JSON.stringify(d.attempts||[],null,2);$('error').textContent=d.error?(typeof d.error==='string'?d.error:JSON.stringify(d.error)):''}catch(e){$('result').hidden=false;$('answer').textContent='Không thể thực hiện: '+e}finally{$('submit').disabled=false;$('busy').textContent=''}});initialize();
-</script></body></html>
+let fixedEvalTime=null;
+const numberFormat=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:3});
+const tinyNumberFormat=new Intl.NumberFormat('vi-VN',{maximumSignificantDigits:3});
+
+function formatValue(value,unit){
+  const statusValues={enum:{'1':'up','2':'down','3':'testing','4':'unknown','5':'dormant','6':'notPresent','7':'lowerLayerDown'},admin_status:{'1':'enabled','2':'disabled','3':'testing'}};
+  if(statusValues[unit]&&Object.hasOwn(statusValues[unit],String(value)))return statusValues[unit][String(value)];
+  const numeric=typeof value==='number'?value:Number(value);
+  if(value!==''&&value!==null&&value!==undefined&&Number.isFinite(numeric)){
+    if(!Number.isInteger(numeric)&&Math.abs(numeric)<0.001&&numeric!==0)return tinyNumberFormat.format(numeric);
+    return numberFormat.format(numeric);
+  }
+  return String(value??'—');
+}
+
+function displayUnit(unit){
+  const names={megabits_per_second:'Mbps (dung lượng danh định)',bits_per_second:'bit/giây',bytes_per_second:'byte/giây',packets_per_second:'gói/giây',errors_per_second:'lỗi/giây',bytes:'byte',packets:'gói',errors:'lỗi',percent:'%',ratio:'tỷ lệ (0–1)',interfaces:'interface',enum:'mã trạng thái',admin_status:'trạng thái quản trị',unknown:'đơn vị gốc'};
+  return names[unit]||unit||'';
+}
+
+function makeChip(text){const span=document.createElement('span');span.className='chip';span.textContent=text;return span}
+
+function showNotice(message,kind='notice'){
+  const notice=$('notice');notice.className=kind;notice.textContent=message;
+}
+
+function renderRows(data,unit){
+  const wrap=$('answer-table-wrap');wrap.replaceChildren();
+  const rows=data?.resultType==='vector'&&Array.isArray(data.result)?data.result:[];
+  if(!rows.length)return false;
+  if(rows.length===1){
+    const row=rows[0],labels=row.metric||{},value=Array.isArray(row.value)?row.value[1]:'—';
+    $('answer-primary').textContent=`${formatValue(value,unit)} ${displayUnit(unit)}`.trim();
+    for(const key of ['device','ifName','__name__'])if(labels[key])$('chips').append(makeChip(labels[key]));
+    if(Number.isFinite(Number($('result').dataset.window))&&Number($('result').dataset.window)>0){const seconds=Number($('result').dataset.window);$('chips').append(makeChip(`cửa sổ ${formatValue(seconds/60,'')} phút (${seconds} giây)`));}
+    const extra=Object.entries(labels).filter(([key])=>!['device','ifName','__name__'].includes(key));
+    if(extra.length){const detail=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Nhãn chuỗi';const list=document.createElement('div');list.className='chips';extra.forEach(([key,value])=>list.append(makeChip(`${key}=${value}`)));detail.append(summary,list);wrap.append(detail);}
+    return true;
+  }
+  $('answer-primary').textContent=`${rows.length} kết quả`;
+  const table=document.createElement('table');table.className='answer-table';
+  const head=document.createElement('thead'),headRow=document.createElement('tr');
+  for(const label of ['Thiết bị','Interface','Giá trị','Đơn vị']){const th=document.createElement('th');th.textContent=label;headRow.append(th);}head.append(headRow);
+  const body=document.createElement('tbody');
+  rows.forEach(row=>{const labels=row.metric||{},tr=document.createElement('tr');for(const text of [labels.device||'—',labels.ifName||'—']){const td=document.createElement('td');td.textContent=text;tr.append(td);}const value=document.createElement('td');value.className='value';value.textContent=formatValue(Array.isArray(row.value)?row.value[1]:'—',unit);tr.append(value);const unitCell=document.createElement('td');unitCell.textContent=displayUnit(unit);tr.append(unitCell);body.append(tr);});
+  table.append(head,body);wrap.append(table);
+  const extras=rows.map(row=>({labels:Object.fromEntries(Object.entries(row.metric||{}).filter(([key])=>!['device','ifName'].includes(key))),value:Array.isArray(row.value)?row.value[1]:null}));
+  if(extras.some(item=>Object.keys(item.labels).length)){const detail=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Nhãn và giá trị đầy đủ';const pre=document.createElement('pre');pre.textContent=JSON.stringify(extras,null,2);detail.append(summary,pre);wrap.append(detail);}
+  return true;
+}
+
+function renderResult(data){
+  $('result').hidden=false;$('result').dataset.window=String(data.window_seconds||0);$('state').textContent=data.status||'Lỗi';
+  $('answer-primary').textContent='';$('answer-table-wrap').replaceChildren();$('chips').replaceChildren();$('notice').className='hidden';$('notice').textContent='';
+  const execution=data.execution_result,unit=data.unit||'unknown';
+  if(data.status==='needs_clarification'){
+    showNotice(data.answer?.message||'Cần làm rõ câu hỏi để truy vấn an toàn.','notice');
+  }else if(data.status==='failed'){
+    const message=data.error?.message||data.error||data.answer?.message||'Truy vấn gặp lỗi thực thi.';
+    showNotice(typeof message==='string'?message:JSON.stringify(message),'notice error');
+  }else if(data.status==='success'&&execution?.resultType==='vector'&&Array.isArray(execution.result)&&execution.result.length===0){
+    showNotice('Truy vấn hợp lệ nhưng không có chuỗi metric khớp tại snapshot này.','notice empty');
+  }else if(data.status==='success'&&execution?.resultType==='vector'){
+    renderRows(execution,unit);
+  }else if(data.status==='success'&&execution?.resultType==='scalar'&&Array.isArray(execution.result)){
+    $('answer-primary').textContent=`${formatValue(execution.result[1],unit)} ${displayUnit(unit)}`.trim();
+  }else if(data.status==='success'&&execution?.resultType==='string'&&Array.isArray(execution.result)){
+    $('answer-primary').textContent=String(execution.result[1]??'—');
+  }else if(data.status==='success'){
+    $('answer-primary').textContent=data.answer?.message||'Truy vấn đã hoàn tất.';
+  }else{
+    showNotice(data.answer?.message||'Không thể hoàn tất truy vấn.','notice error');
+  }
+  if(!execution&&data.status==='needs_clarification')$('chips').append(makeChip('Chưa thực thi truy vấn'));
+  $('query').textContent=data.query||'Chưa tạo truy vấn';$('copy').classList.toggle('hidden',!data.query);
+  $('meta').textContent=`Đơn vị: ${displayUnit(unit)||'—'} · ${Number(data.latency_seconds||0).toFixed(3)} giây · gọi model: ${data.model_calls||0}`;
+  $('intent').textContent=JSON.stringify(data.intent||{},null,2);$('attempts').textContent=JSON.stringify(data.attempts||[],null,2);$('execution').textContent=JSON.stringify(execution||null,null,2);
+  $('technical-time').textContent=`Thời điểm UTC: ${data.eval_time_utc||'—'}`;
+  $('warnings').replaceChildren(...(data.answer?.warnings||[]).map(message=>{const p=document.createElement('p');p.className='hint muted';p.textContent=message;return p;}));
+  const snapshot=data.eval_time_utc?new Date(data.eval_time_utc):null;
+  $('snapshot').textContent=snapshot&&!Number.isNaN(snapshot.valueOf())?`Snapshot: ${new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(snapshot)} (+07) — không phải mạng đang chạy hiện tại`:'';
+}
+
+async function initialize(){try{const response=await fetch('/api/status');const status=await response.json();fixedEvalTime=status.eval_time;$('source').textContent=`${status.metric_count} metric · schema ${status.schema_version}`;$('mode').options[1].disabled=!status.model_configured;$('mode').options[2].disabled=!status.model_configured;for(const option of $('mode').options)if(option.disabled)option.text+=` (chưa cấu hình model)`;}catch(error){$('source').textContent='Không kết nối được dịch vụ: '+error;}}
+
+document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.example;$('question').focus();}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('query').textContent);$('copy').textContent='Đã sao chép';setTimeout(()=>$('copy').textContent='Sao chép',1200);}catch{$('copy').textContent='Không sao chép được';setTimeout(()=>$('copy').textContent='Sao chép',1600);}});
+$('ask').addEventListener('submit',async event=>{event.preventDefault();$('submit').disabled=true;$('busy').textContent='Đang truy vấn…';$('result').hidden=true;try{const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value,mode:$('mode').value,eval_time:fixedEvalTime})});const data=await response.json();if(!response.ok&&!data.status)throw new Error(data.error||`HTTP ${response.status}`);renderResult(data);}catch(error){renderResult({status:'failed',error:{message:String(error)},answer:{message:'Không thể kết nối để thực hiện truy vấn.'}});}finally{$('submit').disabled=false;$('busy').textContent='';}});
+initialize();
+</script>
+</body>
+</html>
